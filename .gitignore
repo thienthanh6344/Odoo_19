@@ -1,6 +1,7 @@
-# Ignore everything at workspace root except .gitignore and addons/
+# Ignore everything at workspace root except .gitignore, README.md, and addons/
 /*
 !/.gitignore
+!/README.md
 !/addons/
 
 # Environment & Secrets
