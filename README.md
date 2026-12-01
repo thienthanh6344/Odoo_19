@@ -2,7 +2,7 @@
 
 <img src="addons/sgt_theme_saigontrade/static/src/img/saigon_trade_logo.png" alt="Saigon Trade Logo" width="320" />
 
-# 🚀 SaigonTrade — Odoo 19 Enterprise Addons Suite
+# SaigonTrade — Odoo 19 Enterprise Addons Suite
 
 **Hệ sinh thái 31 module tùy biến cho Odoo 19.0: CRM & Sales Analytics (OWL 2), AI Automation, Multi-System Sync, HRM & Enterprise Branding**
 
