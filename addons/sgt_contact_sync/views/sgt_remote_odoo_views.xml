@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgt_remote_odoo_list" model="ir.ui.view">
+        <field name="name">sgt.remote.odoo.list</field>
+        <field name="model">sgt.remote.odoo</field>
+        <field name="arch" type="xml">
+            <list string="Odoo 2 Configurations">
+                <field name="name"/>
+                <field name="active"/>
+                <field name="url"/>
+                <field name="database"/>
+                <field name="login"/>
+                <field name="timeout_seconds"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sgt_remote_odoo_form" model="ir.ui.view">
+        <field name="name">sgt.remote.odoo.form</field>
+        <field name="model">sgt.remote.odoo</field>
+        <field name="arch" type="xml">
+            <form string="Odoo 2 Configuration">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="active"/>
+                            <field name="name"/>
+                            <field name="url" placeholder="http://odoo2:8069"/>
+                            <field name="database"/>
+                        </group>
+                        <group>
+                            <field name="login"/>
+                            <field name="password" password="True"/>
+                            <field name="timeout_seconds"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Use the Docker-internal URL after the shared network has been configured. The password is stored only in this protected configuration record.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sgt_remote_odoo" model="ir.actions.act_window">
+        <field name="name">Odoo 2 Configuration</field>
+        <field name="res_model">sgt.remote.odoo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_sgt_remote_odoo" name="Odoo 2 Configuration" parent="crm.crm_menu_config" action="action_sgt_remote_odoo" sequence="90" groups="base.group_system"/>
+</odoo>

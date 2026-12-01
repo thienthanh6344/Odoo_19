@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CRM Lead Form Inherit -->
+    <record id="view_crm_lead_form_inherit_deal_sync" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.deal.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_retry_deal_sync"
+                    type="object"
+                    string="Retry Sync Deal Odoo 2"
+                    class="btn-warning"
+                    icon="fa-refresh"
+                    invisible="deal_sync_state != 'error'"
+                />
+                <button
+                    name="action_retry_deal_sync"
+                    type="object"
+                    string="Sync Deal to Odoo 2"
+                    class="btn-secondary"
+                    icon="fa-cloud-upload"
+                    invisible="deal_sync_state != 'not_synced'"
+                />
+                <button
+                    name="action_retry_deal_sync"
+                    type="object"
+                    string="Re-sync to Odoo 2"
+                    class="btn-secondary"
+                    icon="fa-refresh"
+                    invisible="deal_sync_state != 'success'"
+                />
+                <field
+                    name="deal_sync_state"
+                    widget="badge"
+                    decoration-success="deal_sync_state == 'success'"
+                    decoration-danger="deal_sync_state == 'error'"
+                    decoration-info="deal_sync_state == 'not_synced'"
+                />
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Đồng bộ Deal Odoo 2" name="sgt_deal_sync_page">
+                    <group>
+                        <group string="Thông tin định danh &amp; Trạng thái">
+                            <field name="x_deal_id" readonly="1"/>
+                            <field name="deal_sync_state" widget="badge" decoration-success="deal_sync_state == 'success'" decoration-danger="deal_sync_state == 'error'" decoration-info="deal_sync_state == 'not_synced'"/>
+                            <field name="remote_deal_id" readonly="1" invisible="not remote_deal_id"/>
+                        </group>
+                        <group string="Nhật ký &amp; Số lần thử lại">
+                            <field name="deal_sync_retry_count" readonly="1"/>
+                            <field name="deal_sync_last_attempt" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Chi tiết lỗi lần thử gần nhất" invisible="not deal_sync_last_error">
+                        <field name="deal_sync_last_error" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Lịch sử đồng bộ Deal">
+                        <field name="deal_sync_log_ids" nolabel="1">
+                            <list string="Lịch sử đồng bộ" default_order="attempt_date desc" create="false" edit="false" delete="false">
+                                <field name="attempt_date"/>
+                                <field name="sync_type"/>
+                                <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+                                <field name="remote_deal_id"/>
+                                <field name="error_message"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- CRM Opportunity List Inherit -->
+    <record id="view_crm_lead_tree_inherit_deal_sync" model="ir.ui.view">
+        <field name="name">crm.lead.list.inherit.deal.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="x_deal_id" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field
+                    name="deal_sync_state"
+                    widget="badge"
+                    decoration-success="deal_sync_state == 'success'"
+                    decoration-danger="deal_sync_state == 'error'"
+                    decoration-info="deal_sync_state == 'not_synced'"
+                    optional="show"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

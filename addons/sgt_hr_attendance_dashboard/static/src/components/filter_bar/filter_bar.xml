@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.FilterBar">
+        <div class="sgt-filter-card">
+            <!-- Period Selector & Auto Refresh -->
+            <div class="sgt-filter-top-row">
+                <div class="sgt-period-tabs">
+                    <button type="button" 
+                            t-attf-class="sgt-period-tab {{props.filters.period == 'today' ? 'active' : ''}}"
+                            t-on-click="() => this.onPeriodClick('today')">
+                        <i class="fa fa-clock-o me-1"/> Today
+                    </button>
+                    <button type="button" 
+                            t-attf-class="sgt-period-tab {{props.filters.period == 'this_week' ? 'active' : ''}}"
+                            t-on-click="() => this.onPeriodClick('this_week')">
+                        <i class="fa fa-calendar me-1"/> This Week
+                    </button>
+                    <button type="button" 
+                            t-attf-class="sgt-period-tab {{props.filters.period == 'this_month' ? 'active' : ''}}"
+                            t-on-click="() => this.onPeriodClick('this_month')">
+                        <i class="fa fa-calendar-check-o me-1"/> This Month
+                    </button>
+                    <button type="button" 
+                            t-attf-class="sgt-period-tab {{props.filters.period == 'custom' ? 'active' : ''}}"
+                            t-on-click="() => this.onPeriodClick('custom')">
+                        <i class="fa fa-sliders me-1"/> Custom Range
+                    </button>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Auto-refresh -->
+                    <div class="sgt-auto-refresh-box">
+                        <t t-if="props.autoRefreshInterval > 0">
+                            <span class="sgt-pulse-dot" title="Auto-refresh active"/>
+                        </t>
+                        <i class="fa fa-refresh text-muted"/>
+                        <span>Auto-refresh:</span>
+                        <select class="form-select form-select-sm d-inline-block w-auto py-1 px-2 border"
+                                t-att-value="props.autoRefreshInterval"
+                                t-on-change="onAutoRefreshSelect">
+                            <option value="0">Off</option>
+                            <option value="30000">30s</option>
+                            <option value="60000">1m</option>
+                            <option value="300000">5m</option>
+                        </select>
+                    </div>
+
+                    <!-- Demo buttons for HR Manager -->
+                    <t t-if="props.filterOptions.current_user and props.filterOptions.current_user.is_hr_manager">
+                        <button type="button" class="sgt-btn-demo" t-on-click="props.onLoadDemo" title="Populate realistic demo employees and attendances for testing">
+                            <i class="fa fa-magic"/> Load Demo Data
+                        </button>
+                        <button type="button" class="sgt-btn-clear-demo" t-on-click="props.onClearDemo" title="Clear test demo employees and attendances">
+                            <i class="fa fa-trash-o"/> Clear Demo
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Custom date range inputs (visible if period == 'custom') -->
+            <t t-if="props.filters.period == 'custom'">
+                <div class="row g-2 mb-3 p-2 bg-light rounded border">
+                    <div class="col-md-6">
+                        <label class="sgt-filter-label"><i class="fa fa-calendar"/> From Date</label>
+                        <input type="date" class="sgt-filter-input"
+                               t-att-value="props.filters.date_from"
+                               t-on-change="(ev) => this.onInputChange('date_from', ev)"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="sgt-filter-label"><i class="fa fa-calendar"/> To Date</label>
+                        <input type="date" class="sgt-filter-input"
+                               t-att-value="props.filters.date_to"
+                               t-on-change="(ev) => this.onInputChange('date_to', ev)"/>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Dropdown filters: Department, Employee, Manager, Company -->
+            <div class="sgt-filter-dropdowns">
+                <!-- Department -->
+                <div class="sgt-filter-item">
+                    <label class="sgt-filter-label"><i class="fa fa-sitemap"/> Department</label>
+                    <select class="sgt-filter-select"
+                            t-att-value="props.filters.department_id"
+                            t-on-change="(ev) => this.onInputChange('department_id', ev)">
+                        <option value="all">All Departments</option>
+                        <t t-foreach="props.filterOptions.departments" t-as="dept" t-key="dept.id">
+                            <option t-att-value="dept.id" t-esc="dept.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <!-- Employee -->
+                <div class="sgt-filter-item">
+                    <label class="sgt-filter-label"><i class="fa fa-user"/> Employee</label>
+                    <select class="sgt-filter-select"
+                            t-att-value="props.filters.employee_id"
+                            t-on-change="(ev) => this.onInputChange('employee_id', ev)">
+                        <option value="all">All Employees</option>
+                        <t t-foreach="props.filterOptions.employees" t-as="emp" t-key="emp.id">
+                            <option t-att-value="emp.id" t-esc="emp.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <!-- Manager -->
+                <div class="sgt-filter-item">
+                    <label class="sgt-filter-label"><i class="fa fa-user-secret"/> Manager</label>
+                    <select class="sgt-filter-select"
+                            t-att-value="props.filters.manager_id"
+                            t-on-change="(ev) => this.onInputChange('manager_id', ev)">
+                        <option value="all">All Managers</option>
+                        <t t-foreach="props.filterOptions.managers" t-as="mgr" t-key="mgr.id">
+                            <option t-att-value="mgr.id" t-esc="mgr.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <!-- Company -->
+                <div class="sgt-filter-item">
+                    <label class="sgt-filter-label"><i class="fa fa-building"/> Company</label>
+                    <select class="sgt-filter-select"
+                            t-att-value="props.filters.company_id"
+                            t-on-change="(ev) => this.onInputChange('company_id', ev)">
+                        <option value="all">All Companies</option>
+                        <t t-foreach="props.filterOptions.companies" t-as="comp" t-key="comp.id">
+                            <option t-att-value="comp.id" t-esc="comp.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <!-- Filter Actions -->
+                <div class="sgt-filter-buttons">
+                    <button type="button" class="sgt-btn-apply" t-on-click="props.onApply">
+                        <i class="fa fa-filter"/> Apply Filter
+                    </button>
+                    <button type="button" class="sgt-btn-reset" t-on-click="props.onReset">
+                        <i class="fa fa-undo"/> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

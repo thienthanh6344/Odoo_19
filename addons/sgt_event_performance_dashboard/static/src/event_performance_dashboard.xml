@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_event_performance_dashboard.EventPerformanceDashboard">
+        <div class="sgt-event-dashboard-container">
+            <!-- 1. TOP HEADER BRANDING -->
+            <div class="sgt-dash-header">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex align-items-center">
+                        <div class="sgt-brand-logo me-3 text-primary">
+                            <i class="fa fa-calendar-check-o fa-2x"/>
+                        </div>
+                        <div>
+                            <h2 class="sgt-dash-title mb-0">Event &amp; Expo Performance Dashboard</h2>
+                            <p class="sgt-dash-subtitle mb-0">Đo lường, So sánh Hiệu quả &amp; Chỉ số ROI các Sự kiện - Triển lãm Thương mại SaigonTrade</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-primary text-white px-3 py-2 rounded-pill fs-7">
+                            <i class="fa fa-flag me-1"/>
+                            <t t-esc="state.data.event_title"/>
+                        </span>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-7">
+                            <i class="fa fa-calendar me-1 text-primary"/>
+                            <t t-esc="state.data.period_label"/>
+                        </span>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-3" t-on-click="fetchDashboardData" title="Cập nhật dữ liệu">
+                            <i class="fa fa-refresh me-1" t-att-class="state.loading ? 'fa-spin' : ''"/> Cập nhật
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. FILTER BAR -->
+            <div class="sgt-filter-card mb-4">
+                <div class="row g-2 align-items-end">
+                    <!-- Filter: Event / Expo -->
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-ticket me-1 text-primary"/>Sự kiện / Hội chợ (Event)</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.event_id" t-on-change="onEventChange">
+                            <option value="all">Tất cả sự kiện &amp; hội chợ</option>
+                            <t t-foreach="state.filterOptions.events" t-as="evt" t-key="evt.id">
+                                <option t-att-value="evt.id">
+                                    <t t-esc="evt.name"/> (<t t-esc="evt.date_start or 'Chưa xác định'"/>)
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Filter: Salesperson -->
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-user me-1 text-primary"/>Nhân viên (Salesperson)</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.user_id" t-on-change="onUserChange">
+                            <option value="all">Tất cả nhân viên</option>
+                            <t t-foreach="state.filterOptions.salespersons" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id"><t t-esc="sp.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Filter: Country -->
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-globe me-1 text-primary"/>Quốc gia (Country)</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.country_id" t-on-change="onCountryChange">
+                            <option value="all">Tất cả quốc gia</option>
+                            <t t-foreach="state.filterOptions.countries" t-as="c" t-key="c.id">
+                                <option t-att-value="c.id"><t t-esc="c.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Filter: Period -->
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-calendar-o me-1 text-primary"/>Thời gian</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.period" t-on-change="onPeriodChange">
+                            <option value="all">Toàn bộ thời gian</option>
+                            <option value="this_year">Năm nay</option>
+                            <option value="this_quarter">Quý này</option>
+                            <option value="this_month">Tháng này</option>
+                            <option value="last_month">Tháng trước</option>
+                            <option value="today">Hôm nay</option>
+                            <option value="custom">Tùy chọn ngày...</option>
+                        </select>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <div class="col-md-1 col-sm-12 text-end">
+                        <button class="btn btn-light btn-sm border w-100" t-on-click="onResetFilters" title="Đặt lại bộ lọc">
+                            <i class="fa fa-undo"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Date Inputs -->
+                <t t-if="state.filters.period == 'custom'">
+                    <div class="row g-2 mt-2 pt-2 border-top align-items-center">
+                        <div class="col-md-4">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">Từ ngày</span>
+                                <input type="date" class="form-control" t-model="state.filters.date_from"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">Đến ngày</span>
+                                <input type="date" class="form-control" t-model="state.filters.date_to"/>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary btn-sm w-100" t-on-click="onCustomDateApply">
+                                Áp dụng
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <!-- 3. KPI CARDS GRID (8 CARDS) -->
+            <div class="row g-3 mb-4">
+                <t t-foreach="state.data.kpis" t-as="card" t-key="card.id">
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                        <div class="sgt-kpi-card" t-att-class="card.bg_class" t-on-click="() => this.onKpiClick(card)" role="button" tabindex="0">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="sgt-kpi-label"><t t-esc="card.label"/></span>
+                                <div class="sgt-kpi-icon-wrap">
+                                    <i t-attf-class="fa {{card.icon}}"/>
+                                </div>
+                            </div>
+                            <div class="sgt-kpi-value" t-att-title="card.full_value">
+                                <t t-esc="card.value"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light-subtle">
+                                <span class="sgt-kpi-subtext"><t t-esc="card.subtext"/></span>
+                                <t t-if="card.badge">
+                                    <span t-attf-class="badge {{card.badge_class}} fs-8">
+                                        <t t-esc="card.badge"/>
+                                    </span>
+                                </t>
+                            </div>
+                            <div class="sgt-kpi-drill-hint">
+                                <span>Xem chi tiết <i class="fa fa-angle-right ms-1"/></span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <!-- 4. EVENT COMPARISON SECTION (SO SÁNH CÁC EVENT & BIỂU ĐỒ ROI) -->
+            <div class="row g-3 mb-4">
+                <!-- Comparison Chart -->
+                <div class="col-lg-12">
+                    <div class="sgt-panel-card">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-bar-chart text-primary me-2"/>So Sánh Doanh Thu, Chi Phí &amp; Chỉ Số ROI Giữa Các Sự Kiện</h5>
+                                <span class="fs-8 text-muted">So sánh Doanh thu Won (Cột xanh), Chi phí đầu tư (Cột đỏ) và Tỷ lệ hoàn vốn ROI % (Đường xanh lá)</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body" style="height: 320px; position: relative;">
+                            <canvas t-ref="comparisonCanvas"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="col-lg-12">
+                    <div class="sgt-panel-card">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-table text-info me-2"/>Bảng Phân Tích &amp; Xếp Hạng Hiệu Quả Từng Hội Chợ / Sự Kiện</h5>
+                                <span class="fs-8 text-muted">Bấm vào từng sự kiện để xem chi tiết danh sách đầu mối và hợp đồng đã chốt</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light fs-8 text-uppercase">
+                                        <tr>
+                                            <th class="ps-3">Tên sự kiện / Hội chợ</th>
+                                            <th>Địa điểm &amp; Ngày</th>
+                                            <th class="text-center">Số Leads</th>
+                                            <th class="text-center">Won Deals</th>
+                                            <th class="text-end">Doanh số chốt</th>
+                                            <th class="text-end">Chi phí (Cost)</th>
+                                            <th class="text-end">Lợi nhuận ròng</th>
+                                            <th class="text-center">ROI (%)</th>
+                                            <th class="text-center">Tỷ lệ chốt</th>
+                                            <th class="pe-3 text-center">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="fs-7">
+                                        <t t-if="!state.data.event_comparison or !state.data.event_comparison.length">
+                                            <tr>
+                                                <td colspan="10" class="text-center text-muted py-3">Chưa có dữ liệu sự kiện nào.</td>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="state.data.event_comparison" t-as="evt" t-key="evt.id">
+                                            <tr t-on-click="() => this.onEventRowClick(evt)" role="button" class="sgt-table-row">
+                                                <td class="ps-3">
+                                                    <span class="fw-bold text-dark"><t t-esc="evt.name"/></span>
+                                                    <t t-if="evt.code">
+                                                        <span class="badge bg-light text-muted border ms-1 fs-8"><t t-esc="evt.code"/></span>
+                                                    </t>
+                                                </td>
+                                                <td>
+                                                    <div class="fs-8 text-muted"><i class="fa fa-map-marker me-1"/> <t t-esc="evt.location"/></div>
+                                                    <div class="fs-8 text-muted"><i class="fa fa-calendar-o me-1"/> <t t-esc="evt.date_start"/></div>
+                                                </td>
+                                                <td class="text-center fw-bold"><t t-esc="evt.leads_count"/></td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-success-subtle text-success"><t t-esc="evt.won_count"/></span>
+                                                </td>
+                                                <td class="text-end fw-bold text-primary"><t t-esc="evt.won_revenue_formatted"/></td>
+                                                <td class="text-end text-danger"><t t-esc="evt.cost_formatted"/></td>
+                                                <td class="text-end fw-bold" t-att-class="evt.net_profit >= 0 ? 'text-success' : 'text-danger'">
+                                                    <t t-esc="evt.net_profit_formatted"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-att-class="evt.roi >= 0 ? 'roi-positive' : 'roi-negative'">
+                                                        <t t-if="evt.roi >= 0">+</t><t t-esc="evt.roi"/>%
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-info-subtle text-info"><t t-esc="evt.conversion_rate"/>%</span>
+                                                </td>
+                                                <td class="pe-3 text-center">
+                                                    <span class="btn btn-sm btn-outline-primary py-0 px-2 fs-8">
+                                                        Drill-down <i class="fa fa-angle-right"/>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SECONDARY ROW: COUNTRY BREAKDOWN & PIPELINE FUNNEL -->
+            <div class="row g-3 mb-4">
+                <!-- Country Breakdown -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-globe text-primary me-2"/>Cơ Cấu Khách Hàng Theo Quốc Gia (Country Breakdown)</h5>
+                                <span class="fs-8 text-muted">Phân bổ khách hàng và cơ hội kinh doanh theo thị trường quốc tế</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body">
+                            <div style="height: 220px; position: relative;" class="mb-3">
+                                <canvas t-ref="countryCanvas"/>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                <t t-foreach="state.data.country_breakdown" t-as="item" t-key="item.country_name">
+                                    <button class="btn btn-light btn-sm border fs-8 py-1 px-2 text-start"
+                                            t-on-click="() => this.onCountryClick(item)" title="Bấm để xem danh sách Leads từ quốc gia này">
+                                        <strong><t t-esc="item.country_name"/></strong>: <t t-esc="item.count"/> leads (<t t-esc="item.revenue_formatted"/>)
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline Funnel -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-filter text-info me-2"/>Phễu Chuyển Đổi Giai Đoạn Từ Sự Kiện (Pipeline Funnel)</h5>
+                                <span class="fs-8 text-muted">Tiến trình xử lý các cơ hội kinh doanh thu thập từ sự kiện</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body">
+                            <div style="height: 180px; position: relative;" class="mb-3">
+                                <canvas t-ref="funnelCanvas"/>
+                            </div>
+                            <div class="sgt-funnel-stages">
+                                <t t-foreach="state.data.pipeline_funnel" t-as="stage" t-key="stage.stage_id">
+                                    <div class="sgt-stage-row p-2 mb-1 rounded d-flex justify-content-between align-items-center"
+                                         t-on-click="() => this.onFunnelStageClick(stage)" role="button" title="Bấm để xem danh sách leads ở giai đoạn này">
+                                        <div class="d-flex align-items-center">
+                                            <span class="sgt-stage-dot me-2" t-attf-style="background-color: {{stage.color}};"/>
+                                            <span class="fw-bold fs-7"><t t-esc="stage.stage_name"/></span>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-light text-dark me-2"><t t-esc="stage.count"/> cơ hội</span>
+                                            <span class="fw-bold text-primary fs-7"><t t-esc="stage.revenue_formatted"/></span>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. TOP SALESPERSONS & RECENT LEADS -->
+            <div class="row g-3 mb-4">
+                <!-- Top Salespersons -->
+                <div class="col-lg-5 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-trophy text-warning me-2"/>Top Nhân Viên Khai Thác Sự Kiện</h5>
+                                <span class="fs-8 text-muted">Nhân viên tiếp cận và chốt hợp đồng xuất sắc từ hội chợ</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light fs-8 text-uppercase">
+                                        <tr>
+                                            <th class="ps-3">Nhân viên</th>
+                                            <th class="text-center">Số Leads</th>
+                                            <th class="text-center">Won</th>
+                                            <th class="text-end pe-3">Doanh thu chốt</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="fs-7">
+                                        <t t-if="!state.data.top_salespersons or !state.data.top_salespersons.length">
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted py-3">Chưa có dữ liệu nhân viên.</td>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="state.data.top_salespersons" t-as="sp" t-key="sp.user_id">
+                                            <tr t-on-click="() => this.onSalespersonClick(sp)" role="button" class="sgt-table-row">
+                                                <td class="ps-3 fw-bold text-dark"><t t-esc="sp.name"/></td>
+                                                <td class="text-center"><t t-esc="sp.leads_count"/></td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-success-subtle text-success"><t t-esc="sp.won_count"/></span>
+                                                </td>
+                                                <td class="text-end pe-3 fw-bold text-primary"><t t-esc="sp.revenue_formatted"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Leads List -->
+                <div class="col-lg-7 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-list-alt text-primary me-2"/>Khách Hàng / Cơ Hội Thu Thập Gần Nhất</h5>
+                                <span class="fs-8 text-muted">Nhấp vào dòng để mở trực tiếp form chi tiết bản ghi Odoo</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light fs-8 text-uppercase">
+                                        <tr>
+                                            <th class="ps-3">Cơ hội / Đầu mối</th>
+                                            <th>Khách hàng</th>
+                                            <th>Sự kiện</th>
+                                            <th class="text-end">Dự kiến</th>
+                                            <th class="text-center pe-3">Trạng thái</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="fs-7">
+                                        <t t-if="!state.data.recent_leads or !state.data.recent_leads.length">
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted py-3">Chưa có cơ hội nào.</td>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="state.data.recent_leads" t-as="lead" t-key="lead.id">
+                                            <tr t-on-click="() => this.onRecordClick(lead.res_model, lead.id)" role="button" class="sgt-table-row">
+                                                <td class="ps-3">
+                                                    <span class="fw-bold text-dark"><t t-esc="lead.name"/></span>
+                                                    <div class="fs-8 text-muted"><t t-esc="lead.country_name"/></div>
+                                                </td>
+                                                <td><t t-esc="lead.partner_name"/></td>
+                                                <td>
+                                                    <span class="badge bg-light text-dark border fs-8"><t t-esc="lead.event_name"/></span>
+                                                </td>
+                                                <td class="text-end fw-bold text-primary"><t t-esc="lead.expected_revenue"/></td>
+                                                <td class="text-center pe-3">
+                                                    <span t-attf-class="badge {{lead.stage_class}} fs-8">
+                                                        <t t-esc="lead.stage_label"/>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

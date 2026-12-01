@@ -1,0 +1,243 @@
+/* SGT Lost Deal Analysis Dashboard CSS */
+
+.o_lost_deal_dashboard {
+    background-color: #f8fafc;
+    min-height: 100vh;
+    padding: 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Header */
+.o_lost_header {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.o_lost_header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.o_lost_header p {
+    color: #64748b;
+    margin: 0.25rem 0 0 0;
+    font-size: 0.875rem;
+}
+
+/* Filter Card */
+.o_lost_filter_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+/* KPI Cards */
+.o_lost_kpi_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.o_lost_kpi_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.o_lost_kpi_card .kpi_icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.o_lost_kpi_card .kpi_label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.o_lost_kpi_card .kpi_value {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.o_lost_kpi_card .kpi_sub {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+}
+
+/* Specific KPI Theme Colors */
+.kpi_red .kpi_icon { background: #fee2e2; color: #dc2626; }
+.kpi_red .kpi_value { color: #dc2626; }
+
+.kpi_amber .kpi_icon { background: #fef3c7; color: #d97706; }
+.kpi_amber .kpi_value { color: #d97706; }
+
+.kpi_blue .kpi_icon { background: #e0f2fe; color: #0284c7; }
+.kpi_blue .kpi_value { color: #0284c7; }
+
+.kpi_purple .kpi_icon { background: #f3e8ff; color: #9333ea; }
+.kpi_purple .kpi_value { color: #9333ea; }
+
+.kpi_green .kpi_icon { background: #dcfce7; color: #16a34a; }
+.kpi_green .kpi_value { color: #16a34a; }
+
+/* Chart Cards */
+.o_lost_chart_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_lost_chart_card .chart_title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_lost_chart_card .chart_canvas_wrap {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+}
+
+/* AI Recommendation Box */
+.o_ai_box {
+    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    padding: 1.25rem;
+}
+
+.o_ai_box h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_ai_rec_item {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-left: 4px solid #3b82f6;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.o_ai_rec_item.rec_danger { border-left-color: #ef4444; }
+.o_ai_rec_item.rec_warning { border-left-color: #f59e0b; }
+.o_ai_rec_item.rec_info { border-left-color: #3b82f6; }
+.o_ai_rec_item.rec_success { border-left-color: #10b981; }
+
+.o_ai_rec_title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+
+.o_ai_rec_desc {
+    font-size: 0.8125rem;
+    color: #64748b;
+    margin-top: 0.15rem;
+}
+
+/* Keyword Cloud */
+.o_kw_cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.o_kw_pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.o_kw_pill .badge_count {
+    background: #e2e8f0;
+    color: #475569;
+    border-radius: 10px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.75rem;
+}
+
+/* Overdue & Lost Deals Table */
+.o_lost_table_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.o_lost_table_card table {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.o_lost_table_card th {
+    background: #f8fafc;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.o_lost_table_card td {
+    padding: 0.875rem 1rem;
+    vertical-align: middle;
+    font-size: 0.875rem;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.o_lost_table_card tr:hover td {
+    background-color: #f8fafc;
+}

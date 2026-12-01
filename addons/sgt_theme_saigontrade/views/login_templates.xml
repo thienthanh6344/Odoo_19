@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CUSTOM SAIGON TRADE LOGIN LAYOUT (SECTION 26) WITH MULTI-LANGUAGE SELECTOR -->
+    <template id="saigontrade_login_layout" inherit_id="web.login_layout" name="Saigon Trade Enterprise Login Layout">
+        <xpath expr="//div[hasclass('container')]" position="replace">
+            <div class="d-flex align-items-center justify-content-center min-vh-100 p-3" style="background-color: #F7F7F8; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+                <style>
+                    .card .btn-primary {
+                        background-color: #C91D25 !important;
+                        border-color: #C91D25 !important;
+                        color: #ffffff !important;
+                        font-weight: 600 !important;
+                        padding: 0.65rem 1.25rem !important;
+                        border-radius: 8px !important;
+                        box-shadow: 0 2px 4px rgba(201, 29, 37, 0.2) !important;
+                    }
+                    .card .btn-primary:hover, .card .btn-primary:focus {
+                        background-color: #A9141B !important;
+                        border-color: #A9141B !important;
+                    }
+                    .card a {
+                        color: #C91D25 !important;
+                    }
+                    .card a:hover {
+                        color: #A9141B !important;
+                        text-decoration: underline !important;
+                    }
+                    .card input:focus {
+                        border-color: #C91D25 !important;
+                        box-shadow: 0 0 0 0.25rem rgba(201, 29, 37, 0.15) !important;
+                    }
+                    .sgt-lang-toggle .btn {
+                        font-size: 0.8rem;
+                        padding: 0.25rem 0.75rem;
+                        border: none;
+                        transition: all 0.2s ease;
+                    }
+                    .sgt-lang-toggle .btn.active {
+                        background-color: #C91D25 !important;
+                        color: #ffffff !important;
+                        font-weight: 600;
+                        box-shadow: 0 1px 3px rgba(201, 29, 37, 0.3);
+                    }
+                </style>
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden w-100" style="max-width: 900px; border: 1px solid #E5E7EB !important;">
+                    <div class="row g-0">
+                        <t t-set="is_vi" t-value="request.httprequest.cookies.get('frontend_lang') == 'vi_VN' or request.env.context.get('lang') == 'vi_VN'"/>
+                        <!-- LEFT BRAND HERO PANEL -->
+                        <div class="col-md-5 d-none d-md-flex flex-column justify-content-between p-5 text-white position-relative" style="background: linear-gradient(135deg, #C91D25 0%, #A9141B 100%);">
+                            <div>
+                                <div class="mb-4">
+                                    <img src="/sgt_theme_saigontrade/static/src/img/saigon_trade_logo.svg" alt="Saigon Trade Logo" style="height: 48px; width: auto;"/>
+                                </div>
+                                <h3 class="fw-bold mb-2 text-white" style="font-size: 1.5rem; letter-spacing: -0.02em;">
+                                    Sài Gòn Trade
+                                </h3>
+                                <p class="small text-white-50 mb-4" style="line-height: 1.5;">
+                                    <t t-if="is_vi">Nền tảng Quản trị Doanh nghiệp Toàn diện: CRM, HRM, AI CV Scanner &amp; Tích hợp Đa kênh Thời gian thực.</t>
+                                    <t t-else="">Enterprise Business Management Platform: CRM, HRM, AI CV Scanner &amp; Real-time Multi-channel Integration.</t>
+                                </p>
+
+                                <div class="d-flex flex-column gap-3 mt-4">
+                                    <div class="d-flex align-items-center gap-2 small">
+                                        <i class="fa fa-check-circle text-white"/> <t t-if="is_vi">Quét CV ứng dụng AI thông minh</t><t t-else="">AI-powered Thiên Scan CV</t>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 small">
+                                        <i class="fa fa-check-circle text-white"/> <t t-if="is_vi">Kết nối Đối tác B2B Matchmaking</t><t t-else="">B2B Contact Match Making</t>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 small">
+                                        <i class="fa fa-check-circle text-white"/> <t t-if="is_vi">Đồng bộ HubSpot &amp; Google Sheets</t><t t-else="">HubSpot &amp; Google Sheets Sync</t>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="small text-white-50 pt-4 border-top border-white-50">
+                                &#169; 2026 SÀI GÒN TRADE. <t t-if="is_vi">Bảo lưu mọi quyền.</t><t t-else="">All rights reserved.</t>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT LOGIN FORM PANEL -->
+                        <div class="col-md-7 p-4 p-md-5 bg-white d-flex flex-column justify-content-center">
+                            <!-- TOP LANGUAGE SELECTOR -->
+                            <div class="d-flex justify-content-end mb-3">
+                                <div class="sgt-lang-toggle btn-group rounded-pill p-1 border bg-light shadow-sm" role="group" aria-label="Language Selector">
+                                    <a t-attf-href="/saigontrade/switch_frontend_lang/vi_VN?redirect={{ request.httprequest.full_path }}"
+                                       t-att-class="'btn btn-sm rounded-pill ' + ('active' if is_vi else 'text-muted')">
+                                        🇻🇳 Tiếng Việt
+                                    </a>
+                                    <a t-attf-href="/saigontrade/switch_frontend_lang/en_US?redirect={{ request.httprequest.full_path }}"
+                                       t-att-class="'btn btn-sm rounded-pill ' + ('active' if not is_vi else 'text-muted')">
+                                        🇬🇧 English
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="text-center mb-4 d-md-none">
+                                <img src="/sgt_theme_saigontrade/static/src/img/saigon_trade_logo.svg" alt="Saigon Trade Logo" style="height: 42px;"/>
+                            </div>
+                            <div class="mb-4">
+                                <h3 class="fw-bold text-dark mb-1" style="font-size: 1.4rem;">
+                                    <t t-if="is_vi">Chào mừng trở lại</t>
+                                    <t t-else="">Welcome back</t>
+                                </h3>
+                                <p class="text-muted small">
+                                    <t t-if="is_vi">Vui lòng đăng nhập để truy cập hệ thống quản trị Saigon Trade.</t>
+                                    <t t-else="">Please sign in to access your business management dashboard.</t>
+                                </p>
+                            </div>
+
+                            <t t-out="0"/>
+
+                            <div class="text-center small mt-4 pt-3 border-top" t-if="not disable_footer">
+                                <span class="text-muted">
+                                    <t t-if="is_vi">Hệ thống Doanh nghiệp Saigon Trade &#8226; Phiên bản Cục bộ</t>
+                                    <t t-else="">Saigon Trade Enterprise Edition &#8226; Local Instance</t>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

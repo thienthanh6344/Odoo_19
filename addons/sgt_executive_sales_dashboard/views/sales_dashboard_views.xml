@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Khai báo Client Action cho OWL Dashboard -->
+    <record id="action_executive_sales_dashboard" model="ir.actions.client">
+        <field name="name">Executive Sales Dashboard</field>
+        <field name="tag">executive_sales_dashboard</field>
+        <field name="target">main</field>
+    </record>
+
+    <!-- Menu trong CRM App: CRM -> Executive Dashboard (Đầu tiên Sequence 1) -->
+    <menuitem
+        id="menu_executive_sales_dashboard_crm"
+        name="Executive Dashboard"
+        parent="crm.crm_menu_root"
+        action="action_executive_sales_dashboard"
+        sequence="1"/>
+
+    <!-- Menu trong Sales App: Sales -> Executive Dashboard (Đầu tiên Sequence 1) -->
+    <menuitem
+        id="menu_executive_sales_dashboard_sale"
+        name="Executive Dashboard"
+        parent="sale.sale_menu_root"
+        action="action_executive_sales_dashboard"
+        sequence="1"/>
+</odoo>

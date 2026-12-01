@@ -1,0 +1,394 @@
+/* CRM Sales Analytics Dashboard Styling (Saigon Trade Red Theme) */
+
+.o_crm_analytics_dashboard {
+    height: 100%;
+    overflow-y: auto;
+    background-color: #F7F7F8;
+    color: #202124;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+/* TOP HEADER */
+.o_crm_dashboard_header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 1.25rem;
+    border: 1px solid #E5E7EB;
+    border-left: 4px solid #C91D25;
+}
+
+.o_crm_header_title h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #202124;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    letter-spacing: -0.01em;
+}
+
+.o_crm_header_title h2 i {
+    color: #C91D25 !important;
+}
+
+.o_crm_header_title p {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.875rem;
+    color: #6B7280;
+}
+
+.o_crm_header_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* FILTER BAR */
+.o_crm_filter_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #E5E7EB;
+    margin-bottom: 1.25rem;
+}
+
+.o_crm_filter_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.o_crm_filter_item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.o_crm_filter_label {
+    font-size: 0.775rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.o_crm_filter_input,
+.o_crm_filter_select {
+    height: 38px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    color: #202124;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.o_crm_filter_input:focus,
+.o_crm_filter_select:focus {
+    border-color: #C91D25;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(201, 29, 37, 0.15);
+}
+
+.o_crm_filter_buttons {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* ALERTS & NOTICES */
+.o_crm_alert {
+    padding: 0.875rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.o_crm_alert_warning {
+    background-color: #FEF3C7;
+    border: 1px solid #FDE68A;
+    color: #B45309;
+}
+
+.o_crm_alert_danger {
+    background-color: #FEE2E2;
+    border: 1px solid #FECACA;
+    color: #DC2626;
+}
+
+/* KPI ROW */
+.o_crm_kpi_row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.o_crm_kpi_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.o_crm_kpi_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border-color: #FCA5A5;
+}
+
+.o_crm_kpi_icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.o_crm_kpi_body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.o_crm_kpi_title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6B7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_crm_kpi_value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #202124;
+    line-height: 1.2;
+    margin-top: 0.2rem;
+}
+
+.o_crm_kpi_subtitle {
+    font-size: 0.75rem;
+    color: #9CA3AF;
+    margin-top: 0.2rem;
+}
+
+/* KPI Color Variations - Saigon Trade Red Accent */
+.kpi_leads .o_crm_kpi_icon { background-color: #FDEBEC; color: #C91D25; }
+.kpi_deals .o_crm_kpi_icon { background-color: #F3F4F6; color: #374151; }
+.kpi_won .o_crm_kpi_icon { background-color: #DCFCE7; color: #16A34A; }
+.kpi_lost .o_crm_kpi_icon { background-color: #FEE2E2; color: #DC2626; }
+.kpi_conv .o_crm_kpi_icon { background-color: #FEF3C7; color: #D97706; }
+.kpi_rev .o_crm_kpi_icon { background-color: #FDEBEC; color: #C91D25; }
+.kpi_avg .o_crm_kpi_icon { background-color: #F3F4F6; color: #4B5563; }
+
+/* CHARTS SECTION */
+.o_crm_charts_row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.o_crm_chart_col_8 { grid-column: span 8; }
+.o_crm_chart_col_4 { grid-column: span 4; }
+.o_crm_chart_col_6 { grid-column: span 6; }
+.o_crm_chart_col_3 { grid-column: span 3; }
+
+@media (max-width: 1200px) {
+    .o_crm_chart_col_8 { grid-column: span 12; }
+    .o_crm_chart_col_4 { grid-column: span 12; }
+    .o_crm_chart_col_6 { grid-column: span 12; }
+    .o_crm_chart_col_3 { grid-column: span 6; }
+}
+
+@media (max-width: 768px) {
+    .o_crm_chart_col_3 { grid-column: span 12; }
+}
+
+.o_crm_chart_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.o_crm_chart_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #F3F4F6;
+    padding-bottom: 0.75rem;
+}
+
+.o_crm_chart_title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #202124;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_crm_chart_title i {
+    color: #C91D25;
+}
+
+.o_crm_chart_container {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    max-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SUMMARY TABLE CARD */
+.o_crm_table_card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 1.25rem;
+}
+
+.o_crm_table_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #F3F4F6;
+    padding-bottom: 0.75rem;
+}
+
+.o_crm_table_title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #202124;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_crm_table_title i {
+    color: #C91D25;
+}
+
+.o_crm_table_container {
+    overflow-x: auto;
+}
+
+.o_crm_summary_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+}
+
+.o_crm_summary_table th {
+    background-color: #F9FAFB;
+    color: #4B5563;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid #E5E7EB;
+}
+
+.o_crm_summary_table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #F3F4F6;
+    color: #202124;
+}
+
+.o_crm_summary_table tbody tr:hover {
+    background-color: #F9FAFB;
+}
+
+/* PAGINATION */
+.o_crm_pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #F3F4F6;
+    font-size: 0.85rem;
+    color: #6B7280;
+}
+
+.o_crm_pagination_buttons {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.o_crm_page_btn {
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #E5E7EB;
+    background: #ffffff;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #4B5563;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.o_crm_page_btn:hover:not(:disabled) {
+    background: #FDEBEC;
+    color: #C91D25;
+    border-color: #FCA5A5;
+}
+
+.o_crm_page_btn.active {
+    background: #C91D25;
+    color: #ffffff;
+    border-color: #C91D25;
+    font-weight: 700;
+}
+
+.o_crm_page_btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

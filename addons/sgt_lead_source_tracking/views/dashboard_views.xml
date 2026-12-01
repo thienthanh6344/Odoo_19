@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CLIENT ACTION: LEAD SOURCE OWL DASHBOARD -->
+    <record id="action_sgt_lead_source_dashboard" model="ir.actions.client">
+        <field name="name">Lead Source Analytics Dashboard</field>
+        <field name="tag">sgt_lead_source_dashboard</field>
+        <field name="target">main</field>
+    </record>
+</odoo>

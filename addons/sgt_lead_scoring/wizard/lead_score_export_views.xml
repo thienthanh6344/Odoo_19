@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgt_lead_score_export_wizard_form" model="ir.ui.view">
+        <field name="name">sgt.lead.score.export.wizard.form</field>
+        <field name="model">sgt.lead.score.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Machine Learning Dataset">
+                <field name="state" invisible="1"/>
+
+                <div invisible="state != 'choose'">
+                    <p class="text-muted">
+                        Generate a Machine Learning (ML) ready CSV dataset containing lead demographic attributes,
+                        engagement metrics (activities, messages, meetings, calls), lead scores, and conversion outcomes.
+                    </p>
+                    <group>
+                        <group string="Timeframe &amp; Filters">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group string="Segmentation">
+                            <field name="score_level"/>
+                            <field name="source_id"/>
+                        </group>
+                    </group>
+                </div>
+
+                <div invisible="state != 'get'">
+                    <div class="alert alert-success d-flex align-items-center" role="alert">
+                        <i class="fa fa-check-circle fa-2x me-3"></i>
+                        <div>
+                            <h5 class="alert-heading mb-1">Dataset Export Ready!</h5>
+                            <p class="mb-0">
+                                Total <strong><field name="record_count" readonly="1" class="oe_inline"/></strong> leads exported.
+                                Click the link below to download your CSV file.
+                            </p>
+                        </div>
+                    </div>
+                    <group>
+                        <field name="file_name" invisible="1"/>
+                        <field name="file_data" filename="file_name" widget="binary" string="Download CSV File"/>
+                    </group>
+                </div>
+
+                <footer>
+                    <button name="action_export_csv"
+                            string="Export CSV Dataset"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'choose'"/>
+                    <button string="Close"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sgt_lead_score_export_wizard" model="ir.actions.act_window">
+        <field name="name">Export ML Dataset</field>
+        <field name="res_model">sgt.lead.score.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,285 @@
+/* ==========================================================================
+   SAIGON TRADE ENTERPRISE MAIN DASHBOARD STYLING
+   File: sgt_contact_sync/static/src/css/saigontrade_dashboard.css
+   ========================================================================== */
+
+.sgt-main-dashboard {
+    height: 100%;
+    overflow-y: auto;
+    background-color: #F7F7F8;
+    color: #202124;
+    padding: 24px 32px;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 1. GREETING HERO SECTION */
+.sgt-dashboard-hero {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 24px 28px;
+    border: 1px solid #E5E7EB;
+    border-left: 5px solid #C91D25;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sgt-hero-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #202124;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.02em;
+}
+
+.sgt-hero-subtitle {
+    font-size: 0.92rem;
+    color: #6B7280;
+    margin: 0;
+}
+
+.sgt-hero-badge {
+    background: #FDEBEC;
+    color: #C91D25;
+    border: 1px solid #FCA5A5;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 2. KPI CARDS GRID */
+.sgt-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1400px) {
+    .sgt-kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sgt-kpi-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.sgt-kpi-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    cursor: pointer;
+}
+
+.sgt-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    border-color: #FCA5A5;
+}
+
+.sgt-kpi-card.highlight {
+    border-top: 3px solid #C91D25;
+}
+
+.sgt-kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.sgt-kpi-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6B7280;
+}
+
+.sgt-kpi-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.sgt-kpi-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #202124;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+}
+
+.sgt-kpi-value.red-accent {
+    color: #C91D25 !important;
+}
+
+.sgt-kpi-trend {
+    font-size: 0.76rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sgt-trend-up {
+    color: #16A34A;
+}
+
+.sgt-trend-neutral {
+    color: #6B7280;
+}
+
+/* 3. QUICK ACTIONS BAR */
+.sgt-quick-actions {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sgt-quick-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+    margin-right: 8px;
+}
+
+.sgt-quick-btn {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #374151;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.sgt-quick-btn:hover {
+    background: #FDEBEC;
+    color: #C91D25;
+    border-color: #FCA5A5;
+}
+
+/* 4. CONTENT TWO-COLUMN GRID */
+.sgt-dashboard-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 1100px) {
+    .sgt-dashboard-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sgt-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.sgt-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #F3F4F6;
+    padding-bottom: 12px;
+}
+
+.sgt-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #202124;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sgt-card-title i {
+    color: #C91D25;
+}
+
+.sgt-card-action {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #C91D25;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sgt-card-action:hover {
+    text-decoration: underline;
+}
+
+/* Custom Clean Table */
+.sgt-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.86rem;
+}
+
+.sgt-table th {
+    background: #F9FAFB;
+    color: #4B5563;
+    font-weight: 700;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 12px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.sgt-table td {
+    padding: 12px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #202124;
+    vertical-align: middle;
+}
+
+.sgt-table tbody tr:hover {
+    background-color: #F9FAFB;
+}

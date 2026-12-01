@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_meeting_evaluation_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="font-family: 'DejaVu Sans', 'Liberation Sans', Roboto, sans-serif; font-size: 13px; color: #2b2b2b; line-height: 1.5;">
+                    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+                    <style type="text/css">
+                        <![CDATA[
+                        @charset "UTF-8";
+                        * {
+                            font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif !important;
+                        }
+                        ]]>
+                    </style>
+
+                    <!-- Company Header -->
+                    <table style="width: 100%; border-bottom: 2px solid #c4161c; padding-bottom: 8px; margin-bottom: 15px;">
+                        <tr>
+                            <td style="width: 60%; vertical-align: top;">
+                                <div style="font-size: 16px; font-weight: bold; color: #c4161c; text-transform: uppercase;">
+                                    CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ THƯƠNG MẠI SÀI GÒN
+                                </div>
+                                <div style="font-size: 13px; font-weight: 600; color: #555;">SAIGONTRADE GROUP</div>
+                                <div style="font-size: 11px; color: #666; margin-top: 4px;">
+                                    Tòa nhà Saigon Trade Center, 37 Tôn Đức Thắng, P. Bến Nghé, Quận 1, TP.HCM<br/>
+                                    Hotline: 1900 6868 | Email: contact@saigontrade.vn | Website: https://saigontrade.vn
+                                </div>
+                            </td>
+                            <td style="width: 40%; text-align: right; vertical-align: top;">
+                                <div style="font-size: 18px; font-weight: bold; color: #c4161c;">
+                                    SGT COMPLIANCE
+                                </div>
+                                <div style="font-size: 11px; color: #777;">Hệ Thống Đánh Giá Tác Phong Chuẩn Hóa</div>
+                                <div style="font-size: 12px; font-weight: bold; margin-top: 6px; color: #333;">
+                                    Mã Phiếu: <span t-field="doc.name"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Document Title -->
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="font-size: 20px; font-weight: bold; color: #1a1a1a; margin: 0; text-transform: uppercase;">
+                            PHIẾU ĐÁNH GIÁ TÁC PHONG CUỘC HỌP
+                        </h2>
+                        <div style="font-size: 12px; color: #666; font-style: italic;">
+                            (Quy chuẩn tác phong tiếp khách &amp; họp đối tác B2B - Tiêu chuẩn SaigonTrade)
+                        </div>
+                    </div>
+
+                    <!-- Meeting Info Box -->
+                    <table style="width: 100%; border: 1px solid #e0e0e0; background-color: #f9f9f9; border-radius: 6px; margin-bottom: 20px; border-collapse: separate; border-spacing: 0;">
+                        <tr>
+                            <td style="padding: 10px 15px; width: 50%; vertical-align: top; border-right: 1px solid #e0e0e0;">
+                                <div style="margin-bottom: 6px;"><strong>Tiêu đề cuộc họp: </strong><span t-field="doc.meeting_title"/></div>
+                                <div style="margin-bottom: 6px;"><strong>Thời gian họp: </strong><span t-field="doc.meeting_date"/></div>
+                                <div style="margin-bottom: 6px;"><strong>Hình thức: </strong><span t-field="doc.meeting_type"/></div>
+                                <div t-if="doc.meeting_url" style="word-break: break-all;"><strong>Link bản ghi: </strong><span t-field="doc.meeting_url"/></div>
+                            </td>
+                            <td style="padding: 10px 15px; width: 50%; vertical-align: top;">
+                                <div style="margin-bottom: 6px;"><strong>Nhân viên: </strong><span t-field="doc.employee_id.name"/></div>
+                                <div style="margin-bottom: 6px;"><strong>Phòng ban: </strong><span t-field="doc.department_id.name"/></div>
+                                <div style="margin-bottom: 6px;"><strong>Khách hàng / Đối tác: </strong><span t-field="doc.partner_id.name"/></div>
+                                <div style="margin-bottom: 6px;"><strong>Người đánh giá: </strong><span t-field="doc.evaluator_id.name"/> (<span t-field="doc.evaluation_date"/>)</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Score Card & Rating Banner -->
+                    <table style="width: 100%; margin-bottom: 20px; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 50%; background-color: #fdf2f2; border: 2px solid #c4161c; border-radius: 6px; padding: 12px; text-align: center;">
+                                <div style="font-size: 13px; color: #666; text-transform: uppercase; font-weight: 600;">Tổng Điểm Đạt Được</div>
+                                <div style="font-size: 32px; font-weight: bold; color: #c4161c; margin: 4px 0;">
+                                    <span t-field="doc.total_score"/> <span style="font-size: 18px; color: #888;">/ 100</span>
+                                </div>
+                                <div style="font-size: 12px; color: #444;">Tỷ lệ tuân thủ: <strong><span t-field="doc.compliance_rate"/>%</strong></div>
+                            </td>
+                            <td style="width: 5%;"/>
+                            <td style="width: 45%; background-color: #f0f7ff; border: 2px solid #0066cc; border-radius: 6px; padding: 12px; text-align: center;">
+                                <div style="font-size: 13px; color: #666; text-transform: uppercase; font-weight: 600;">Xếp Loại Tác Phong</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #0066cc; margin: 8px 0;">
+                                    <span t-field="doc.rating"/>
+                                </div>
+                                <div style="font-size: 12px; color: #444;">Trạng thái: <strong><span t-field="doc.state"/></strong></div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Detailed 4-Criteria Evaluation Table -->
+                    <h3 style="font-size: 15px; font-weight: bold; color: #c4161c; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 10px;">
+                        BẢNG ĐÁNH GIÁ CHI TIẾT 4 TIÊU CHÍ CHUẨN HÓA
+                    </h3>
+
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px;">
+                        <thead>
+                            <tr style="background-color: #c4161c; color: #ffffff;">
+                                <th style="border: 1px solid #c4161c; padding: 8px; text-align: center; width: 5%;">STT</th>
+                                <th style="border: 1px solid #c4161c; padding: 8px; text-align: left; width: 25%;">Tiêu chí đánh giá</th>
+                                <th style="border: 1px solid #c4161c; padding: 8px; text-align: center; width: 12%;">Kết quả</th>
+                                <th style="border: 1px solid #c4161c; padding: 8px; text-align: center; width: 10%;">Điểm số</th>
+                                <th style="border: 1px solid #c4161c; padding: 8px; text-align: left; width: 48%;">Căn cứ đánh giá &amp; Nhận xét chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 1. Uniform -->
+                            <tr style="background-color: #ffffff;">
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">1</td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <strong>Đồng phục công ty</strong><br/>
+                                    <span style="font-size: 10px; color: #777;">Áo Polo đỏ SGT có cổ bẻ</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+                                    <span t-if="doc.has_uniform == 'compliant'" style="color: #28a745; font-weight: bold;">✓ ĐẠT</span>
+                                    <span t-elif="doc.has_uniform == 'partial'" style="color: #ff9900; font-weight: bold;">⚠ MỘT PHẦN</span>
+                                    <span t-else="" style="color: #dc3545; font-weight: bold;">✗ KHÔNG ĐẠT</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">
+                                    <span t-field="doc.uniform_score"/> / 25
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <span t-field="doc.uniform_notes"/>
+                                </td>
+                            </tr>
+
+                            <!-- 2. Badge -->
+                            <tr style="background-color: #f9f9f9;">
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">2</td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <strong>Thẻ đeo nhân viên</strong><br/>
+                                    <span style="font-size: 10px; color: #777;">Dây đeo + Bảng tên SGT</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+                                    <span t-if="doc.has_badge == 'compliant'" style="color: #28a745; font-weight: bold;">✓ ĐẠT</span>
+                                    <span t-else="" style="color: #dc3545; font-weight: bold;">✗ KHÔNG ĐẠT</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">
+                                    <span t-field="doc.badge_score"/> / 25
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <span t-field="doc.badge_notes"/>
+                                </td>
+                            </tr>
+
+                            <!-- 3. Logo -->
+                            <tr style="background-color: #ffffff;">
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">3</td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <strong>Logo công ty</strong><br/>
+                                    <span style="font-size: 10px; color: #777;">Logo SGT trên áo / nền / slide</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+                                    <span t-if="doc.has_logo == 'compliant'" style="color: #28a745; font-weight: bold;">✓ ĐẠT</span>
+                                    <span t-elif="doc.has_logo == 'partial'" style="color: #ff9900; font-weight: bold;">⚠ MỘT PHẦN</span>
+                                    <span t-else="" style="color: #dc3545; font-weight: bold;">✗ KHÔNG ĐẠT</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">
+                                    <span t-field="doc.logo_score"/> / 25
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <span t-field="doc.logo_notes"/>
+                                </td>
+                            </tr>
+
+                            <!-- 4. Background -->
+                            <tr style="background-color: #f9f9f9;">
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">4</td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <strong>Background công ty</strong><br/>
+                                    <span style="font-size: 10px; color: #777;">Virtual BG SGT Landmark 81</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+                                    <span t-if="doc.has_background == 'compliant'" style="color: #28a745; font-weight: bold;">✓ ĐẠT</span>
+                                    <span t-elif="doc.has_background == 'partial'" style="color: #ff9900; font-weight: bold;">⚠ MỘT PHẦN</span>
+                                    <span t-else="" style="color: #dc3545; font-weight: bold;">✗ KHÔNG ĐẠT</span>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; font-weight: bold;">
+                                    <span t-field="doc.background_score"/> / 25
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <span t-field="doc.background_notes"/>
+                                </td>
+                            </tr>
+
+                            <!-- Total -->
+                            <tr style="background-color: #f2f2f2; font-weight: bold;">
+                                <td colspan="3" style="border: 1px solid #ddd; padding: 8px; text-align: right; text-transform: uppercase;">TỔNG ĐIỂM ĐÁNH GIÁ:</td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center; color: #c4161c; font-size: 14px;">
+                                    <span t-field="doc.total_score"/> / 100
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; font-weight: normal;">
+                                    Đạt chuẩn khi đạt tối thiểu 70/100 điểm.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Screenshots Evidence Section -->
+                    <t t-if="doc.screenshot_ids">
+                        <h3 style="font-size: 14px; font-weight: bold; color: #c4161c; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 10px;">
+                            HÌNH ẢNH BẰNG CHỨNG TRÍCH XUẤT TỪ CUỘC HỌP
+                        </h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr>
+                                <t t-foreach="doc.screenshot_ids[:2]" t-as="sc">
+                                    <td style="width: 50%; vertical-align: top; padding: 6px; text-align: center; border: 1px solid #eee;">
+                                        <img t-if="sc.image" t-att-src="image_data_uri(sc.image)" style="max-width: 100%; max-height: 140px; border-radius: 4px; border: 1px solid #ccc;"/>
+                                        <div style="font-size: 11px; font-weight: bold; margin-top: 4px;">
+                                            <span t-if="sc.participant_type == 'employee'" style="color: #0d6efd;">[Nhân viên SGT] </span>
+                                            <span t-elif="sc.participant_type == 'partner'" style="color: #0dcaf0;">[Đối tác / Khách hàng] </span>
+                                            <span t-field="sc.person_name"/> (<span t-field="sc.timestamp_formatted"/>)
+                                        </div>
+                                        <div style="font-size: 10px; color: #666;"><span t-field="sc.ai_detection_notes"/></div>
+                                    </td>
+                                </t>
+                            </tr>
+                        </table>
+                    </t>
+
+                    <!-- AI Summary & Recommendations -->
+                    <table style="width: 100%; border: 1px solid #ddd; background-color: #fafafa; border-radius: 6px; margin-bottom: 25px; padding: 10px;">
+                        <tr>
+                            <td>
+                                <div style="font-weight: bold; color: #333; margin-bottom: 5px;">TÓM TẮT ĐÁNH GIÁ &amp; KHUYẾN NGHỊ:</div>
+                                <div style="font-size: 12px; margin-bottom: 8px; line-height: 1.6;"><span t-field="doc.ai_summary"/></div>
+                                <div t-if="doc.recommendations" style="font-size: 12px; color: #b71c1c; font-style: italic; line-height: 1.6;">
+                                    <strong>Biện pháp khắc phục:</strong><br/>
+                                    <span t-field="doc.recommendations"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Signatures -->
+                    <table style="width: 100%; text-align: center; margin-top: 30px; page-break-inside: avoid;">
+                        <tr>
+                            <td style="width: 50%;">
+                                <div style="font-weight: bold; text-transform: uppercase; font-size: 12px;">NHÂN VIÊN THAM GIA HỌP</div>
+                                <div style="font-size: 11px; color: #777; margin-bottom: 50px;">(Ký và ghi rõ họ tên)</div>
+                                <div style="font-weight: bold; font-size: 13px;"><span t-field="doc.employee_id.name"/></div>
+                            </td>
+                            <td style="width: 50%;">
+                                <div style="font-weight: bold; text-transform: uppercase; font-size: 12px; color: #c4161c;">BAN GIÁM SÁT TÁC PHONG SGT</div>
+                                <div style="font-size: 11px; color: #777; margin-bottom: 50px;">(Ký duyệt &amp; đóng dấu)</div>
+                                <div style="font-weight: bold; font-size: 13px;"><span t-field="doc.evaluator_id.name"/></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_sgt_pipeline_aging_report_tree" model="ir.ui.view">
+        <field name="name">sgt.pipeline.aging.report.list</field>
+        <field name="model">sgt.pipeline.aging.report</field>
+        <field name="arch" type="xml">
+            <list string="Pipeline Aging Analysis"
+                  decoration-danger="is_overdue"
+                  decoration-warning="stage_aging_status == 'warning'"
+                  decoration-success="stage_aging_status == 'normal'"
+                  default_order="age_days desc, id desc">
+                <field name="lead_name"/>
+                <field name="partner_id"/>
+                <field name="stage_id"/>
+                <field name="entered_stage_date"/>
+                <field name="age_days" string="Age (Days)"/>
+                <field name="max_stage_days" string="SLA (Days)"/>
+                <field name="days_overdue" string="Overdue (Days)" optional="show"/>
+                <field name="stage_aging_status" widget="badge"
+                       decoration-danger="stage_aging_status == 'overdue'"
+                       decoration-warning="stage_aging_status == 'warning'"
+                       decoration-success="stage_aging_status == 'normal'"/>
+                <field name="aging_bracket" widget="badge" optional="show"/>
+                <field name="expected_revenue" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                <field name="probability" widget="progressbar" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="team_id" optional="hide"/>
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="company_currency" column_invisible="True"/>
+                <button name="action_open_deal" type="object" string="Open Deal" icon="fa-external-link" class="btn btn-sm btn-outline-secondary"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_sgt_pipeline_aging_report_pivot" model="ir.ui.view">
+        <field name="name">sgt.pipeline.aging.report.pivot</field>
+        <field name="model">sgt.pipeline.aging.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Pipeline Aging Matrix">
+                <field name="stage_id" type="row"/>
+                <field name="user_id" type="row"/>
+                <field name="stage_aging_status" type="col"/>
+                <field name="age_days" type="measure"/>
+                <field name="expected_revenue" type="measure"/>
+                <field name="days_overdue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_sgt_pipeline_aging_report_graph" model="ir.ui.view">
+        <field name="name">sgt.pipeline.aging.report.graph</field>
+        <field name="model">sgt.pipeline.aging.report</field>
+        <field name="arch" type="xml">
+            <graph string="Stage Aging Comparison" type="bar">
+                <field name="stage_id"/>
+                <field name="age_days" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_sgt_pipeline_aging_report_search" model="ir.ui.view">
+        <field name="name">sgt.pipeline.aging.report.search</field>
+        <field name="model">sgt.pipeline.aging.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Pipeline Aging">
+                <field name="lead_name"/>
+                <field name="partner_id"/>
+                <field name="stage_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <separator/>
+                <filter string="Overdue Deals (SLA Exceeded)" name="filter_overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter string="At Risk Deals" name="filter_warning" domain="[('stage_aging_status', '=', 'warning')]"/>
+                <filter string="On Track Deals" name="filter_normal" domain="[('stage_aging_status', '=', 'normal')]"/>
+                <separator/>
+                <filter string="0 - 7 Days" name="bracket_0_7" domain="[('aging_bracket', '=', 'b0_7')]"/>
+                <filter string="8 - 14 Days" name="bracket_8_14" domain="[('aging_bracket', '=', 'b8_14')]"/>
+                <filter string="15 - 30 Days" name="bracket_15_30" domain="[('aging_bracket', '=', 'b15_30')]"/>
+                <filter string="30+ Days (Stagnant)" name="bracket_30_plus" domain="[('aging_bracket', '=', 'b30_plus')]"/>
+                <group>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Salesperson / Owner" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Sales Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Aging Status" name="group_status" context="{'group_by': 'stage_aging_status'}"/>
+                    <filter string="Aging Bracket" name="group_bracket" context="{'group_by': 'aging_bracket'}"/>
+                    <filter string="Entered Month" name="group_month" context="{'group_by': 'entered_stage_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_sgt_pipeline_aging_report" model="ir.actions.act_window">
+        <field name="name">Pipeline Aging Report</field>
+        <field name="res_model">sgt.pipeline.aging.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="view_sgt_pipeline_aging_report_search"/>
+        <field name="context">{'search_default_filter_overdue': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No pipeline aging data found!
+            </p>
+            <p>
+                Analyze stage duration, SLA thresholds, and detect bottlenecks across your entire sales pipeline.
+            </p>
+        </field>
+    </record>
+
+    <!-- Shortcut Action for Overdue Deals Only -->
+    <record id="action_sgt_pipeline_aging_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Stagnant Deals</field>
+        <field name="res_model">sgt.pipeline.aging.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="view_sgt_pipeline_aging_report_search"/>
+        <field name="domain">[('is_overdue', '=', True)]</field>
+        <field name="context">{'search_default_filter_overdue': 1}</field>
+    </record>
+</odoo>

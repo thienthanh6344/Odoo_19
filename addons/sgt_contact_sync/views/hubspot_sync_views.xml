@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HubSpot Sync Log List View -->
+    <record id="view_sgt_hubspot_sync_log_list" model="ir.ui.view">
+        <field name="name">sgt.hubspot.sync.log.list</field>
+        <field name="model">sgt.hubspot.sync.log</field>
+        <field name="arch" type="xml">
+            <list string="HubSpot Sync Logs" create="false" edit="false" decoration-danger="status == 'error'" decoration-success="status == 'success'">
+                <field name="sync_date"/>
+                <field name="sync_mode"/>
+                <field name="status"/>
+                <field name="fetched"/>
+                <field name="created"/>
+                <field name="updated"/>
+                <field name="skipped"/>
+                <field name="errors"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- HubSpot Sync Log Form View -->
+    <record id="view_sgt_hubspot_sync_log_form" model="ir.ui.view">
+        <field name="name">sgt.hubspot.sync.log.form</field>
+        <field name="model">sgt.hubspot.sync.log</field>
+        <field name="arch" type="xml">
+            <form string="HubSpot Sync Log" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sync_date"/>
+                            <field name="sync_mode"/>
+                            <field name="status"/>
+                        </group>
+                        <group>
+                            <field name="fetched"/>
+                            <field name="created"/>
+                            <field name="updated"/>
+                            <field name="skipped"/>
+                            <field name="errors"/>
+                        </group>
+                    </group>
+                    <group string="Summary">
+                        <field name="message" readonly="1"/>
+                    </group>
+                    <group string="Detailed Log">
+                        <field name="details" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for HubSpot Sync Logs -->
+    <record id="action_sgt_hubspot_sync_log" model="ir.actions.act_window">
+        <field name="name">HubSpot Sync Logs</field>
+        <field name="res_model">sgt.hubspot.sync.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Items under CRM Configuration -->
+    <menuitem
+        id="menu_sgt_hubspot_sync_wizard"
+        name="Sync HubSpot Contacts"
+        parent="crm.crm_menu_config"
+        action="action_sgt_hubspot_sync_wizard"
+        sequence="95"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="menu_sgt_hubspot_sync_log"
+        name="HubSpot Sync Logs"
+        parent="crm.crm_menu_config"
+        action="action_sgt_hubspot_sync_log"
+        sequence="96"
+        groups="base.group_user"
+    />
+</odoo>

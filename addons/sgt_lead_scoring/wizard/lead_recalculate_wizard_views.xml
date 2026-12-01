@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgt_lead_recalculate_wizard_form" model="ir.ui.view">
+        <field name="name">sgt.lead.recalculate.wizard.form</field>
+        <field name="model">sgt.lead.recalculate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Recalculate All Lead Scores">
+                <p class="text-muted">
+                    This utility will re-evaluate all active scoring rules across CRM leads in safe batches,
+                    updating scores, level classifications (HOT / WARM / COLD), and logging score history.
+                </p>
+                <group>
+                    <field name="scope" widget="radio"/>
+                    <field name="batch_size"/>
+                </group>
+                <footer>
+                    <button name="action_recalculate"
+                            string="Run Batch Recalculation"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sgt_lead_recalculate_wizard" model="ir.actions.act_window">
+        <field name="name">Recalculate All Leads</field>
+        <field name="res_model">sgt.lead.recalculate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

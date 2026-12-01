@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Competitor Form View -->
+    <record id="view_crm_competitor_form" model="ir.ui.view">
+        <field name="name">crm.competitor.form</field>
+        <field name="model">crm.competitor</field>
+        <field name="arch" type="xml">
+            <form string="Đối thủ cạnh tranh">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lost_deals"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-thumbs-down">
+                            <field name="lost_lead_count" widget="statinfo" string="Deals Thua"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Lưu Trữ" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Tên Đối Thủ Cạnh Tranh"/>
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: MISA, Viettel Solutions, Base.vn..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin chung">
+                            <field name="website" widget="url" placeholder="https://..."/>
+                            <field name="market_share_tier"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Thống kê thiệt hại">
+                            <field name="lost_revenue_total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Phân Tích Cạnh Tranh" name="page_analysis">
+                            <group>
+                                <field name="strengths" placeholder="Liệt kê thế mạnh của đối thủ: Giá rẻ, thương hiệu mạnh, hệ sinh thái rộng, chính sách chiết khấu sâu..."/>
+                                <field name="weaknesses" placeholder="Liệt kê điểm yếu của đối thủ: Hỗ trợ chậm, ít tùy biến, thiếu tính năng nâng cao, giao diện phức tạp..."/>
+                            </group>
+                        </page>
+                        <page string="Danh Sách Deal Thua Đối Thủ Này" name="page_lost_leads">
+                            <field name="lost_lead_ids" readonly="1">
+                                <list decoration-danger="expected_revenue &gt; 100000000">
+                                    <field name="name" string="Tên Deal"/>
+                                    <field name="partner_id" string="Khách hàng"/>
+                                    <field name="user_id" string="Salesperson" widget="many2one_avatar_user"/>
+                                    <field name="expected_revenue" widget="monetary"/>
+                                    <field name="lost_reason_id" string="Lý do"/>
+                                    <field name="lost_category" widget="badge"/>
+                                    <field name="lost_date" string="Ngày mất"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Competitor List View -->
+    <record id="view_crm_competitor_tree" model="ir.ui.view">
+        <field name="name">crm.competitor.list</field>
+        <field name="model">crm.competitor</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách đối thủ cạnh tranh">
+                <field name="name"/>
+                <field name="website" widget="url" optional="show"/>
+                <field name="market_share_tier" widget="badge"/>
+                <field name="lost_lead_count" string="Số Deal Thua"/>
+                <field name="lost_revenue_total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Competitor Search View -->
+    <record id="view_crm_competitor_search" model="ir.ui.view">
+        <field name="name">crm.competitor.search</field>
+        <field name="model">crm.competitor</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm đối thủ">
+                <field name="name"/>
+                <field name="website"/>
+                <filter string="Tier 1 - Thị phần dẫn đầu" name="filter_tier_1" domain="[('market_share_tier', '=', 'tier_1')]"/>
+                <filter string="Tier 2 - Đang phát triển" name="filter_tier_2" domain="[('market_share_tier', '=', 'tier_2')]"/>
+                <separator/>
+                <filter string="Đã Lưu Trữ" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Phân khúc" name="group_tier" context="{'group_by': 'market_share_tier'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Competitor Action -->
+    <record id="action_crm_competitor" model="ir.actions.act_window">
+        <field name="name">Đối Thủ Cạnh Tranh</field>
+        <field name="res_model">crm.competitor</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_crm_competitor_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có đối thủ cạnh tranh nào được ghi nhận!
+            </p>
+            <p>
+                Tạo hồ sơ đối thủ cạnh tranh để phân tích các yếu tố thị phần và lý do khách hàng chọn giải pháp khác.
+            </p>
+        </field>
+    </record>
+</odoo>

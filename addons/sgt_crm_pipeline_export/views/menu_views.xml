@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu Item in CRM -> Reporting -->
+    <menuitem id="menu_crm_pipeline_export_wizard"
+              name="Xuất Pipeline Ra Excel (XLSX)"
+              parent="crm.crm_menu_report"
+              action="action_crm_pipeline_export_wizard"
+              sequence="25"/>
+
+    <!-- Action Binding on crm.lead (Action menu in List / Form / Kanban) -->
+    <record id="action_crm_lead_export_pipeline_excel" model="ir.actions.act_window">
+        <field name="name">Xuất Pipeline Ra Excel (XLSX)</field>
+        <field name="res_model">crm.pipeline.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+</odoo>

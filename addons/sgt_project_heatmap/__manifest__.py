@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "SGT Vietnam Project Heatmap & Geo Analytics",
+    "summary": "Vietnam Project Heatmap & Geo Analytics with Goong API, Leaflet Heatmap, and Cluster Analytics",
+    "version": "19.0.1.0.0",
+    "category": "Sales/CRM",
+    "author": "SGT",
+    "license": "LGPL-3",
+    "depends": ["base", "contacts", "crm", "sale", "sgt_contact_matchmaking"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/ir_config_parameter_data.xml",
+        "views/project_attribute_views.xml",
+        "views/project_heatmap_views.xml",
+        "views/res_partner_views.xml",
+        "views/menu_views.xml",
+        "data/demo_project_data.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "sgt_project_heatmap/static/src/lib/leaflet.css",
+            "sgt_project_heatmap/static/src/lib/MarkerCluster.css",
+            "sgt_project_heatmap/static/src/lib/MarkerCluster.Default.css",
+            "sgt_project_heatmap/static/src/css/project_heatmap.css",
+            "sgt_project_heatmap/static/src/lib/leaflet.js",
+            "sgt_project_heatmap/static/src/lib/leaflet-heat.js",
+            "sgt_project_heatmap/static/src/lib/leaflet.markercluster.js",
+            "sgt_project_heatmap/static/src/js/project_heatmap_dashboard.js",
+            "sgt_project_heatmap/static/src/xml/project_heatmap_dashboard.xml",
+        ],
+    },
+    "application": True,
+    "installable": True,
+    "auto_install": False,
+}

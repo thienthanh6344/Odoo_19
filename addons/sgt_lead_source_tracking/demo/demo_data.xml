@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo Leads to immediately populate Dashboard -->
+    <record id="lead_demo_fb_won_1" model="crm.lead">
+        <field name="name">Demo Lead FB 01 - Tập đoàn ABC</field>
+        <field name="lead_source_id" ref="sgt_lead_source_tracking.source_demo_facebook"/>
+        <field name="campaign_id" ref="sgt_lead_source_tracking.campaign_demo_fb_oct"/>
+        <field name="probability">100.0</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="expected_revenue">20000000</field>
+        <field name="type">opportunity</field>
+    </record>
+
+    <record id="lead_demo_fb_won_2" model="crm.lead">
+        <field name="name">Demo Lead FB 02 - Doanh nghiệp XYZ</field>
+        <field name="lead_source_id" ref="sgt_lead_source_tracking.source_demo_facebook"/>
+        <field name="campaign_id" ref="sgt_lead_source_tracking.campaign_demo_fb_oct"/>
+        <field name="probability">100.0</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="expected_revenue">20000000</field>
+        <field name="type">opportunity</field>
+    </record>
+
+    <record id="lead_demo_web_won_1" model="crm.lead">
+        <field name="name">Demo Lead Web 01 - Công ty Công nghệ Alpha</field>
+        <field name="lead_source_id" ref="sgt_lead_source_tracking.source_demo_website"/>
+        <field name="campaign_id" ref="sgt_lead_source_tracking.campaign_demo_web_oct"/>
+        <field name="probability">100.0</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="expected_revenue">22500000</field>
+        <field name="type">opportunity</field>
+    </record>
+
+    <record id="lead_demo_evt_won_1" model="crm.lead">
+        <field name="name">Demo Lead Event 01 - Nhà máy Sản xuất Delta</field>
+        <field name="lead_source_id" ref="sgt_lead_source_tracking.source_demo_event"/>
+        <field name="campaign_id" ref="sgt_lead_source_tracking.campaign_demo_event_expo"/>
+        <field name="probability">100.0</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="expected_revenue">19444444</field>
+        <field name="type">opportunity</field>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_deal_gsheet_queue_user,sgt.deal.gsheet.queue.user,model_sgt_deal_gsheet_queue,base.group_user,1,1,1,1
+access_sgt_deal_gsheet_log_user,sgt.deal.gsheet.log.user,model_sgt_deal_gsheet_log,base.group_user,1,1,1,1
+access_sgt_deal_gsheet_queue_admin,sgt.deal.gsheet.queue.admin,model_sgt_deal_gsheet_queue,base.group_system,1,1,1,1
+access_sgt_deal_gsheet_log_admin,sgt.deal.gsheet.log.admin,model_sgt_deal_gsheet_log,base.group_system,1,1,1,1

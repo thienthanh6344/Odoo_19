@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CRM Lead Form Extension -->
+    <record id="view_crm_lead_form_aging" model="ir.ui.view">
+        <field name="name">crm.lead.form.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Header button to dispatch manual escalation alert -->
+            <xpath expr="//header" position="inside">
+                <button name="action_send_manual_overdue_alert"
+                        type="object"
+                        string="Gửi Cảnh Báo Quá Hạn"
+                        class="btn-danger"
+                        icon="fa-bell"
+                        invisible="not is_overdue_stage"/>
+            </xpath>
+
+            <!-- Sheet Overdue Banner -->
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger d-flex align-items-center mb-2" role="alert" invisible="not is_overdue_stage">
+                    <i class="fa fa-exclamation-triangle fa-2x me-3 text-danger" title="Overdue Warning"/>
+                    <div class="flex-grow-1">
+                        <strong class="d-block">CẢNH BÁO QUÁ HẠN GIAI ĐOẠN (Pipeline Aging Overdue)</strong>
+                        <span>Cơ hội này đã lưu lại giai đoạn <b><field name="stage_id" readonly="1" class="d-inline"/></b> được <b><field name="age_days" readonly="1" class="d-inline"/> ngày</b> (Vượt ngưỡng SLA cho phép <b><field name="days_overdue" readonly="1" class="d-inline"/> ngày</b>).</span>
+                    </div>
+                </div>
+                <div class="alert alert-warning d-flex align-items-center mb-2" role="alert" invisible="stage_aging_status != 'warning'">
+                    <i class="fa fa-clock-o fa-2x me-3 text-warning" title="Warning Aging"/>
+                    <div>
+                        <strong>CẢNH BÁO CẬN HẠN:</strong> Cơ hội đã lưu lại <b><field name="age_days" readonly="1" class="d-inline"/> ngày</b>, sắp vượt ngưỡng thời gian tối đa cho phép.
+                    </div>
+                </div>
+            </xpath>
+
+            <!-- Aging Fields in Lead Form -->
+            <xpath expr="//group[@name='opportunity_partner']/field[@name='partner_id']" position="after">
+                <field name="entered_stage_date"/>
+                <label for="age_days" string="Stage Aging"/>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold"><field name="age_days"/> ngày</span>
+                    <field name="stage_aging_status" widget="badge"
+                           decoration-danger="stage_aging_status == 'overdue'"
+                           decoration-warning="stage_aging_status == 'warning'"
+                           decoration-success="stage_aging_status == 'normal'"/>
+                    <span class="text-muted small" invisible="not stage_max_days">
+                        (SLA: <field name="stage_max_days" class="d-inline"/> ngày)
+                    </span>
+                </div>
+                <field name="is_overdue_stage" invisible="1"/>
+                <field name="days_overdue" invisible="not is_overdue_stage"/>
+                <field name="overdue_alert_sent" invisible="1"/>
+            </xpath>
+
+            <!-- Notebook Tab for Stage Transition History -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Stage History &amp; Aging" name="page_stage_history">
+                    <group>
+                        <group string="Stage Timeline Metrics">
+                            <field name="entered_stage_date"/>
+                            <field name="age_days"/>
+                            <field name="days_overdue" invisible="not is_overdue_stage"/>
+                        </group>
+                        <group string="SLA Status">
+                            <field name="stage_max_days"/>
+                            <field name="stage_warning_days"/>
+                            <field name="stage_aging_status" widget="badge"
+                                   decoration-danger="stage_aging_status == 'overdue'"
+                                   decoration-warning="stage_aging_status == 'warning'"
+                                   decoration-success="stage_aging_status == 'normal'"/>
+                        </group>
+                    </group>
+                    <h4 class="mt-3 text-muted"><i class="fa fa-history me-1" title="History"/> Stage Transition History Log</h4>
+                    <field name="stage_history_ids" readonly="1">
+                        <list default_order="entered_date desc" decoration-danger="was_overdue" decoration-info="is_current_stage">
+                            <field name="stage_id"/>
+                            <field name="entered_date"/>
+                            <field name="exit_date"/>
+                            <field name="duration_display"/>
+                            <field name="max_days"/>
+                            <field name="was_overdue" widget="boolean_toggle"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="is_current_stage" column_invisible="True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Opportunity List View Extension -->
+    <record id="view_crm_lead_tree_aging" model="ir.ui.view">
+        <field name="name">crm.lead.tree.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="entered_stage_date" optional="hide"/>
+                <field name="age_days" string="Age (Days)" optional="show"/>
+                <field name="stage_aging_status" widget="badge"
+                       decoration-danger="stage_aging_status == 'overdue'"
+                       decoration-warning="stage_aging_status == 'warning'"
+                       decoration-success="stage_aging_status == 'normal'"
+                       optional="show"/>
+                <field name="days_overdue" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Opportunity Kanban View Extension -->
+    <record id="view_crm_lead_kanban_aging" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="age_days"/>
+                <field name="stage_aging_status"/>
+                <field name="is_overdue_stage"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_kanban_card_crm_lead_revenue')]" position="after">
+                <div class="d-flex justify-content-between align-items-center mt-2 border-top pt-1 small">
+                    <div>
+                        <span class="badge text-bg-danger" t-if="record.stage_aging_status.raw_value == 'overdue'">
+                            <i class="fa fa-exclamation-triangle me-1" title="Overdue"/> <t t-esc="record.age_days.value"/>d (Overdue)
+                        </span>
+                        <span class="badge text-bg-warning text-dark" t-elif="record.stage_aging_status.raw_value == 'warning'">
+                            <i class="fa fa-clock-o me-1" title="Warning"/> <t t-esc="record.age_days.value"/>d (At Risk)
+                        </span>
+                        <span class="badge text-bg-light border text-muted" t-else="">
+                            <i class="fa fa-clock-o me-1" title="Age"/> <t t-esc="record.age_days.value"/>d
+                        </span>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

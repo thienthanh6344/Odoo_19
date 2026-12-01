@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.sgt.quotation</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="customer_segment" widget="selection" decoration-bf="1"
+                       decoration-info="customer_segment == 'standard'"
+                       decoration-warning="customer_segment == 'vip'"
+                       decoration-primary="customer_segment == 'tech'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

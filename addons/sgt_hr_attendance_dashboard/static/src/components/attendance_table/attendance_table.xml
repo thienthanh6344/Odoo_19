@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.AttendanceTable">
+        <div class="sgt-table-card">
+            <!-- Table Header & Controls -->
+            <div class="sgt-table-controls">
+                <div>
+                    <h3 class="sgt-chart-title mb-1">
+                        <i class="fa fa-table text-danger"/> Real-time Attendance Activity
+                    </h3>
+                    <span class="text-muted small">Live status of employees for current selection</span>
+                </div>
+
+                <!-- Search Input -->
+                <div class="sgt-table-search">
+                    <i class="fa fa-search sgt-search-icon"/>
+                    <input type="text" placeholder="Search employee, department..." 
+                           t-att-value="state.searchQuery" 
+                           t-on-input="onSearchInput"/>
+                </div>
+            </div>
+
+            <!-- Status Filter Pills -->
+            <div class="sgt-table-filter-pills mb-3">
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'all' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('all')">
+                    All (<t t-esc="props.records ? props.records.length : 0"/>)
+                </button>
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'working' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('working')">
+                    <i class="fa fa-briefcase text-info me-1"/> Working
+                </button>
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'present' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('present')">
+                    <i class="fa fa-check text-success me-1"/> Present
+                </button>
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'late' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('late')">
+                    <i class="fa fa-clock-o text-warning me-1"/> Late
+                </button>
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'early_leave' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('early_leave')">
+                    <i class="fa fa-sign-out text-orange me-1"/> Early Leave
+                </button>
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'absent' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('absent')">
+                    <i class="fa fa-user-times text-danger me-1"/> Absent
+                </button>
+                <button type="button" 
+                        t-attf-class="sgt-status-pill {{state.statusFilter == 'on_leave' ? 'active' : ''}}"
+                        t-on-click="() => this.setStatusFilter('on_leave')">
+                    <i class="fa fa-calendar text-purple me-1"/> On Leave
+                </button>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-responsive">
+                <table class="sgt-data-table">
+                    <thead>
+                        <tr>
+                            <th t-on-click="() => this.toggleSort('employee_name')" style="cursor: pointer;">
+                                Employee 
+                                <i t-if="state.sortBy == 'employee_name'" t-attf-class="fa fa-sort-{{state.sortAsc ? 'asc' : 'desc'}} ms-1"/>
+                            </th>
+                            <th t-on-click="() => this.toggleSort('department_name')" style="cursor: pointer;">
+                                Department 
+                                <i t-if="state.sortBy == 'department_name'" t-attf-class="fa fa-sort-{{state.sortAsc ? 'asc' : 'desc'}} ms-1"/>
+                            </th>
+                            <th t-on-click="() => this.toggleSort('check_in')" style="cursor: pointer;">
+                                Check In 
+                                <i t-if="state.sortBy == 'check_in'" t-attf-class="fa fa-sort-{{state.sortAsc ? 'asc' : 'desc'}} ms-1"/>
+                            </th>
+                            <th t-on-click="() => this.toggleSort('check_out')" style="cursor: pointer;">
+                                Check Out 
+                                <i t-if="state.sortBy == 'check_out'" t-attf-class="fa fa-sort-{{state.sortAsc ? 'asc' : 'desc'}} ms-1"/>
+                            </th>
+                            <th>Working Hours</th>
+                            <th>Status</th>
+                            <th>Late / Early Deviation</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="!paginatedRecords.length">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    <i class="fa fa-search fa-2x mb-2 d-block text-black-50"/>
+                                    No attendance records found matching filters
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-foreach="paginatedRecords" t-as="row" t-key="row.id or row.employee_id">
+                            <tr>
+                                <td>
+                                    <div class="sgt-user-cell">
+                                        <img t-att-src="row.avatar_url" class="sgt-avatar-sm" alt="Avatar"/>
+                                        <span class="sgt-user-name" t-on-click="() => this.onEmpClick(row.employee_id)" t-esc="row.employee_name"/>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-muted" t-esc="row.department_name"/>
+                                </td>
+                                <td>
+                                    <span class="font-monospace fw-bold" t-esc="row.check_in"/>
+                                </td>
+                                <td>
+                                    <span class="font-monospace text-muted" t-esc="row.check_out"/>
+                                </td>
+                                <td>
+                                    <span class="fw-bold" t-esc="row.worked_hours"/>
+                                </td>
+                                <td>
+                                    <span t-attf-class="badge {{row.status_badge}}">
+                                        <t t-esc="row.status_label"/>
+                                    </span>
+                                </td>
+                                <td>
+                                    <t t-if="row.is_late">
+                                        <span class="text-danger fw-bold me-2">
+                                            <i class="fa fa-arrow-up"/> +<t t-esc="row.late_minutes"/>m Late
+                                        </span>
+                                    </t>
+                                    <t t-if="row.is_early_leave">
+                                        <span class="text-warning fw-bold">
+                                            <i class="fa fa-arrow-down"/> -<t t-esc="row.early_leave_minutes"/>m Early
+                                        </span>
+                                    </t>
+                                    <t t-if="!row.is_late and !row.is_early_leave">
+                                        <span class="text-muted">-</span>
+                                    </t>
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="row.id">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.onAttClick(row.id)">
+                                            <i class="fa fa-external-link"/> Record
+                                        </button>
+                                    </t>
+                                    <t t-else="">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.onEmpClick(row.employee_id)">
+                                            <i class="fa fa-user"/> Profile
+                                        </button>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="sgt-pagination-bar">
+                <div>
+                    Showing <span class="fw-bold" t-esc="paginatedRecords.length"/> of <span class="fw-bold" t-esc="filteredRecords.length"/> records
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="sgt-page-btn" t-on-click="prevPage" t-att-disabled="state.currentPage &lt;= 1">
+                        <i class="fa fa-angle-left"/> Prev
+                    </button>
+                    <span>Page <strong t-esc="state.currentPage"/> of <strong t-esc="totalPages"/></span>
+                    <button type="button" class="sgt-page-btn" t-on-click="nextPage" t-att-disabled="state.currentPage &gt;= totalPages">
+                        Next <i class="fa fa-angle-right"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

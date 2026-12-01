@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. Source Rules -->
+        <record id="rule_source_website" model="sgt.lead.scoring.rule">
+            <field name="name">Website Lead (+15)</field>
+            <field name="rule_type">source</field>
+            <field name="operator">contains</field>
+            <field name="value">Website</field>
+            <field name="score">15.0</field>
+            <field name="sequence">10</field>
+            <field name="description">Inbound traffic from company website landing pages.</field>
+        </record>
+
+        <record id="rule_source_referral" model="sgt.lead.scoring.rule">
+            <field name="name">Referral Lead (+20)</field>
+            <field name="rule_type">source</field>
+            <field name="operator">contains</field>
+            <field name="value">Referral</field>
+            <field name="score">20.0</field>
+            <field name="sequence">20</field>
+            <field name="description">Customer, partner, or executive direct referrals.</field>
+        </record>
+
+        <record id="rule_source_facebook" model="sgt.lead.scoring.rule">
+            <field name="name">Facebook Lead (+10)</field>
+            <field name="rule_type">source</field>
+            <field name="operator">contains</field>
+            <field name="value">Facebook</field>
+            <field name="score">10.0</field>
+            <field name="sequence">30</field>
+            <field name="description">Leads captured through Facebook advertising &amp; social campaigns.</field>
+        </record>
+
+        <record id="rule_source_google" model="sgt.lead.scoring.rule">
+            <field name="name">Google Search (+10)</field>
+            <field name="rule_type">source</field>
+            <field name="operator">contains</field>
+            <field name="value">Google</field>
+            <field name="score">10.0</field>
+            <field name="sequence">40</field>
+            <field name="description">Organic search and Google Ads campaigns.</field>
+        </record>
+
+        <!-- 2. Country Rules -->
+        <record id="rule_country_vietnam" model="sgt.lead.scoring.rule">
+            <field name="name">Vietnam Domestic Market (+10)</field>
+            <field name="rule_type">country</field>
+            <field name="operator">contains</field>
+            <field name="value">Vietnam</field>
+            <field name="score">10.0</field>
+            <field name="sequence">10</field>
+            <field name="description">Target key domestic Vietnamese market.</field>
+        </record>
+
+        <record id="rule_country_singapore" model="sgt.lead.scoring.rule">
+            <field name="name">Singapore (+15)</field>
+            <field name="rule_type">country</field>
+            <field name="operator">contains</field>
+            <field name="value">Singapore</field>
+            <field name="score">15.0</field>
+            <field name="sequence">20</field>
+            <field name="description">Regional hub with high enterprise purchase power.</field>
+        </record>
+
+        <record id="rule_country_us" model="sgt.lead.scoring.rule">
+            <field name="name">United States (+15)</field>
+            <field name="rule_type">country</field>
+            <field name="operator">contains</field>
+            <field name="value">United States</field>
+            <field name="score">15.0</field>
+            <field name="sequence">30</field>
+            <field name="description">International North America client base.</field>
+        </record>
+
+        <!-- 3. Industry Rules -->
+        <record id="rule_industry_technology" model="sgt.lead.scoring.rule">
+            <field name="name">Technology &amp; IT Industry (+20)</field>
+            <field name="rule_type">industry</field>
+            <field name="operator">contains</field>
+            <field name="value">Technology</field>
+            <field name="score">20.0</field>
+            <field name="sequence">10</field>
+            <field name="description">Software, IT services, and digital technology companies.</field>
+        </record>
+
+        <record id="rule_industry_it" model="sgt.lead.scoring.rule">
+            <field name="name">IT / Communication Industry (+20)</field>
+            <field name="rule_type">industry</field>
+            <field name="operator">contains</field>
+            <field name="value">IT</field>
+            <field name="score">20.0</field>
+            <field name="sequence">15</field>
+            <field name="description">Standard IT/Communication industry classification.</field>
+        </record>
+
+        <record id="rule_industry_manufacturing" model="sgt.lead.scoring.rule">
+            <field name="name">Manufacturing Industry (+15)</field>
+            <field name="rule_type">industry</field>
+            <field name="operator">contains</field>
+            <field name="value">Manufacturing</field>
+            <field name="score">15.0</field>
+            <field name="sequence">20</field>
+            <field name="description">Industrial production and manufacturing plants.</field>
+        </record>
+
+        <record id="rule_industry_retail" model="sgt.lead.scoring.rule">
+            <field name="name">Retail &amp; E-commerce (+10)</field>
+            <field name="rule_type">industry</field>
+            <field name="operator">contains</field>
+            <field name="value">Retail</field>
+            <field name="score">10.0</field>
+            <field name="sequence">30</field>
+            <field name="description">Retail chains and omnichannel commerce operators.</field>
+        </record>
+
+        <!-- 4. Interest Level Rules -->
+        <record id="rule_interest_very_high" model="sgt.lead.scoring.rule">
+            <field name="name">Very High Interest (+30)</field>
+            <field name="rule_type">interest</field>
+            <field name="operator">=</field>
+            <field name="value">very_high</field>
+            <field name="score">30.0</field>
+            <field name="sequence">10</field>
+            <field name="description">Immediate procurement timeline with committed budget.</field>
+        </record>
+
+        <record id="rule_interest_high" model="sgt.lead.scoring.rule">
+            <field name="name">High Interest (+20)</field>
+            <field name="rule_type">interest</field>
+            <field name="operator">=</field>
+            <field name="value">high</field>
+            <field name="score">20.0</field>
+            <field name="sequence">20</field>
+            <field name="description">Active project evaluation and scheduled demonstrations.</field>
+        </record>
+
+        <record id="rule_interest_medium" model="sgt.lead.scoring.rule">
+            <field name="name">Medium Interest (+10)</field>
+            <field name="rule_type">interest</field>
+            <field name="operator">=</field>
+            <field name="value">medium</field>
+            <field name="score">10.0</field>
+            <field name="sequence">30</field>
+            <field name="description">Interested in future deployment, exploring features.</field>
+        </record>
+
+        <record id="rule_interest_low" model="sgt.lead.scoring.rule">
+            <field name="name">Low Interest (+5)</field>
+            <field name="rule_type">interest</field>
+            <field name="operator">=</field>
+            <field name="value">low</field>
+            <field name="score">5.0</field>
+            <field name="sequence">40</field>
+            <field name="description">Casual discovery or general inquiries.</field>
+        </record>
+
+        <!-- 5. Activity Rules (Tiered Brackets) -->
+        <record id="rule_activity_tier3" model="sgt.lead.scoring.rule">
+            <field name="name">5+ Activities (+15)</field>
+            <field name="rule_type">activity</field>
+            <field name="operator">&gt;=</field>
+            <field name="value">5</field>
+            <field name="score">15.0</field>
+            <field name="sequence">10</field>
+            <field name="description">High engagement: 5 or more scheduled/completed sales activities.</field>
+        </record>
+
+        <record id="rule_activity_tier2" model="sgt.lead.scoring.rule">
+            <field name="name">3–4 Activities (+10)</field>
+            <field name="rule_type">activity</field>
+            <field name="operator">&gt;=</field>
+            <field name="value">3</field>
+            <field name="score">10.0</field>
+            <field name="sequence">20</field>
+            <field name="description">Moderate engagement: 3 to 4 sales activities.</field>
+        </record>
+
+        <record id="rule_activity_tier1" model="sgt.lead.scoring.rule">
+            <field name="name">1–2 Activities (+5)</field>
+            <field name="rule_type">activity</field>
+            <field name="operator">&gt;=</field>
+            <field name="value">1</field>
+            <field name="score">5.0</field>
+            <field name="sequence">30</field>
+            <field name="description">Initial outreach: 1 or 2 sales activities.</field>
+        </record>
+
+        <!-- 6. Interaction Rules -->
+        <record id="rule_interaction_meeting" model="sgt.lead.scoring.rule">
+            <field name="name">Meeting Completed (+15)</field>
+            <field name="rule_type">interaction</field>
+            <field name="operator">contains</field>
+            <field name="value">meeting</field>
+            <field name="score">15.0</field>
+            <field name="sequence">10</field>
+            <field name="description">Calendar demonstration or face-to-face discovery meeting held.</field>
+        </record>
+
+        <record id="rule_interaction_email" model="sgt.lead.scoring.rule">
+            <field name="name">Email Response (+10)</field>
+            <field name="rule_type">interaction</field>
+            <field name="operator">contains</field>
+            <field name="value">email</field>
+            <field name="score">10.0</field>
+            <field name="sequence">20</field>
+            <field name="description">Two-way email communication with lead.</field>
+        </record>
+
+        <record id="rule_interaction_call" model="sgt.lead.scoring.rule">
+            <field name="name">Phone Call (+10)</field>
+            <field name="rule_type">interaction</field>
+            <field name="operator">contains</field>
+            <field name="value">phone</field>
+            <field name="score">10.0</field>
+            <field name="sequence">30</field>
+            <field name="description">Direct phone qualification conversation.</field>
+        </record>
+    </data>
+</odoo>

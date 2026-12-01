@@ -1,0 +1,72 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sgt_pipeline_aging
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-28 07:00+0000\n"
+"PO-Revision-Date: 2026-10-28 07:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: sgt_pipeline_aging
+#: model:ir.ui.menu,name:sgt_pipeline_aging.menu_crm_pipeline_aging_dashboard
+msgid "Pipeline Aging Dashboard"
+msgstr "Dashboard Tuổi Thọ Pipeline"
+
+#. module: sgt_pipeline_aging
+#: model:ir.ui.menu,name:sgt_pipeline_aging.menu_crm_pipeline_aging_report
+msgid "Pipeline Aging Analysis"
+msgstr "Phân tích Tuổi Thọ Cơ Hội"
+
+#. module: sgt_pipeline_aging
+#: model:ir.ui.menu,name:sgt_pipeline_aging.menu_crm_pipeline_aging_overdue
+msgid "Overdue Deals"
+msgstr "Cơ Hội Quá Hạn (Stagnant)"
+
+#. module: sgt_pipeline_aging
+#: model:ir.ui.menu,name:sgt_pipeline_aging.menu_crm_pipeline_stage_history
+msgid "Stage Transition History"
+msgstr "Lịch Sử Chuyển Giai Đoạn"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_lead__entered_stage_date
+msgid "Entered Stage Date"
+msgstr "Thời Điểm Vào Giai Đoạn"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_lead__age_days
+msgid "Stage Age (Days)"
+msgstr "Số Ngày Tại Stage"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_lead__days_overdue
+msgid "Days Overdue"
+msgstr "Số Ngày Quá Hạn"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_lead__is_overdue_stage
+msgid "Stage Overdue"
+msgstr "Quá Hạn Giai Đoạn"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_lead__stage_aging_status
+msgid "Aging Status"
+msgstr "Trạng Thái Tiến Độ"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_stage__max_days
+msgid "Max Allowed Days (SLA)"
+msgstr "Số Ngày Tối Đa (SLA)"
+
+#. module: sgt_pipeline_aging
+#: model:ir.model.fields,field_description:sgt_pipeline_aging.field_crm_stage__warning_days
+msgid "Warning Threshold Days"
+msgstr "Ngưỡng Cảnh Báo (Ngày)"

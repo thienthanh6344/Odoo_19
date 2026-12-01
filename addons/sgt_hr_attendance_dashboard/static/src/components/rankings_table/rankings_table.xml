@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.RankingsTable">
+        <div class="sgt-rankings-grid">
+            <!-- 1. Top 10 Late Arrivals -->
+            <div class="sgt-ranking-card">
+                <div class="sgt-chart-header">
+                    <h3 class="sgt-chart-title">
+                        <i class="fa fa-clock-o text-warning"/> Late Arrival Ranking
+                    </h3>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="props.onViewAllLate">
+                        View All <i class="fa fa-angle-right ms-1"/>
+                    </button>
+                </div>
+                <t t-if="!props.lateRanking or !props.lateRanking.length">
+                    <div class="text-center text-muted py-4">
+                        <i class="fa fa-check-circle-o fa-2x mb-2 d-block text-success"/>
+                        <span>Great job! No late arrivals recorded.</span>
+                    </div>
+                </t>
+                <t t-else="">
+                    <table class="sgt-ranking-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">#</th>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th class="text-center">Late Count</th>
+                                <th class="text-end">Total Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="props.lateRanking" t-as="row" t-key="row.employee_id">
+                                <tr>
+                                    <td>
+                                        <span t-attf-class="sgt-rank-badge rank-{{row.rank &lt;= 3 ? row.rank : 'other'}}">
+                                            <t t-esc="row.rank"/>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="sgt-user-cell">
+                                            <img t-att-src="row.avatar_url" class="sgt-avatar-sm" alt="Avatar"/>
+                                            <span class="sgt-user-name" t-on-click="() => this.onEmpClick(row.employee_id)" t-esc="row.employee_name"/>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="sgt-dept-subtext" t-esc="row.department_name"/>
+                                    </td>
+                                    <td class="text-center font-weight-bold">
+                                        <span class="badge bg-light text-dark border">
+                                            <t t-esc="row.late_count"/> times
+                                        </span>
+                                    </td>
+                                    <td class="text-end font-weight-bold text-danger">
+                                        +<t t-esc="row.total_minutes_formatted"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+
+            <!-- 2. Top 10 Absence / Leaves -->
+            <div class="sgt-ranking-card">
+                <div class="sgt-chart-header">
+                    <h3 class="sgt-chart-title">
+                        <i class="fa fa-user-times text-danger"/> Absence &amp; Leave Ranking
+                    </h3>
+                    <span class="text-muted small">Top absence impact</span>
+                </div>
+                <t t-if="!props.absenceRanking or !props.absenceRanking.length">
+                    <div class="text-center text-muted py-4">
+                        <i class="fa fa-smile-o fa-2x mb-2 d-block text-success"/>
+                        <span>No absences or leaves recorded.</span>
+                    </div>
+                </t>
+                <t t-else="">
+                    <table class="sgt-ranking-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">#</th>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th class="text-center">Absent Days</th>
+                                <th class="text-end">Leave Days</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="props.absenceRanking" t-as="row" t-key="row.employee_id">
+                                <tr>
+                                    <td>
+                                        <span t-attf-class="sgt-rank-badge rank-{{row.rank &lt;= 3 ? row.rank : 'other'}}">
+                                            <t t-esc="row.rank"/>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="sgt-user-cell">
+                                            <img t-att-src="row.avatar_url" class="sgt-avatar-sm" alt="Avatar"/>
+                                            <span class="sgt-user-name" t-on-click="() => this.onEmpClick(row.employee_id)" t-esc="row.employee_name"/>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="sgt-dept-subtext" t-esc="row.department_name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-attf-class="badge {{row.absent_days > 0 ? 'bg-danger text-white' : 'bg-light text-muted border'}}">
+                                            <t t-esc="row.absent_days"/> d
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-attf-class="badge {{row.leave_days > 0 ? 'bg-purple text-white' : 'bg-light text-muted border'}}">
+                                            <t t-esc="row.leave_days"/> d
+                                        </span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

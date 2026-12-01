@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Sales Team -->
+        <record id="team_sgt_sales" model="crm.team">
+            <field name="name">SGT Sales Team</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <!-- Demo Products -->
+        <record id="product_commission_a" model="product.product">
+            <field name="name">Product A</field>
+            <field name="type">service</field>
+            <field name="list_price">50000000</field>
+            <field name="invoice_policy">order</field>
+        </record>
+
+        <record id="product_commission_b" model="product.product">
+            <field name="name">Product B</field>
+            <field name="type">service</field>
+            <field name="list_price">100000000</field>
+            <field name="invoice_policy">order</field>
+        </record>
+
+        <!-- Demo Partner -->
+        <record id="partner_commission_customer" model="res.partner">
+            <field name="name">Công ty Cổ phần Sài Gòn Trade Partner</field>
+            <field name="customer_rank">1</field>
+            <field name="email">contact@sgt-demo.vn</field>
+            <field name="phone">02839998888</field>
+            <field name="company_type">company</field>
+        </record>
+
+        <!-- Demo Salesperson: Nguyễn Văn A -->
+        <record id="user_commission_sales_a" model="res.users">
+            <field name="name">Nguyễn Văn A</field>
+            <field name="login">sales_commission_a@saigontrade.vn</field>
+            <field name="email">sales_commission_a@saigontrade.vn</field>
+            <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('sgt_sales_commission.group_commission_user'), ref('sales_team.group_sale_salesman')])]"/>
+        </record>
+
+        <!-- Demo Commission Rules -->
+        <!-- Rule 1: Revenue Tier 0 - 100M -> 2% -->
+        <record id="rule_commission_tier_1" model="sgt.sales.commission.rule">
+            <field name="name">Tier 1: 0 - 100M (2%)</field>
+            <field name="basis">all</field>
+            <field name="min_revenue">0</field>
+            <field name="max_revenue">100000000</field>
+            <field name="commission_rate">2.0</field>
+            <field name="sequence">10</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Rule 2: Revenue Tier 100M - 500M -> 5% -->
+        <record id="rule_commission_tier_2" model="sgt.sales.commission.rule">
+            <field name="name">Tier 2: 100M - 500M (5%)</field>
+            <field name="basis">all</field>
+            <field name="min_revenue">100000000</field>
+            <field name="max_revenue">500000000</field>
+            <field name="commission_rate">5.0</field>
+            <field name="sequence">20</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Rule 3: Revenue Tier > 500M -> 8% -->
+        <record id="rule_commission_tier_3" model="sgt.sales.commission.rule">
+            <field name="name">Tier 3: > 500M (8%)</field>
+            <field name="basis">all</field>
+            <field name="min_revenue">500000000</field>
+            <field name="max_revenue">0</field>
+            <field name="commission_rate">8.0</field>
+            <field name="sequence">30</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Product Specific Rule: Product B -> 10% -->
+        <record id="rule_commission_product_b" model="sgt.sales.commission.rule">
+            <field name="name">Product B Special Rate (10%)</field>
+            <field name="basis">all</field>
+            <field name="product_id" ref="product_commission_b"/>
+            <field name="min_revenue">0</field>
+            <field name="max_revenue">0</field>
+            <field name="commission_rate">10.0</field>
+            <field name="sequence">5</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Team Specific Rule: SGT Sales Team -> 7% -->
+        <record id="rule_commission_team_sgt" model="sgt.sales.commission.rule">
+            <field name="name">SGT Sales Team Bonus (7%)</field>
+            <field name="basis">all</field>
+            <field name="team_id" ref="team_sgt_sales"/>
+            <field name="min_revenue">0</field>
+            <field name="max_revenue">0</field>
+            <field name="commission_rate">7.0</field>
+            <field name="sequence">5</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Demo CRM Deal: Tư vấn tham gia hội chợ SGT (200M) -->
+        <record id="lead_commission_demo_deal" model="crm.lead">
+            <field name="name">Tư vấn tham gia hội chợ SGT</field>
+            <field name="partner_id" ref="partner_commission_customer"/>
+            <field name="user_id" ref="user_commission_sales_a"/>
+            <field name="team_id" ref="team_sgt_sales"/>
+            <field name="expected_revenue">200000000</field>
+            <field name="type">opportunity</field>
+            <field name="probability">50</field>
+        </record>
+    </data>
+</odoo>

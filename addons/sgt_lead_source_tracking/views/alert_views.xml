@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TREE VIEW: Performance Alerts -->
+    <record id="view_sgt_lead_source_alert_tree" model="ir.ui.view">
+        <field name="name">sgt.lead.source.alert.tree</field>
+        <field name="model">sgt.lead.source.alert</field>
+        <field name="arch" type="xml">
+            <list string="Performance Alerts"
+                  decoration-danger="severity == 'critical'"
+                  decoration-warning="severity == 'warning'"
+                  decoration-info="severity == 'info'"
+                  decoration-success="severity == 'success'"
+                  decoration-muted="not is_active">
+                <field name="date_detected"/>
+                <field name="name"/>
+                <field name="alert_type"/>
+                <field name="severity" widget="badge"
+                       decoration-danger="severity == 'critical'"
+                       decoration-warning="severity == 'warning'"
+                       decoration-info="severity == 'info'"
+                       decoration-success="severity == 'success'"/>
+                <field name="source_id"/>
+                <field name="campaign_id"/>
+                <field name="metric_value"/>
+                <field name="threshold_value"/>
+                <field name="is_active" widget="boolean_toggle"/>
+                <field name="is_read"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW: Performance Alerts -->
+    <record id="view_sgt_lead_source_alert_form" model="ir.ui.view">
+        <field name="name">sgt.lead.source.alert.form</field>
+        <field name="model">sgt.lead.source.alert</field>
+        <field name="arch" type="xml">
+            <form string="Performance Alert">
+                <header>
+                    <button name="action_resolve" string="Mark Resolved" type="object" class="btn-success" invisible="not is_active"/>
+                    <button name="action_mark_as_read" string="Mark as Read" type="object" class="btn-secondary" invisible="is_read"/>
+                    <field name="is_active" widget="boolean_button" options="{'terminology': 'active'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Alert Title"/>
+                        <h1><field name="name" placeholder="Alert Headline"/></h1>
+                    </div>
+                    <group>
+                        <group string="Alert Classification">
+                            <field name="alert_type"/>
+                            <field name="severity" widget="badge"
+                                   decoration-danger="severity == 'critical'"
+                                   decoration-warning="severity == 'warning'"
+                                   decoration-info="severity == 'info'"
+                                   decoration-success="severity == 'success'"/>
+                            <field name="date_detected" readonly="1"/>
+                            <field name="is_read"/>
+                        </group>
+                        <group string="Associated Entities">
+                            <field name="source_id"/>
+                            <field name="campaign_id"/>
+                            <field name="metric_value"/>
+                            <field name="threshold_value"/>
+                        </group>
+                    </group>
+                    <group string="Message &amp; Recommendations">
+                        <field name="message" nolabel="1" placeholder="Detailed alert message and business advice..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW: Performance Alerts -->
+    <record id="view_sgt_lead_source_alert_search" model="ir.ui.view">
+        <field name="name">sgt.lead.source.alert.search</field>
+        <field name="model">sgt.lead.source.alert</field>
+        <field name="arch" type="xml">
+            <search string="Search Alerts">
+                <field name="name"/>
+                <field name="source_id"/>
+                <field name="campaign_id"/>
+                <filter string="Active Alerts" name="active_alerts" domain="[('is_active', '=', True)]"/>
+                <filter string="Unread" name="unread" domain="[('is_read', '=', False)]"/>
+                <separator/>
+                <filter string="Critical" name="critical" domain="[('severity', '=', 'critical')]"/>
+                <filter string="Warning" name="warning" domain="[('severity', '=', 'warning')]"/>
+                <group>
+                    <filter string="Severity" name="group_severity" context="{'group_by': 'severity'}"/>
+                    <filter string="Alert Type" name="group_type" context="{'group_by': 'alert_type'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source_id'}"/>
+                    <filter string="Campaign" name="group_campaign" context="{'group_by': 'campaign_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION: Performance Alerts -->
+    <record id="action_sgt_lead_source_alerts" model="ir.actions.act_window">
+        <field name="name">Performance Alerts</field>
+        <field name="res_model">sgt.lead.source.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sgt_lead_source_alert_search"/>
+        <field name="context">{'search_default_active_alerts': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No active performance alerts.
+            </p>
+            <p>
+                The system automatically monitors low conversion rates, negative ROI, CAC surges, and budget overruns.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,134 @@
+openapi: 3.0.3
+info:
+  title: SGT Attachment API (CRM Deal Screenshot Upload)
+  description: REST API for uploading screenshot images from external applications and attaching them to Odoo CRM Deals with base64 validation, size & MIME check, and image compression.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8070
+    description: Odoo 1 Instance
+paths:
+  /api/crm/deal/attachment:
+    options:
+      summary: CORS preflight check
+      responses:
+        "204":
+          description: Preflight headers accepted
+    post:
+      summary: Upload screenshot and attach to CRM Deal
+      security:
+        - ApiKeyAuth: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - lead_id
+                - image_base64
+              properties:
+                lead_id:
+                  type: integer
+                  description: ID of Odoo CRM Deal (or external x_deal_id e.g. 'NL52')
+                  example: 53
+                image_base64:
+                  type: string
+                  description: Base64-encoded image data or Data URL (data:image/png;base64,...)
+                  example: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+                filename:
+                  type: string
+                  description: Original or desired filename
+                  example: "customer_proof_screenshot.png"
+                mimetype:
+                  type: string
+                  description: Optional MIME type (e.g. image/png, image/jpeg, image/webp)
+                  example: "image/png"
+                description:
+                  type: string
+                  description: Optional caption or description
+                  example: "Ảnh chụp màn hình biên lai chuyển khoản"
+                auto_compress:
+                  type: boolean
+                  description: Auto resize & compress image if oversized (default true)
+                  example: true
+                max_dimension:
+                  type: integer
+                  description: Maximum image width or height in pixels (default 1920)
+                  example: 1920
+                quality:
+                  type: integer
+                  description: JPEG/WEBP compression quality (1-100, default 85)
+                  example: 85
+      responses:
+        "201":
+          description: Screenshot uploaded and attached successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  attachment_id:
+                    type: integer
+                    example: 142
+                  lead_id:
+                    type: integer
+                    example: 53
+                  deal_name:
+                    type: string
+                    example: "Facebook Lead - Khách hỏi Fanpage"
+                  x_deal_id:
+                    type: string
+                    example: "NL53"
+                  filename:
+                    type: string
+                    example: "deal_53_20260928_192000_customer_proof_screenshot.png"
+                  mimetype:
+                    type: string
+                    example: "image/png"
+                  file_size:
+                    type: integer
+                    example: 8540
+                  original_size:
+                    type: integer
+                    example: 65400
+                  compressed:
+                    type: boolean
+                    example: true
+                  dimensions:
+                    type: object
+                    properties:
+                      width:
+                        type: integer
+                        example: 1200
+                      height:
+                        type: integer
+                        example: 800
+                  download_url:
+                    type: string
+                    example: "/web/content/142?download=true"
+                  message:
+                    type: string
+                    example: "Screenshot uploaded and attached to Deal successfully"
+        "400":
+          description: Bad Request (Invalid Base64, Empty file, or Unsupported Image format)
+        "401":
+          description: Unauthorized (Missing or invalid API Key)
+        "404":
+          description: Not Found (CRM Deal with specified ID does not exist)
+        "413":
+          description: Payload Too Large (Image exceeds 15MB)
+        "500":
+          description: Internal Server Error
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    BearerAuth:
+      type: http
+      scheme: bearer

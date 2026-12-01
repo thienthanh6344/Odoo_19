@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Khai báo Report Action cho Customer 360 PDF -->
+        <record id="action_report_customer_360" model="ir.actions.report">
+            <field name="name">Hồ Sơ Customer 360 (PDF)</field>
+            <field name="model">res.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sgt_customer_360_pdf.report_customer_360_template</field>
+            <field name="report_file">sgt_customer_360_pdf.report_customer_360_template</field>
+            <field name="print_report_name">'Ho_so_Customer_360_%s' % (object.name or '').replace(' ', '_')</field>
+            <field name="paperformat_id" ref="paperformat_customer_360"/>
+            <field name="group_ids" eval="[(4, ref('sgt_customer_360_pdf.group_customer_360_user'))]"/>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

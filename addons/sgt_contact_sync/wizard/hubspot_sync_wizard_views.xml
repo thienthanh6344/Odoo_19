@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgt_hubspot_sync_wizard_form" model="ir.ui.view">
+        <field name="name">sgt.hubspot.sync.wizard.form</field>
+        <field name="model">sgt.hubspot.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="HubSpot Contact Sync">
+                <sheet>
+                    <p class="text-muted">
+                        Synchronize contacts from HubSpot CRM to Odoo contacts (res.partner).
+                        Contacts will be matched by HubSpot ID, then Email, then Phone to prevent duplicates.
+                    </p>
+                    <group>
+                        <field name="sync_mode" widget="radio"/>
+                        <field name="token_override" password="True" placeholder="Leave empty to use configured system token"/>
+                    </group>
+                    <group invisible="not result_message">
+                        <field name="result_message" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_run_sync" string="Run Sync" type="object" class="btn-primary" icon="fa-refresh"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sgt_hubspot_sync_wizard" model="ir.actions.act_window">
+        <field name="name">Sync HubSpot Contacts</field>
+        <field name="res_model">sgt.hubspot.sync.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

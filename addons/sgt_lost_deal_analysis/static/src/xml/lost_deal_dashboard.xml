@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_lost_deal_analysis.LostDealDashboard">
+        <div class="o_action o_view_controller">
+            <div class="o_content o_lost_deal_dashboard">
+                <!-- Header & Controls -->
+                <div class="o_lost_header d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h1><i class="fa fa-pie-chart text-danger me-2"/>Lost Deal Analysis &amp; AI Root-Cause Intelligence</h1>
+                        <p>Phân tích chuyên sâu nguyên nhân thất bại, đối thủ cạnh tranh và bóc tách phản hồi bằng AI</p>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-outline-secondary btn-sm" t-on-click="onRefreshClick" title="Làm mới">
+                            <i class="fa fa-refresh me-1"/> Làm Mới
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" t-on-click="openCompetitors" title="Quản lý đối thủ">
+                            <i class="fa fa-shield me-1"/> Đối Thủ Cạnh Tranh
+                        </button>
+                        <button class="btn btn-outline-info btn-sm" t-on-click="openReportView" title="Xem Pivot &amp; Graph">
+                            <i class="fa fa-table me-1"/> Báo Cáo Ma Trận
+                        </button>
+                        <button class="btn btn-primary btn-sm" t-on-click="onGenerateDemoClick" title="Khởi tạo dữ liệu benchmark mẫu">
+                            <i class="fa fa-magic me-1"/> Dữ Liệu Benchmark
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters Card -->
+                <div class="o_lost_filter_card mb-3">
+                    <div class="row g-2 align-items-center">
+                        <!-- Salesperson Filter -->
+                        <div class="col-md-3">
+                            <label class="form-label small text-muted mb-1">Salesperson</label>
+                            <select class="form-select form-select-sm" t-model="state.salespersonId" t-on-change="onFilterChange">
+                                <option value="">-- Tất cả nhân viên --</option>
+                                <t t-foreach="state.filter_options.salespeople" t-as="sp" t-key="sp.id">
+                                    <option t-att-value="sp.id" t-esc="sp.name"/>
+                                </t>
+                            </select>
+                        </div>
+
+                        <!-- Lost Reason Filter -->
+                        <div class="col-md-3">
+                            <label class="form-label small text-muted mb-1">Lý do thất bại</label>
+                            <select class="form-select form-select-sm" t-model="state.lostReasonId" t-on-change="onFilterChange">
+                                <option value="">-- Tất cả lý do --</option>
+                                <t t-foreach="state.filter_options.reasons" t-as="r" t-key="r.id">
+                                    <option t-att-value="r.id" t-esc="r.name"/>
+                                </t>
+                            </select>
+                        </div>
+
+                        <!-- Competitor Filter -->
+                        <div class="col-md-2">
+                            <label class="form-label small text-muted mb-1">Đối thủ cạnh tranh</label>
+                            <select class="form-select form-select-sm" t-model="state.competitorId" t-on-change="onFilterChange">
+                                <option value="">-- Tất cả đối thủ --</option>
+                                <t t-foreach="state.filter_options.competitors" t-as="c" t-key="c.id">
+                                    <option t-att-value="c.id" t-esc="c.name"/>
+                                </t>
+                            </select>
+                        </div>
+
+                        <!-- AI Category Filter -->
+                        <div class="col-md-2">
+                            <label class="form-label small text-muted mb-1">Phân nhóm AI</label>
+                            <select class="form-select form-select-sm" t-model="state.lostCategory" t-on-change="onFilterChange">
+                                <option value="">-- Tất cả nhóm AI --</option>
+                                <t t-foreach="state.filter_options.categories" t-as="cat" t-key="cat.id">
+                                    <option t-att-value="cat.id" t-esc="cat.name"/>
+                                </t>
+                            </select>
+                        </div>
+
+                        <!-- Source Filter -->
+                        <div class="col-md-2">
+                            <label class="form-label small text-muted mb-1">Nguồn (Source)</label>
+                            <select class="form-select form-select-sm" t-model="state.sourceId" t-on-change="onFilterChange">
+                                <option value="">-- Tất cả nguồn --</option>
+                                <t t-foreach="state.filter_options.sources" t-as="s" t-key="s.id">
+                                    <option t-att-value="s.id" t-esc="s.name"/>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <t t-if="state.isLoading">
+                    <div class="text-center py-5">
+                        <i class="fa fa-circle-o-notch fa-spin fa-3x text-muted mb-3"/>
+                        <p class="text-muted">Đang tải và tổng hợp dữ liệu phân tích thất bại...</p>
+                    </div>
+                </t>
+
+                <!-- Main Content -->
+                <t t-if="!state.isLoading">
+                    <!-- KPI Row -->
+                    <div class="row g-3 mb-3">
+                        <!-- KPI 1: Total Lost Deals -->
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="o_lost_kpi_card kpi_red">
+                                <div class="kpi_icon"><i class="fa fa-thumbs-down"/></div>
+                                <div class="kpi_label">Tổng Deal Thất Bại</div>
+                                <div class="kpi_value"><t t-esc="state.kpi.total_lost_deals || 0"/></div>
+                                <div class="kpi_sub">Tỷ lệ thua: <t t-esc="state.kpi.loss_rate || 0"/>%</div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 2: Total Lost Revenue -->
+                        <div class="col-xl-3 col-md-4 col-6">
+                            <div class="o_lost_kpi_card kpi_amber">
+                                <div class="kpi_icon"><i class="fa fa-money"/></div>
+                                <div class="kpi_label">Doanh Thu Thất Thoát</div>
+                                <div class="kpi_value">
+                                    <t t-esc="(state.kpi.total_lost_revenue || 0).toLocaleString()"/>
+                                    <span class="fs-6 text-muted ms-1"><t t-esc="state.kpi.currency_symbol || '₫'"/></span>
+                                </div>
+                                <div class="kpi_sub">TB mỗi deal: <t t-esc="(state.kpi.avg_lost_value || 0).toLocaleString()"/> <t t-esc="state.kpi.currency_symbol || '₫'"/></div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 3: Win Rate Ratio -->
+                        <div class="col-xl-2 col-md-4 col-6">
+                            <div class="o_lost_kpi_card kpi_green">
+                                <div class="kpi_icon"><i class="fa fa-trophy"/></div>
+                                <div class="kpi_label">Tỷ Lệ Thắng (Win Rate)</div>
+                                <div class="kpi_value"><t t-esc="state.kpi.win_rate || 0"/>%</div>
+                                <div class="kpi_sub"><t t-esc="state.kpi.won_deals_count || 0"/> Deals Won chốt thành công</div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 4: Top Lost Reason -->
+                        <div class="col-xl-2 col-md-6 col-6">
+                            <div class="o_lost_kpi_card kpi_blue">
+                                <div class="kpi_icon"><i class="fa fa-question-circle"/></div>
+                                <div class="kpi_label">Lý Do Thất Bại Lớn Nhất</div>
+                                <div class="kpi_value fs-5"><t t-esc="state.kpi.top_reason || '-'"/></div>
+                                <div class="kpi_sub">Nguyên nhân chiếm đa số</div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 5: Top Competitor -->
+                        <div class="col-xl-3 col-md-6 col-12">
+                            <div class="o_lost_kpi_card kpi_purple">
+                                <div class="kpi_icon"><i class="fa fa-shield"/></div>
+                                <div class="kpi_label">Đối Thủ Gây Thiệt Hại Lớn Nhất</div>
+                                <div class="kpi_value fs-5"><t t-esc="state.kpi.top_competitor || '-'"/></div>
+                                <div class="kpi_sub">Doanh thu rơi vào tay đối thủ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Strategic Insights & Keyword Cloud Row -->
+                    <div class="row g-3 mb-3">
+                        <!-- AI Recommendations -->
+                        <div class="col-lg-7 col-12">
+                            <div class="o_ai_box h-100">
+                                <h5><i class="fa fa-magic text-primary"/> AI Khuyến Nghị Chiến Lược Cải Thiện Tỷ Lệ Thắng</h5>
+                                <t t-foreach="state.recommendations" t-as="rec" t-key="rec_index">
+                                    <div t-attf-class="o_ai_rec_item rec_#{rec.type}">
+                                        <div class="o_ai_rec_title"><t t-esc="rec.title"/></div>
+                                        <div class="o_ai_rec_desc"><t t-esc="rec.desc"/></div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Keyword Cloud -->
+                        <div class="col-lg-5 col-12">
+                            <div class="o_ai_box h-100">
+                                <h5><i class="fa fa-tags text-warning"/> AI Trích Xuất Từ Khóa Phàn Nàn (Keyword Cloud)</h5>
+                                <p class="small text-muted mb-2">Các cụm từ xuất hiện nhiều nhất trong phản hồi của khách hàng khi từ chối mua:</p>
+                                <div class="o_kw_cloud">
+                                    <t t-if="state.keyword_cloud.length == 0">
+                                        <span class="text-muted small">Chưa có đủ dữ liệu từ khóa.</span>
+                                    </t>
+                                    <t t-foreach="state.keyword_cloud" t-as="kw" t-key="kw.keyword">
+                                        <span class="o_kw_pill">
+                                            <t t-esc="kw.keyword"/>
+                                            <span class="badge_count"><t t-esc="kw.count"/></span>
+                                        </span>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid 2x2 -->
+                    <div class="row g-3 mb-3">
+                        <!-- Chart 1: Lost Deals by Reason -->
+                        <div class="col-lg-6 col-12">
+                            <div class="o_lost_chart_card">
+                                <div class="chart_title">
+                                    <i class="fa fa-pie-chart text-danger"/>
+                                    <span>Tỷ Trọng Lý Do Thất Bại (Lost Reasons)</span>
+                                </div>
+                                <div class="chart_canvas_wrap">
+                                    <canvas t-ref="chartReason"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Lost Revenue by Competitor -->
+                        <div class="col-lg-6 col-12">
+                            <div class="o_lost_chart_card">
+                                <div class="chart_title">
+                                    <i class="fa fa-bar-chart text-primary"/>
+                                    <span>Doanh Thu Mất Theo Đối Thủ Cạnh Tranh</span>
+                                </div>
+                                <div class="chart_canvas_wrap">
+                                    <canvas t-ref="chartCompetitor"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart 3: Lost by Salesperson -->
+                        <div class="col-lg-6 col-12">
+                            <div class="o_lost_chart_card">
+                                <div class="chart_title">
+                                    <i class="fa fa-users text-warning"/>
+                                    <span>Deals Thất Bại &amp; Doanh Thu Mất Theo Nhân Viên</span>
+                                </div>
+                                <div class="chart_canvas_wrap">
+                                    <canvas t-ref="chartSalesperson"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart 4: AI Root-Cause Distribution -->
+                        <div class="col-lg-6 col-12">
+                            <div class="o_lost_chart_card">
+                                <div class="chart_title">
+                                    <i class="fa fa-compass text-info"/>
+                                    <span>Phân Bổ 6 Nhóm Nguyên Nhân Cốt Lõi (AI Analysis)</span>
+                                </div>
+                                <div class="chart_canvas_wrap">
+                                    <canvas t-ref="chartCategory"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top 10 High-Value Lost Deals Action Table -->
+                    <div class="o_lost_table_card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="m-0 fw-bold text-dark">
+                                <i class="fa fa-exclamation-triangle text-danger me-2"/>Top Cơ Hội Thất Bại Có Giá Trị Lớn Nhất (High-Value Lost Deals)
+                            </h5>
+                            <button class="btn btn-outline-secondary btn-sm" t-on-click="openReportView">
+                                Xem Toàn Bộ Trong Báo Cáo <i class="fa fa-arrow-right ms-1"/>
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Cơ Hội (Deal)</th>
+                                        <th>Khách Hàng</th>
+                                        <th>Doanh Thu Mất</th>
+                                        <th>Lý Do Thất Bại</th>
+                                        <th>Đối Thủ Thắng Deal</th>
+                                        <th>Phân Nhóm AI</th>
+                                        <th>Phụ Trách</th>
+                                        <th>Ghi Chú Khách Hàng</th>
+                                        <th class="text-end">Hành Động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="state.top_lost_table.length == 0">
+                                        <tr>
+                                            <td colspan="9" class="text-center py-4 text-muted">
+                                                Không có deal thất bại nào phù hợp với bộ lọc hiện tại.
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="state.top_lost_table" t-as="deal" t-key="deal.id">
+                                        <tr>
+                                            <td class="fw-bold text-primary">
+                                                <t t-esc="deal.name"/>
+                                            </td>
+                                            <td><t t-esc="deal.customer"/></td>
+                                            <td class="fw-bold text-danger">
+                                                <t t-esc="deal.revenue.toLocaleString()"/> <t t-esc="deal.currency_symbol"/>
+                                            </td>
+                                            <td>
+                                                <span class="badge text-bg-light border text-dark">
+                                                    <t t-esc="deal.reason"/>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span t-if="deal.competitor != '-'" class="badge text-bg-warning text-dark">
+                                                    <t t-esc="deal.competitor"/>
+                                                </span>
+                                                <span t-else="" class="text-muted">-</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge text-bg-info text-white">
+                                                    <t t-esc="deal.category_label"/>
+                                                </span>
+                                            </td>
+                                            <td><t t-esc="deal.owner"/></td>
+                                            <td class="small text-muted" style="max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" t-att-title="deal.notes">
+                                                <t t-esc="deal.notes || '-'"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.openDeal(deal.id)" title="Mở chi tiết cơ hội">
+                                                    <i class="fa fa-external-link"/>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

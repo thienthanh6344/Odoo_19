@@ -1,0 +1,7 @@
+Row ID,Status,Deal Name,Contact Name,Phone,Email,Event,Amount,Retry Count,Odoo Deal ID,Processed At,Error Details
+GSQ-001,NEW,Gói Chuyển đổi số Doanh nghiệp Vừa và Nhỏ,Nguyễn Văn An,0903112233,an.nguyen@example.com,Vietnam Tech Expo 2026,45000000,0,,,
+GSQ-002,NEW,Đào tạo Quản trị viên Hệ thống Odoo 19,Trần Thị Bích,0918223344,bich.tran@example.com,AI & Automation Summit,18000000,0,,,
+GSQ-003,NEW,Triển khai Phân hệ Bán hàng & Kho,Lê Hoàng Nam,0988776655,nam.le@example.com,SGT Demo Day 2026,75000000,0,,,
+GSQ-004,DONE,Tư vấn Tích hợp CRM Đa kênh,Phạm Minh Tuấn,0977665544,tuan.pham@example.com,SME Digital Day,32000000,0,NL55,2026-09-28 12:00:00,
+GSQ-005,ERROR,Hợp đồng Phần mềm Kế toán,Đỗ Văn Đức,0933445566,duc.do@example.com,Expo 2026,50000000,1,,2026-09-28 12:05:00,Network timeout connecting to Odoo
+GSQ-006,NEW,Tư vấn Giải pháp ERP Cloud SaigonTrade,Hoàng Lan Anh,0919998877,lananh.hoang@example.com,Techfest 2026,120000000,0,,,

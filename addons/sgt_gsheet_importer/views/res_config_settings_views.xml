@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_gsheet_import" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.gsheet.import</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="Google Sheet CRM Ingestion Queue (Task 14)" id="gsheet_crm_queue_importer_settings">
+                    <setting title="Queue Mode" help="Mock / Local Simulator, Google Apps Script Webhook, or Google Sheets API v4">
+                        <field name="gsheet_import_mode"/>
+                    </setting>
+                    <setting title="Spreadsheet ID" help="Google Sheets ID containing the Deal Queue">
+                        <field name="gsheet_import_spreadsheet_id" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"/>
+                    </setting>
+                    <setting title="Queue Tab Name" help="Tab name in Google Sheet (default: Import Queue)">
+                        <field name="gsheet_import_sheet_name" placeholder="Import Queue"/>
+                    </setting>
+                    <setting title="Webhook URL" help="Google Apps Script Webhook for reading &amp; updating rows" invisible="gsheet_import_mode != 'webhook'">
+                        <field name="gsheet_import_webhook_url" placeholder="https://script.google.com/macros/s/.../exec"/>
+                    </setting>
+                    <setting title="Batch Size" help="Maximum candidate rows to process per execution">
+                        <field name="gsheet_import_batch_size"/>
+                    </setting>
+                    <setting title="Max Retries" help="Maximum retries for rows in ERROR state">
+                        <field name="gsheet_import_max_retries"/>
+                    </setting>
+                    <setting title="Auto-Match / Create Contacts" help="Automatically search or create Contacts from email/phone in Queue">
+                        <field name="gsheet_import_auto_create_partner"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

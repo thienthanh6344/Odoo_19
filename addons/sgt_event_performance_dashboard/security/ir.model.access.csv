@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_event_user,sgt.event.user,model_sgt_event,base.group_user,1,1,1,0
+access_sgt_event_manager,sgt.event.manager,model_sgt_event,sgt_event_performance_dashboard.group_event_dashboard_manager,1,1,1,1
+access_event_performance_dashboard_user,event.performance.dashboard.user,model_event_performance_dashboard,base.group_user,1,1,1,1

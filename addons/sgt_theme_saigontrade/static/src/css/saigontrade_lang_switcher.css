@@ -1,0 +1,60 @@
+/* ==========================================================================
+   SAIGON TRADE LANGUAGE SWITCHER STYLES
+   ========================================================================== */
+
+.o_sgt_lang_switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.o_sgt_lang_switcher .sgt_lang_btn {
+    border: none !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    transition: background-color 0.15s ease, opacity 0.15s ease !important;
+    height: 100% !important;
+}
+
+.o_sgt_lang_switcher .sgt_lang_btn:hover {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+}
+
+.o_sgt_lang_switcher .sgt_lang_flag {
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+}
+
+.sgt_lang_dropdown_menu {
+    min-width: 200px !important;
+    padding: 0.4rem 0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.15), 0 4px 6px -2px rgba(15, 23, 42, 0.05) !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+.sgt_lang_dropdown_item {
+    cursor: pointer !important;
+    padding: 0.5rem 0.9rem !important;
+    transition: background-color 0.15s ease !important;
+}
+
+.sgt_lang_dropdown_item:hover {
+    background-color: #FDEBEC !important;
+    color: #C91D25 !important;
+}
+
+.sgt_lang_dropdown_item.active {
+    font-weight: 600 !important;
+    background-color: #FFF5F5 !important;
+    color: #C91D25 !important;
+}

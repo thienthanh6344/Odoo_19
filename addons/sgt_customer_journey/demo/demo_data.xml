@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Baseline demo partner for journey testing if not existing -->
+        <record id="partner_demo_journey_alpha" model="res.partner">
+            <field name="name">Alpha Tech Solutions</field>
+            <field name="email">contact@alphatech.example.com</field>
+            <field name="phone">+84 901 111 222</field>
+            <field name="is_company">True</field>
+            <field name="customer_rank">1</field>
+        </record>
+
+        <record id="partner_demo_journey_beta" model="res.partner">
+            <field name="name">Beta Manufacturing Corp</field>
+            <field name="email">sales@betamanuf.example.com</field>
+            <field name="phone">+84 902 222 333</field>
+            <field name="is_company">True</field>
+            <field name="customer_rank">1</field>
+        </record>
+    </data>
+</odoo>

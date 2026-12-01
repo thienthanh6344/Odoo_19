@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Log List View -->
+    <record id="view_sgt_deal_gsheet_log_list" model="ir.ui.view">
+        <field name="name">sgt.deal.gsheet.log.list</field>
+        <field name="model">sgt.deal.gsheet.log</field>
+        <field name="arch" type="xml">
+            <list string="Google Sheet Sync Logs" decoration-danger="status == 'error'" decoration-success="status == 'success'">
+                <field name="sync_time"/>
+                <field name="queue_id"/>
+                <field name="lead_id"/>
+                <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+                <field name="mode"/>
+                <field name="error_message"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Log Form View -->
+    <record id="view_sgt_deal_gsheet_log_form" model="ir.ui.view">
+        <field name="name">sgt.deal.gsheet.log.form</field>
+        <field name="model">sgt.deal.gsheet.log</field>
+        <field name="arch" type="xml">
+            <form string="Google Sheet Sync Log Entry" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group string="Basic Info">
+                            <field name="sync_time"/>
+                            <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+                            <field name="mode"/>
+                        </group>
+                        <group string="Related Records">
+                            <field name="queue_id"/>
+                            <field name="lead_id"/>
+                        </group>
+                    </group>
+                    <group string="Error Details" invisible="status != 'error'">
+                        <field name="error_message"/>
+                    </group>
+                    <notebook>
+                        <page string="Payload Sent" name="page_payload">
+                            <field name="payload" readonly="1"/>
+                        </page>
+                        <page string="API Response" name="page_response">
+                            <field name="response" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Log Search View -->
+    <record id="view_sgt_deal_gsheet_log_search" model="ir.ui.view">
+        <field name="name">sgt.deal.gsheet.log.search</field>
+        <field name="model">sgt.deal.gsheet.log</field>
+        <field name="arch" type="xml">
+            <search string="Search Logs">
+                <field name="queue_id"/>
+                <field name="lead_id"/>
+                <filter string="Success" name="filter_success" domain="[('status', '=', 'success')]"/>
+                <filter string="Errors" name="filter_error" domain="[('status', '=', 'error')]"/>
+                <separator/>
+                <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                <filter string="Sync Mode" name="group_by_mode" context="{'group_by': 'mode'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_sgt_deal_gsheet_log" model="ir.actions.act_window">
+        <field name="name">Google Sheet Sync Logs</field>
+        <field name="res_model">sgt.deal.gsheet.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_crm_gsheet_logs"
+              name="Sync Logs"
+              parent="menu_crm_gsheet_root"
+              action="action_sgt_deal_gsheet_log"
+              sequence="20"/>
+</odoo>

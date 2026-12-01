@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_customer_journey" model="ir.ui.view">
+        <field name="name">res.partner.form.customer.journey</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart Button in Button Box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_journey"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-road"
+                        invisible="journey_count == 0 and not is_company">
+                    <field name="journey_count" widget="statinfo" string="Journey"/>
+                </button>
+            </xpath>
+
+            <!-- Notebook Tab for Customer Journey -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Customer Journey" name="customer_journey_tab">
+                    <group>
+                        <group string="Journey Summary">
+                            <field name="journey_stage" widget="badge" decoration-info="journey_stage == 'sale'" decoration-success="journey_stage == 'repeat_purchase'" decoration-primary="journey_stage == 'lead'"/>
+                            <field name="repeat_purchase_count"/>
+                            <field name="journey_total_duration_display"/>
+                        </group>
+                        <group string="Timeline Milestones">
+                            <field name="journey_first_contact"/>
+                            <field name="journey_last_activity"/>
+                            <field name="journey_total_duration_days" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+                        <h4 class="mb-0 text-muted"><i class="fa fa-history me-1"/> Milestone Timeline Feed</h4>
+                        <button name="action_view_journey" type="object" string="Open Full Timeline" class="btn btn-sm btn-outline-primary" icon="fa-arrows-alt"/>
+                    </div>
+                    <field name="journey_ids" readonly="1">
+                        <list decoration-success="stage == 'repeat_purchase' or event_type == 'won'" decoration-info="stage == 'sale'" decoration-warning="event_type == 'lost'" default_order="datetime desc, id desc">
+                            <field name="datetime"/>
+                            <field name="stage" widget="badge" decoration-info="stage == 'sale'" decoration-success="stage == 'repeat_purchase'" decoration-primary="stage == 'lead'"/>
+                            <field name="event_type" widget="badge" decoration-success="event_type in ('won', 'invoice_paid')"/>
+                            <field name="name"/>
+                            <field name="record_name"/>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="duration_display"/>
+                            <field name="salesperson_id" widget="many2one_avatar_user" optional="show"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <button name="action_open_record" type="object" string="View" icon="fa-external-link" class="btn btn-sm btn-outline-secondary"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Partner List view enhancement to display journey stage -->
+    <record id="view_partner_tree_customer_journey" model="ir.ui.view">
+        <field name="name">res.partner.list.customer.journey</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="journey_stage" widget="badge" decoration-info="journey_stage == 'sale'" decoration-success="journey_stage == 'repeat_purchase'" decoration-primary="journey_stage == 'lead'" optional="show"/>
+                <field name="repeat_purchase_count" optional="hide"/>
+                <field name="journey_last_activity" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

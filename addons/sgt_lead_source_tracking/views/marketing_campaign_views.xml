@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIST VIEW FOR CAMPAIGNS -->
+    <record id="view_sgt_utm_campaign_list" model="ir.ui.view">
+        <field name="name">utm.campaign.sgt.list</field>
+        <field name="model">utm.campaign</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Marketing Campaigns" decoration-muted="not active">
+                <field name="name" string="Campaign Name"/>
+                <field name="source_id" string="Lead Source"/>
+                <field name="event" string="Event" optional="show"/>
+                <field name="budget" string="Budget" widget="monetary" sum="Total Budget"/>
+                <field name="campaign_cost" string="Actual Cost" widget="monetary" sum="Total Cost"/>
+                <field name="budget_usage" string="Budget Usage" widget="progressbar"/>
+                <field name="budget_status" widget="badge"
+                       decoration-danger="budget_status == 'over'"
+                       decoration-warning="budget_status == 'near'"
+                       decoration-success="budget_status == 'under'"/>
+                <field name="lead_count" string="Leads" sum="Total Leads"/>
+                <field name="won_count" string="Won" sum="Total Won"/>
+                <field name="conversion_rate" string="Conv Rate (%)" optional="show"/>
+                <field name="total_revenue" string="Revenue" widget="monetary" sum="Total Revenue"/>
+                <field name="cac" string="CAC" widget="monetary" optional="show"/>
+                <field name="roi" string="ROI (%)" decoration-success="roi &gt; 0" decoration-danger="roi &lt; 0"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW FOR CAMPAIGNS -->
+    <record id="view_sgt_utm_campaign_form" model="ir.ui.view">
+        <field name="name">utm.campaign.sgt.form</field>
+        <field name="model">utm.campaign</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Marketing Campaign">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-users">
+                            <div class="o_stat_info">
+                                <field name="lead_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Total Leads</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" string="Campaign Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Facebook Ads October, Website Fall 2026..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="campaign_info" string="Campaign Details">
+                            <field name="source_id" placeholder="Select Lead Source (Facebook, TikTok, Website...)"/>
+                            <field name="utm_source_id" groups="base.group_no_one"/>
+                            <field name="event" placeholder="e.g. SGT Business Event, Vietnam Trade Expo..."/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group name="budget_management" string="Budget Management (Section 18)">
+                            <field name="budget" widget="monetary"/>
+                            <field name="campaign_cost" widget="monetary" string="Actual Cost"/>
+                            <field name="remaining_budget" widget="monetary" readonly="1"/>
+                            <field name="budget_usage" widget="progressbar"/>
+                            <field name="budget_status" widget="badge"
+                                   decoration-danger="budget_status == 'over'"
+                                   decoration-warning="budget_status == 'near'"
+                                   decoration-success="budget_status == 'under'"/>
+                        </group>
+                    </group>
+
+                    <group string="Actual Performance &amp; ROI Analytics">
+                        <group>
+                            <field name="total_revenue" widget="monetary" readonly="1"/>
+                            <field name="conversion_rate" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="cac" widget="monetary" readonly="1"/>
+                            <field name="roi" readonly="1" decoration-success="roi &gt; 0" decoration-danger="roi &lt; 0"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Targets &amp; Goals (Section 17)" name="page_goals">
+                            <group>
+                                <group string="Volume Targets">
+                                    <field name="target_leads"/>
+                                    <field name="lead_achievement" widget="progressbar"/>
+                                    <field name="target_won"/>
+                                    <field name="won_achievement" widget="progressbar"/>
+                                </group>
+                                <group string="Financial Targets">
+                                    <field name="target_revenue" widget="monetary"/>
+                                    <field name="revenue_achievement" widget="progressbar"/>
+                                    <field name="target_roi"/>
+                                    <field name="roi_achievement" widget="progressbar"/>
+                                </group>
+                            </group>
+                            <field name="goal_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="period_type"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="target_leads"/>
+                                    <field name="actual_leads"/>
+                                    <field name="lead_achievement" widget="progressbar"/>
+                                    <field name="target_won"/>
+                                    <field name="actual_won"/>
+                                    <field name="won_achievement" widget="progressbar"/>
+                                    <field name="target_revenue" widget="monetary"/>
+                                    <field name="actual_revenue" widget="monetary"/>
+                                    <field name="revenue_achievement" widget="progressbar"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Campaign Alerts" name="page_alerts">
+                            <field name="alert_ids" readonly="1">
+                                <list decoration-danger="severity == 'critical'" decoration-warning="severity == 'warning'">
+                                    <field name="date_detected"/>
+                                    <field name="name"/>
+                                    <field name="alert_type"/>
+                                    <field name="severity" widget="badge"/>
+                                    <field name="message"/>
+                                    <field name="is_active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description &amp; Strategy" name="page_description">
+                            <field name="description" placeholder="Strategy, objectives, target audience, and execution notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- PIVOT VIEW FOR CAMPAIGNS -->
+    <record id="view_sgt_utm_campaign_pivot" model="ir.ui.view">
+        <field name="name">utm.campaign.sgt.pivot</field>
+        <field name="model">utm.campaign</field>
+        <field name="arch" type="xml">
+            <pivot string="Campaign Performance Analysis" sample="1">
+                <field name="source_id" type="row"/>
+                <field name="name" type="row"/>
+                <field name="budget" type="measure"/>
+                <field name="campaign_cost" type="measure"/>
+                <field name="lead_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="conversion_rate" type="measure"/>
+                <field name="cac" type="measure"/>
+                <field name="roi" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- GRAPH VIEW FOR CAMPAIGNS -->
+    <record id="view_sgt_utm_campaign_graph" model="ir.ui.view">
+        <field name="name">utm.campaign.sgt.graph</field>
+        <field name="model">utm.campaign</field>
+        <field name="arch" type="xml">
+            <graph string="Campaign ROI &amp; Revenue" type="bar" sample="1">
+                <field name="name"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="campaign_cost" type="measure"/>
+                <field name="budget" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- EXTEND SEARCH VIEW FOR CAMPAIGNS -->
+    <record id="view_sgt_utm_campaign_search" model="ir.ui.view">
+        <field name="name">utm.campaign.sgt.search</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.view_utm_campaign_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='title']" position="after">
+                <field name="source_id" string="Lead Source"/>
+                <field name="event" string="Event"/>
+            </xpath>
+            <xpath expr="//filter[@name='filter_inactive']" position="before">
+                <filter string="With Cost" name="has_cost" domain="[('campaign_cost', '&gt;', 0)]"/>
+                <filter string="Over Budget" name="over_budget" domain="[('budget_status', '=', 'over')]"/>
+                <filter string="Near Limit" name="near_limit" domain="[('budget_status', '=', 'near')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Lead Source" name="group_source" context="{'group_by': 'source_id'}"/>
+                <filter string="Event" name="group_event" context="{'group_by': 'event'}"/>
+                <filter string="Budget Status" name="group_budget_status" context="{'group_by': 'budget_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- WINDOW ACTION FOR CAMPAIGNS -->
+    <record id="action_sgt_marketing_campaign" model="ir.actions.act_window">
+        <field name="name">Marketing Campaigns</field>
+        <field name="res_model">utm.campaign</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_sgt_utm_campaign_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_sgt_utm_campaign_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_sgt_utm_campaign_form')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_sgt_utm_campaign_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_sgt_utm_campaign_graph')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set up marketing campaigns with defined costs, budgets, and goals to track CAC, ROI, and Lead conversion.
+            </p>
+        </field>
+    </record>
+</odoo>

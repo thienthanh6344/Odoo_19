@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIST VIEW -->
+    <record id="view_sgt_sales_kpi_list" model="ir.ui.view">
+        <field name="name">sgt.sales.kpi.list</field>
+        <field name="model">sgt.sales.kpi</field>
+        <field name="arch" type="xml">
+            <list string="Sales KPI"
+                  decoration-success="kpi_status == 'achieved'"
+                  decoration-info="kpi_status == 'on_track'"
+                  decoration-warning="kpi_status == 'warning'"
+                  decoration-danger="kpi_status == 'failed'">
+                <field name="ranking" string="Rank"/>
+                <field name="salesperson_id" string="Salesperson"/>
+                <field name="month" string="Month"/>
+                <field name="target_revenue" string="Target Rev" widget="monetary" sum="Total Target"/>
+                <field name="actual_revenue" string="Actual Rev" widget="monetary" sum="Total Actual"/>
+                <field name="revenue_achievement" string="Rev Achieved (%)" optional="show"/>
+                <field name="target_deals" string="Target Deals" sum="Total Target Deals"/>
+                <field name="won_deals" string="Won Deals" sum="Total Won Deals"/>
+                <field name="conversion_rate" string="Conv Rate (%)" optional="show"/>
+                <field name="forecast_revenue" string="Forecast Rev" widget="monetary" optional="show"/>
+                <field name="kpi_status" string="Status" widget="badge"
+                       decoration-success="kpi_status == 'achieved'"
+                       decoration-info="kpi_status == 'on_track'"
+                       decoration-warning="kpi_status == 'warning'"
+                       decoration-danger="kpi_status == 'failed'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <button name="action_recalculate" string="Recalculate" type="object" icon="fa-refresh" title="Recalculate KPI"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_sgt_sales_kpi_form" model="ir.ui.view">
+        <field name="name">sgt.sales.kpi.form</field>
+        <field name="model">sgt.sales.kpi</field>
+        <field name="arch" type="xml">
+            <form string="Sales KPI">
+                <header>
+                    <button name="action_recalculate" string="Recalculate Metrics" type="object" class="btn-primary" icon="fa-refresh"/>
+                    <field name="kpi_status" widget="statusbar" statusbar_visible="draft,warning,on_track,achieved,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="display_name" class="oe_edit_only" string="KPI Title"/>
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General Information">
+                            <field name="salesperson_id" options="{'no_create': True}"/>
+                            <field name="month"/>
+                            <field name="month_display" invisible="1"/>
+                            <field name="ranking" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Performance Status">
+                            <field name="kpi_status" widget="badge" readonly="1"
+                                   decoration-success="kpi_status == 'achieved'"
+                                   decoration-info="kpi_status == 'on_track'"
+                                   decoration-warning="kpi_status == 'warning'"
+                                   decoration-danger="kpi_status == 'failed'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Revenue Performance" name="revenue_page">
+                            <group>
+                                <group string="Revenue Targets &amp; Actuals">
+                                    <field name="target_revenue" widget="monetary"/>
+                                    <field name="actual_revenue" widget="monetary" readonly="1"/>
+                                    <field name="revenue_achievement" readonly="1"/>
+                                </group>
+                                <group string="Month-End Projections">
+                                    <field name="forecast_revenue" widget="monetary" readonly="1"/>
+                                    <field name="forecast_achievement" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Deals &amp; Conversion" name="deals_page">
+                            <group>
+                                <group string="Opportunity Targets">
+                                    <field name="target_deals"/>
+                                    <field name="won_deals" readonly="1"/>
+                                    <field name="deal_achievement" readonly="1"/>
+                                </group>
+                                <group string="Pipeline Conversion">
+                                    <field name="total_opportunities" readonly="1"/>
+                                    <field name="conversion_rate" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_sgt_sales_kpi_search" model="ir.ui.view">
+        <field name="name">sgt.sales.kpi.search</field>
+        <field name="model">sgt.sales.kpi</field>
+        <field name="arch" type="xml">
+            <search string="Search Sales KPI">
+                <field name="salesperson_id" string="Salesperson"/>
+                <field name="month" string="Month"/>
+                <field name="kpi_status" string="Status"/>
+                <separator/>
+                <filter name="filter_my_kpi" string="My KPI" domain="[('salesperson_id', '=', uid)]"/>
+                <filter name="filter_current_month" string="Current Month" date="month" default_period="month"/>
+                <separator/>
+                <filter name="filter_achieved" string="Achieved" domain="[('kpi_status', '=', 'achieved')]"/>
+                <filter name="filter_on_track" string="On Track" domain="[('kpi_status', '=', 'on_track')]"/>
+                <filter name="filter_warning" string="Warning" domain="[('kpi_status', '=', 'warning')]"/>
+                <filter name="filter_failed" string="Failed" domain="[('kpi_status', '=', 'failed')]"/>
+                <group>
+                    <filter name="group_salesperson" string="Salesperson" context="{'group_by': 'salesperson_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'month:month'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'kpi_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- PIVOT VIEW -->
+    <record id="view_sgt_sales_kpi_pivot" model="ir.ui.view">
+        <field name="name">sgt.sales.kpi.pivot</field>
+        <field name="model">sgt.sales.kpi</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales KPI Analysis" sample="1">
+                <field name="salesperson_id" type="row"/>
+                <field name="month" interval="month" type="col"/>
+                <field name="target_revenue" type="measure"/>
+                <field name="actual_revenue" type="measure"/>
+                <field name="revenue_achievement" type="measure"/>
+                <field name="target_deals" type="measure"/>
+                <field name="won_deals" type="measure"/>
+                <field name="conversion_rate" type="measure"/>
+                <field name="forecast_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- WINDOW ACTION: KPI LIST / FORM / PIVOT -->
+    <record id="action_sgt_sales_kpi" model="ir.actions.act_window">
+        <field name="name">Sales KPI</field>
+        <field name="res_model">sgt.sales.kpi</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="view_sgt_sales_kpi_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage and track monthly sales targets, actual performance, and forecasts.
+            </p>
+        </field>
+    </record>
+
+    <!-- WINDOW ACTION: KPI PIVOT -->
+    <record id="action_sgt_sales_kpi_pivot" model="ir.actions.act_window">
+        <field name="name">KPI Pivot Analysis</field>
+        <field name="res_model">sgt.sales.kpi</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="context">{'search_default_group_salesperson': 1}</field>
+    </record>
+
+    <!-- WINDOW ACTION: CONFIGURATION / MONTHLY TARGETS -->
+    <record id="action_sgt_sales_kpi_config" model="ir.actions.act_window">
+        <field name="name">Monthly Targets Configuration</field>
+        <field name="res_model">sgt.sales.kpi</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sgt_sales_kpi_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set monthly target revenues and deal goals for each sales representative.
+            </p>
+        </field>
+    </record>
+
+    <!-- CLIENT ACTION: SALES KPI OWL DASHBOARD -->
+    <record id="action_sgt_sales_kpi_dashboard" model="ir.actions.client">
+        <field name="name">Sales KPI Dashboard</field>
+        <field name="tag">sgt_sales_kpi_dashboard</field>
+        <field name="target">main</field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_lead_scoring_rule_user,sgt.lead.scoring.rule.user,model_sgt_lead_scoring_rule,sgt_lead_scoring.group_lead_scoring_user,1,0,0,0
+access_sgt_lead_scoring_rule_manager,sgt.lead.scoring.rule.manager,model_sgt_lead_scoring_rule,sgt_lead_scoring.group_lead_scoring_manager,1,1,1,1
+access_sgt_lead_score_history_user,sgt.lead.score.history.user,model_sgt_lead_score_history,sgt_lead_scoring.group_lead_scoring_user,1,0,0,0
+access_sgt_lead_score_history_manager,sgt.lead.score.history.manager,model_sgt_lead_score_history,sgt_lead_scoring.group_lead_scoring_manager,1,1,1,1
+access_sgt_lead_score_export_wizard_user,sgt.lead.score.export.wizard.user,model_sgt_lead_score_export_wizard,sgt_lead_scoring.group_lead_scoring_user,1,1,1,1
+access_sgt_lead_score_export_wizard_manager,sgt.lead.score.export.wizard.manager,model_sgt_lead_score_export_wizard,sgt_lead_scoring.group_lead_scoring_manager,1,1,1,1
+access_sgt_lead_recalculate_wizard_manager,sgt.lead.recalculate.wizard.manager,model_sgt_lead_recalculate_wizard,sgt_lead_scoring.group_lead_scoring_manager,1,1,1,1

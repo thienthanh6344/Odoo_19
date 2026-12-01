@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PIVOT VIEW -->
+    <record id="view_sgt_lead_source_report_pivot" model="ir.ui.view">
+        <field name="name">sgt.lead.source.report.pivot</field>
+        <field name="model">sgt.lead.source.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Lead Source Analysis Report" sample="1">
+                <field name="source_id" type="row"/>
+                <field name="campaign_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="lead_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="revenue" type="measure"/>
+                <field name="campaign_cost" type="measure"/>
+                <field name="conversion_rate" type="measure"/>
+                <field name="cac" type="measure"/>
+                <field name="roi" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- GRAPH VIEW: BAR CHART -->
+    <record id="view_sgt_lead_source_report_graph" model="ir.ui.view">
+        <field name="name">sgt.lead.source.report.graph</field>
+        <field name="model">sgt.lead.source.report</field>
+        <field name="arch" type="xml">
+            <graph string="Revenue by Lead Source" type="bar" sample="1">
+                <field name="source_id"/>
+                <field name="revenue" type="measure"/>
+                <field name="lead_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- LIST VIEW -->
+    <record id="view_sgt_lead_source_report_list" model="ir.ui.view">
+        <field name="name">sgt.lead.source.report.list</field>
+        <field name="model">sgt.lead.source.report</field>
+        <field name="arch" type="xml">
+            <list string="Lead Source Analysis">
+                <field name="date"/>
+                <field name="source_id"/>
+                <field name="campaign_id"/>
+                <field name="user_id"/>
+                <field name="team_id" optional="show"/>
+                <field name="lead_count" sum="Total Leads"/>
+                <field name="won_count" sum="Total Won"/>
+                <field name="conversion_rate" optional="show"/>
+                <field name="revenue" widget="monetary" sum="Total Revenue"/>
+                <field name="campaign_cost" widget="monetary" sum="Total Cost" optional="show"/>
+                <field name="cac" widget="monetary" optional="hide"/>
+                <field name="roi" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_sgt_lead_source_report_search" model="ir.ui.view">
+        <field name="name">sgt.lead.source.report.search</field>
+        <field name="model">sgt.lead.source.report</field>
+        <field name="arch" type="xml">
+            <search string="Filter Lead Source Analysis">
+                <field name="source_id" string="Lead Source"/>
+                <field name="campaign_id" string="Campaign"/>
+                <field name="user_id" string="Salesperson"/>
+                <field name="team_id" string="Sales Team"/>
+                <group>
+                    <filter string="Lead Source" name="group_source" context="{'group_by': 'source_id'}"/>
+                    <filter string="Campaign" name="group_campaign" context="{'group_by': 'campaign_id'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Sales Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- WINDOW ACTION -->
+    <record id="action_sgt_lead_source_report" model="ir.actions.act_window">
+        <field name="name">Lead Source Report</field>
+        <field name="res_model">sgt.lead.source.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_sgt_lead_source_report_search"/>
+        <field name="context">{
+            'search_default_group_source': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Comprehensive multidimensional analysis of leads, revenue, conversion rates, and ROI across acquisition sources.
+            </p>
+        </field>
+    </record>
+</odoo>

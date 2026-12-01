@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.sgt.quotation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <!-- Nút In Báo Giá SaigonTrade trên Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_print_saigontrade_quotation" 
+                        string="In Báo Giá SaigonTrade (PDF)" 
+                        type="object" 
+                        class="btn-primary" 
+                        icon="fa-file-pdf-o"/>
+            </xpath>
+
+            <!-- Thêm lựa chọn Style và Số tiền bằng chữ cạnh Validity Date -->
+            <xpath expr="//field[@name='validity_date']" position="after">
+                <field name="quotation_template_style" widget="radio" options="{'horizontal': true}"/>
+                <field name="amount_vietnamese_words" readonly="1" decoration-bf="1" decoration-primary="1"/>
+            </xpath>
+
+            <!-- Tab Báo Giá Nâng Cao SaigonTrade -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Báo Giá Nâng Cao SaigonTrade" name="saigontrade_quotation_page">
+                    <group>
+                        <group string="Cấu Hình Nhận Diện Mẫu Báo Giá">
+                            <field name="quotation_template_style" widget="selection"/>
+                            <field name="quotation_title"/>
+                            <field name="quotation_subtitle"/>
+                            <field name="quotation_validity_days"/>
+                            <field name="amount_vietnamese_words" readonly="1"/>
+                        </group>
+                        <group string="Mã QR Xác Thực &amp; Tra Cứu">
+                            <field name="quotation_qr_url" widget="url"/>
+                            <field name="quotation_qr_code" widget="image" class="oe_avatar" options="{'size': [130, 130]}"/>
+                        </group>
+                    </group>
+
+                    <group string="Điều Khoản Thương Mại (In Trong Footer Báo Giá)">
+                        <field name="quotation_payment_terms_desc" placeholder="Chi tiết các đợt tạm ứng và thanh toán..."/>
+                        <field name="quotation_delivery_terms" placeholder="Thời gian và phương thức bàn giao giải pháp..."/>
+                        <field name="quotation_warranty_terms" placeholder="Chính sách bảo hành và cam kết hỗ trợ SLA..."/>
+                        <field name="quotation_bank_info" placeholder="Thông tin tài khoản ngân hàng thụ hưởng..."/>
+                    </group>
+
+                    <group string="Thông Tin Ký Xác Nhận Đại Diện">
+                        <field name="quotation_signer_company"/>
+                        <field name="quotation_signer_representative"/>
+                        <field name="quotation_signer_customer"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Group: Pipeline Aging User -->
+    <record id="group_pipeline_aging_user" model="res.groups">
+        <field name="name">Pipeline Aging: User</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Group: Pipeline Aging Manager -->
+    <record id="group_pipeline_aging_manager" model="res.groups">
+        <field name="name">Pipeline Aging: Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_pipeline_aging_user'))]"/>
+    </record>
+
+    <!-- Automatic Assignment from Sales Groups -->
+    <record id="sales_team.group_sale_salesman" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_pipeline_aging_user'))]"/>
+    </record>
+
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_pipeline_aging_manager'))]"/>
+    </record>
+</odoo>

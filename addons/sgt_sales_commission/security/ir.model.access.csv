@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_commission_rule_user,sgt.sales.commission.rule.user,model_sgt_sales_commission_rule,group_commission_user,1,0,0,0
+access_commission_rule_manager,sgt.sales.commission.rule.manager,model_sgt_sales_commission_rule,group_commission_manager,1,1,1,1
+access_commission_rule_accounting,sgt.sales.commission.rule.accounting,model_sgt_sales_commission_rule,group_commission_accounting,1,0,0,0
+access_commission_rule_admin,sgt.sales.commission.rule.admin,model_sgt_sales_commission_rule,base.group_system,1,1,1,1
+access_commission_user,sgt.sales.commission.user,model_sgt_sales_commission,group_commission_user,1,0,0,0
+access_commission_manager,sgt.sales.commission.manager,model_sgt_sales_commission,group_commission_manager,1,1,1,1
+access_commission_accounting,sgt.sales.commission.accounting,model_sgt_sales_commission,group_commission_accounting,1,1,0,0
+access_commission_admin,sgt.sales.commission.admin,model_sgt_sales_commission,base.group_system,1,1,1,1

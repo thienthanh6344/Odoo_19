@@ -1,0 +1,91 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sgt_customer_journey
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-28 04:00+0000\n"
+"PO-Revision-Date: 2026-10-28 04:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: sgt_customer_journey
+#: model:ir.model,name:sgt_customer_journey.model_sgt_customer_journey
+#: model:ir.ui.menu,name:sgt_customer_journey.menu_sgt_customer_journey_root
+msgid "Customer Journey"
+msgstr "Hành trình khách hàng"
+
+#. module: sgt_customer_journey
+#: model:ir.actions.client,name:sgt_customer_journey.action_sgt_customer_journey_dashboard
+#: model:ir.ui.menu,name:sgt_customer_journey.menu_sgt_customer_journey_dashboard
+msgid "Customer Journey Analytics"
+msgstr "Phân tích hành trình khách hàng"
+
+#. module: sgt_customer_journey
+#: model:ir.actions.act_window,name:sgt_customer_journey.action_sgt_customer_journey
+#: model:ir.ui.menu,name:sgt_customer_journey.menu_sgt_customer_journey_events
+msgid "Customer Journey Events"
+msgstr "Sự kiện hành trình khách hàng"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields,field_description:sgt_customer_journey.field_sgt_customer_journey__stage
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields,field_description:sgt_customer_journey.field_sgt_customer_journey__event_type
+msgid "Event Type"
+msgstr "Loại sự kiện"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields,field_description:sgt_customer_journey.field_sgt_customer_journey__duration_from_previous
+msgid "Duration (Days)"
+msgstr "Thời lượng (Ngày)"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields,field_description:sgt_customer_journey.field_sgt_customer_journey__is_repeat_purchase
+#: model:ir.ui.menu,name:sgt_customer_journey.menu_sgt_customer_journey_repeat_purchases_menu
+msgid "Repeat Purchases"
+msgstr "Mua lại / Tái ký"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields,field_description:sgt_customer_journey.field_sgt_customer_journey__purchase_number
+msgid "Purchase #"
+msgstr "Lần mua hàng #"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields.selection,name:sgt_customer_journey.selection__sgt_customer_journey__stage__lead
+msgid "Lead"
+msgstr "Đầu mối"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields.selection,name:sgt_customer_journey.selection__sgt_customer_journey__stage__contact
+msgid "Contact"
+msgstr "Liên hệ"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields.selection,name:sgt_customer_journey.selection__sgt_customer_journey__stage__deal
+msgid "Deal"
+msgstr "Cơ hội / Deal"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields.selection,name:sgt_customer_journey.selection__sgt_customer_journey__stage__sale
+msgid "Sale"
+msgstr "Đơn bán"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields.selection,name:sgt_customer_journey.selection__sgt_customer_journey__stage__invoice
+msgid "Invoice"
+msgstr "Hóa đơn"
+
+#. module: sgt_customer_journey
+#: model:ir.model.fields.selection,name:sgt_customer_journey.selection__sgt_customer_journey__stage__repeat_purchase
+msgid "Repeat Purchase"
+msgstr "Mua lại"

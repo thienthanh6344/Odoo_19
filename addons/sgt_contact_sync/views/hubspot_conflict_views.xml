@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Conflict List View -->
+    <record id="view_sgt_hubspot_contact_conflict_list" model="ir.ui.view">
+        <field name="name">sgt.hubspot.contact.conflict.list</field>
+        <field name="model">sgt.hubspot.contact.conflict</field>
+        <field name="arch" type="xml">
+            <list string="HubSpot Contact Conflicts" decoration-warning="state == 'pending'" decoration-success="state in ['resolved_odoo', 'resolved_hubspot']" decoration-muted="state == 'ignored'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="hubspot_contact_id" optional="show"/>
+                <field name="field_name"/>
+                <field name="odoo_value"/>
+                <field name="hubspot_value"/>
+                <field name="strategy_used" optional="hide"/>
+                <field name="conflict_date"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'pending'"
+                       decoration-success="state in ['resolved_odoo', 'resolved_hubspot']"
+                       decoration-muted="state == 'ignored'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Conflict Form View -->
+    <record id="view_sgt_hubspot_contact_conflict_form" model="ir.ui.view">
+        <field name="name">sgt.hubspot.contact.conflict.form</field>
+        <field name="model">sgt.hubspot.contact.conflict</field>
+        <field name="arch" type="xml">
+            <form string="HubSpot Contact Conflict">
+                <header>
+                    <button name="action_resolve_odoo_wins" string="Apply Odoo Value" type="object" class="btn-primary" invisible="state != 'pending'"/>
+                    <button name="action_resolve_hubspot_wins" string="Apply HubSpot Value" type="object" class="btn-secondary" invisible="state != 'pending'"/>
+                    <button name="action_ignore" string="Ignore Conflict" type="object" class="btn-light" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,resolved_odoo,resolved_hubspot,ignored"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h3>
+                            <field name="partner_id" readonly="1"/>
+                        </h3>
+                    </div>
+
+                    <!-- Side by Side Comparison Card -->
+                    <div class="card p-3 mb-3 border border-warning-subtle bg-light">
+                        <h4 class="text-warning mb-3">
+                            <i class="fa fa-balance-scale me-2"/>So sánh giá trị xung đột trường: <strong class="text-dark"><field name="field_name" readonly="1"/></strong>
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6 border-end">
+                                <div class="p-2">
+                                    <h5 class="text-primary"><i class="fa fa-database me-1"/> Odoo System Value</h5>
+                                    <div class="p-3 bg-white rounded border">
+                                        <field name="odoo_value" readonly="1" nolabel="1"/>
+                                    </div>
+                                    <small class="text-muted mt-1 d-block">
+                                        Thời điểm sửa Odoo: <field name="odoo_write_date" readonly="1"/>
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-2">
+                                    <h5 class="text-info"><i class="fa fa-cloud me-1"/> HubSpot CRM Value</h5>
+                                    <div class="p-3 bg-white rounded border">
+                                        <field name="hubspot_value" readonly="1" nolabel="1"/>
+                                    </div>
+                                    <small class="text-muted mt-1 d-block">
+                                        Thời điểm sửa HubSpot: <field name="hubspot_write_date" readonly="1"/>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Chi tiết đối tượng">
+                            <field name="hubspot_contact_id" readonly="1"/>
+                            <field name="field_label" readonly="1"/>
+                            <field name="strategy_used" readonly="1"/>
+                        </group>
+                        <group string="Thời gian &amp; Ghi chú">
+                            <field name="conflict_date" readonly="1"/>
+                            <field name="resolution_notes" readonly="1" invisible="not resolution_notes"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Conflict Search View -->
+    <record id="view_sgt_hubspot_contact_conflict_search" model="ir.ui.view">
+        <field name="name">sgt.hubspot.contact.conflict.search</field>
+        <field name="model">sgt.hubspot.contact.conflict</field>
+        <field name="arch" type="xml">
+            <search string="Search Conflicts">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="hubspot_contact_id"/>
+                <field name="field_name"/>
+                <filter string="Chờ xử lý (Pending)" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Đã xử lý (Resolved)" name="resolved" domain="[('state', 'in', ['resolved_odoo', 'resolved_hubspot'])]"/>
+                <filter string="Bỏ qua (Ignored)" name="ignored" domain="[('state', '=', 'ignored')]"/>
+                <group>
+                    <filter string="Liên hệ (Contact)" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Trạng thái (Status)" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Trường dữ liệu (Field)" name="group_by_field" context="{'group_by': 'field_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Conflict Action -->
+    <record id="action_sgt_hubspot_contact_conflict" model="ir.actions.act_window">
+        <field name="name">HubSpot Contact Conflicts</field>
+        <field name="res_model">sgt.hubspot.contact.conflict</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sgt_hubspot_contact_conflict_search"/>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có xung đột dữ liệu nào giữa Odoo và HubSpot!
+            </p>
+            <p>
+                Khi Odoo và HubSpot cùng sửa đổi một Contact với các giá trị khác nhau theo chiến lược Manual Review, các xung đột sẽ xuất hiện tại đây để người dùng duyệt.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item under CRM Configuration -->
+    <menuitem
+        id="menu_sgt_hubspot_contact_conflict"
+        name="HubSpot Contact Conflicts"
+        parent="crm.crm_menu_config"
+        action="action_sgt_hubspot_contact_conflict"
+        sequence="97"
+        groups="base.group_user"
+    />
+</odoo>

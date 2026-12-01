@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================== -->
+    <!-- 1. INTEGRATION DIRECTLY INTO CRM APP TOP NAVBAR               -->
+    <!-- ============================================================== -->
+    <menuitem id="menu_sgt_lead_source_root"
+              name="Lead Source Tracking"
+              parent="crm.crm_menu_root"
+              sequence="2"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.1 DASHBOARD -->
+    <menuitem id="menu_sgt_lead_source_dashboard"
+              name="Dashboard"
+              parent="menu_sgt_lead_source_root"
+              action="action_sgt_lead_source_dashboard"
+              sequence="5"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.2 LEAD SOURCES -->
+    <menuitem id="menu_sgt_lead_source_sources"
+              name="Lead Sources"
+              parent="menu_sgt_lead_source_root"
+              action="action_sgt_lead_source"
+              sequence="10"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.3 CAMPAIGNS -->
+    <menuitem id="menu_sgt_lead_source_campaigns"
+              name="Campaigns"
+              parent="menu_sgt_lead_source_root"
+              action="action_sgt_marketing_campaign"
+              sequence="15"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.4 SOURCE ANALYSIS -->
+    <menuitem id="menu_sgt_lead_source_analysis"
+              name="Source Analysis"
+              parent="menu_sgt_lead_source_root"
+              action="action_sgt_source_analysis"
+              sequence="20"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.5 PERFORMANCE ALERTS (NEW) -->
+    <menuitem id="menu_sgt_lead_source_alerts"
+              name="Performance Alerts"
+              parent="menu_sgt_lead_source_root"
+              action="action_sgt_lead_source_alerts"
+              sequence="24"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.6 CAMPAIGN GOALS (NEW) -->
+    <menuitem id="menu_sgt_campaign_goals"
+              name="Campaign Goals"
+              parent="menu_sgt_lead_source_root"
+              action="action_sgt_campaign_goals"
+              sequence="26"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- 1.7 REPORTS MENU -->
+    <menuitem id="menu_sgt_lead_source_reports"
+              name="Reports"
+              parent="menu_sgt_lead_source_root"
+              sequence="30"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <menuitem id="menu_sgt_lead_source_report_pivot"
+              name="Lead Source Report"
+              parent="menu_sgt_lead_source_reports"
+              action="action_sgt_lead_source_report"
+              sequence="10"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <menuitem id="menu_sgt_campaign_performance_report"
+              name="Campaign Performance"
+              parent="menu_sgt_lead_source_reports"
+              action="action_sgt_marketing_campaign"
+              sequence="20"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- ============================================================== -->
+    <!-- 2. INTEGRATION INTO STANDARD CRM REPORTING MENU                -->
+    <!-- ============================================================== -->
+    <menuitem id="menu_crm_reporting_lead_source_dashboard"
+              name="Lead Source Dashboard"
+              parent="crm.crm_menu_report"
+              action="action_sgt_lead_source_dashboard"
+              sequence="24"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <menuitem id="menu_crm_reporting_lead_source_report"
+              name="Lead Source Analysis"
+              parent="crm.crm_menu_report"
+              action="action_sgt_lead_source_report"
+              sequence="26"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <menuitem id="menu_crm_reporting_campaign_performance"
+              name="Campaign Performance"
+              parent="crm.crm_menu_report"
+              action="action_sgt_marketing_campaign"
+              sequence="28"
+              groups="sgt_lead_source_tracking.group_lead_source_user"/>
+
+    <!-- ============================================================== -->
+    <!-- 3. INTEGRATION INTO STANDARD CRM CONFIGURATION MENU            -->
+    <!-- ============================================================== -->
+    <menuitem id="menu_crm_config_lead_sources"
+              name="Lead Sources"
+              parent="crm.crm_menu_config"
+              action="action_sgt_lead_source"
+              sequence="18"
+              groups="sgt_lead_source_tracking.group_lead_source_manager"/>
+
+    <menuitem id="menu_crm_config_campaigns"
+              name="Marketing Campaigns"
+              parent="crm.crm_menu_config"
+              action="action_sgt_marketing_campaign"
+              sequence="19"
+              groups="sgt_lead_source_tracking.group_lead_source_manager"/>
+
+    <menuitem id="menu_crm_config_campaign_goals"
+              name="Campaign Goals &amp; Targets"
+              parent="crm.crm_menu_config"
+              action="action_sgt_campaign_goals"
+              sequence="20"
+              groups="sgt_lead_source_tracking.group_lead_source_manager"/>
+</odoo>

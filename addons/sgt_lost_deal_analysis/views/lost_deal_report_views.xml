@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_sgt_lost_deal_report_tree" model="ir.ui.view">
+        <field name="name">sgt.lost.deal.report.list</field>
+        <field name="model">sgt.lost.deal.report</field>
+        <field name="arch" type="xml">
+            <list string="Phân Tích Thất Bại (Lost Deals)"
+                  decoration-danger="lost_category == 'pricing'"
+                  decoration-warning="lost_category == 'competitor'"
+                  decoration-info="lost_category == 'product_fit'"
+                  decoration-muted="lost_category == 'timing'"
+                  default_order="lost_date desc, expected_revenue desc, id desc">
+                <field name="lead_name"/>
+                <field name="partner_id"/>
+                <field name="lost_reason_id"/>
+                <field name="competitor_id" widget="many2one"/>
+                <field name="lost_category" widget="badge"
+                       decoration-danger="lost_category == 'pricing'"
+                       decoration-warning="lost_category == 'competitor'"
+                       decoration-info="lost_category == 'product_fit'"
+                       decoration-muted="lost_category == 'timing'"/>
+                <field name="lost_sentiment" widget="badge" optional="show"
+                       decoration-danger="lost_sentiment == 'negative'"
+                       decoration-success="lost_sentiment == 'constructive'"
+                       decoration-info="lost_sentiment == 'neutral'"/>
+                <field name="lost_keywords" optional="show"/>
+                <field name="expected_revenue" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="source_id" optional="show"/>
+                <field name="event_name" optional="hide"/>
+                <field name="lost_date" optional="show"/>
+                <field name="company_currency" column_invisible="True"/>
+                <button name="action_open_deal" type="object" string="Xem Deal" icon="fa-external-link" class="btn btn-sm btn-outline-secondary"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_sgt_lost_deal_report_pivot" model="ir.ui.view">
+        <field name="name">sgt.lost.deal.report.pivot</field>
+        <field name="model">sgt.lost.deal.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Ma Trận Nguyên Nhân Thất Bại">
+                <field name="lost_reason_id" type="row"/>
+                <field name="competitor_id" type="row"/>
+                <field name="lost_category" type="col"/>
+                <field name="deal_count" type="measure"/>
+                <field name="expected_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_sgt_lost_deal_report_graph" model="ir.ui.view">
+        <field name="name">sgt.lost.deal.report.graph</field>
+        <field name="model">sgt.lost.deal.report</field>
+        <field name="arch" type="xml">
+            <graph string="Thống Kê Thất Bại Theo Lý Do" type="bar">
+                <field name="lost_reason_id"/>
+                <field name="expected_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_sgt_lost_deal_report_search" model="ir.ui.view">
+        <field name="name">sgt.lost.deal.report.search</field>
+        <field name="model">sgt.lost.deal.report</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Deals Thất Bại">
+                <field name="lead_name"/>
+                <field name="partner_id"/>
+                <field name="lost_reason_id"/>
+                <field name="competitor_id"/>
+                <field name="user_id"/>
+                <field name="source_id"/>
+                <field name="event_name"/>
+                <field name="lost_keywords"/>
+                <separator/>
+                <filter string="Do Giá / Ngân Sách" name="cat_pricing" domain="[('lost_category', '=', 'pricing')]"/>
+                <filter string="Thua Đối Thủ" name="cat_competitor" domain="[('lost_category', '=', 'competitor')]"/>
+                <filter string="Thiếu Tính Năng" name="cat_product_fit" domain="[('lost_category', '=', 'product_fit')]"/>
+                <filter string="Khách Hàng Hoãn / Hủy" name="cat_timing" domain="[('lost_category', '=', 'timing')]"/>
+                <filter string="Chăm Sóc / Dịch Vụ" name="cat_service" domain="[('lost_category', '=', 'service')]"/>
+                <separator/>
+                <filter string="Thiệt Hại Lớn (&gt; 100M)" name="high_value" domain="[('expected_revenue', '&gt;=', 100000000)]"/>
+                <filter string="Phản Hồi Tiêu Cực" name="sentiment_negative" domain="[('lost_sentiment', '=', 'negative')]"/>
+                <filter string="Hẹn Dịp Khác (Tích Cực)" name="sentiment_constructive" domain="[('lost_sentiment', '=', 'constructive')]"/>
+                <group>
+                    <filter string="Lý do thất bại" name="group_reason" context="{'group_by': 'lost_reason_id'}"/>
+                    <filter string="Phân nhóm AI" name="group_category" context="{'group_by': 'lost_category'}"/>
+                    <filter string="Đối thủ cạnh tranh" name="group_competitor" context="{'group_by': 'competitor_id'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Nguồn (Source)" name="group_source" context="{'group_by': 'source_id'}"/>
+                    <filter string="Sự kiện (Event)" name="group_event" context="{'group_by': 'event_name'}"/>
+                    <filter string="Tháng thất bại" name="group_month" context="{'group_by': 'lost_month'}"/>
+                    <filter string="Năm thất bại" name="group_year" context="{'group_by': 'lost_year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_sgt_lost_deal_report" model="ir.actions.act_window">
+        <field name="name">Báo Cáo Phân Tích Thất Bại (Lost Deal Report)</field>
+        <field name="res_model">sgt.lost.deal.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="view_sgt_lost_deal_report_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có dữ liệu Deal thất bại để phân tích!
+            </p>
+            <p>
+                Toàn bộ các cơ hội khi bị đánh dấu là Lost sẽ được tự động tổng hợp vào đây để nhận diện nguyên nhân cốt lõi và tối ưu hóa tỷ lệ chốt sales.
+            </p>
+        </field>
+    </record>
+</odoo>

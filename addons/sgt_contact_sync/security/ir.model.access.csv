@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_remote_odoo_system,sgt.remote.odoo system,model_sgt_remote_odoo,base.group_system,1,1,1,1
+access_sgt_contact_sync_log_user,sgt.contact.sync.log user,model_sgt_contact_sync_log,base.group_user,1,0,0,0
+access_sgt_hubspot_sync_log_user,sgt.hubspot.sync.log user,model_sgt_hubspot_sync_log,base.group_user,1,0,1,0
+access_sgt_hubspot_sync_log_system,sgt.hubspot.sync.log system,model_sgt_hubspot_sync_log,base.group_system,1,1,1,1
+access_sgt_hubspot_sync_wizard_user,sgt.hubspot.sync.wizard user,model_sgt_hubspot_sync_wizard,base.group_user,1,1,1,1
+access_sgt_hubspot_contact_conflict_user,sgt.hubspot.contact.conflict user,model_sgt_hubspot_contact_conflict,base.group_user,1,1,1,1

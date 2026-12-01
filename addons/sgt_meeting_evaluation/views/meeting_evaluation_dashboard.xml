@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pivot View -->
+    <record id="view_meeting_evaluation_pivot" model="ir.ui.view">
+        <field name="name">meeting.evaluation.pivot</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân Tích Tác Phong Cuộc Họp">
+                <field name="department_id" type="row"/>
+                <field name="employee_id" type="row"/>
+                <field name="rating" type="col"/>
+                <field name="total_score" type="measure"/>
+                <field name="compliance_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_meeting_evaluation_graph" model="ir.ui.view">
+        <field name="name">meeting.evaluation.graph</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="arch" type="xml">
+            <graph string="Thống Kê Điểm Tác Phong Theo Nhân Viên" type="bar">
+                <field name="employee_id"/>
+                <field name="total_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Criteria Line Views -->
+    <record id="view_meeting_evaluation_criteria_list" model="ir.ui.view">
+        <field name="name">meeting.evaluation.criteria.list</field>
+        <field name="model">meeting.evaluation.criteria</field>
+        <field name="arch" type="xml">
+            <list string="Quy Chuẩn Tiêu Chí Đánh Giá" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="max_score"/>
+                <field name="standard_requirement"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_meeting_evaluation_criteria" model="ir.actions.act_window">
+        <field name="name">Tiêu Chuẩn Đánh Giá (Criteria)</field>
+        <field name="res_model">meeting.evaluation.criteria</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cấu hình tiêu chuẩn tác phong cuộc họp SaigonTrade.
+            </p>
+        </field>
+    </record>
+</odoo>

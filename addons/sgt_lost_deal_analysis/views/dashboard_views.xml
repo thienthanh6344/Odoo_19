@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Client Action -->
+    <record id="action_sgt_lost_deal_dashboard" model="ir.actions.client">
+        <field name="name">Lost Reasons Dashboard</field>
+        <field name="tag">lost_deal_dashboard</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Server Action: Generate Demo Lost Deals Data -->
+    <record id="action_generate_lost_deal_demo_data" model="ir.actions.server">
+        <field name="name">Khởi Tạo Dữ Liệu Lost Deals Demo</field>
+        <field name="model_id" ref="model_sgt_lost_deal_report"/>
+        <field name="binding_model_id" ref="model_sgt_lost_deal_report"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.action_generate_demo_data()
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.HrAttendanceDashboard">
+        <div class="sgt-attendance-dashboard">
+            <!-- 1. HERO BANNER -->
+            <div class="sgt-hero-banner">
+                <div class="sgt-hero-left">
+                    <div class="sgt-hero-icon">
+                        <i class="fa fa-calendar-check-o"/>
+                    </div>
+                    <div>
+                        <h1 class="sgt-hero-title">HR ATTENDANCE DASHBOARD</h1>
+                        <p class="sgt-hero-subtitle">
+                            SaigonTrade Enterprise Attendance &amp; Workforce Analytics | Live Database Metrics
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sgt-hero-actions">
+                    <button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" t-on-click="() => this.fetchDashboardData(true)">
+                        <i class="fa fa-refresh"/> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. FILTER BAR -->
+            <FilterBar 
+                filters="state.filters"
+                filterOptions="state.filterOptions"
+                autoRefreshInterval="state.autoRefreshInterval"
+                onFilterChange.bind="this.onFilterChange"
+                onPeriodChange.bind="this.onPeriodChange"
+                onApply.bind="this.applyFilters"
+                onReset.bind="this.resetFilters"
+                onAutoRefreshChange.bind="this.onAutoRefreshChange"
+                onLoadDemo.bind="this.onLoadDemoData"
+                onClearDemo.bind="this.onClearDemoData"
+            />
+
+            <!-- 3. ERROR ALERT -->
+            <t t-if="state.error">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fa fa-exclamation-triangle me-2"/>
+                    <strong>Error:</strong> <t t-esc="state.error"/>
+                </div>
+            </t>
+
+            <!-- 4. LOADING STATE -->
+            <t t-if="state.loading">
+                <div class="sgt-loading-overlay">
+                    <div class="sgt-spinner"/>
+                    <span class="fw-bold">Loading attendance data...</span>
+                    <span class="text-muted small">Aggregating live metrics from database</span>
+                </div>
+            </t>
+
+            <!-- 5. MAIN CONTENT (WHEN LOADED) -->
+            <t t-else="">
+                <!-- KPI CARDS GRID -->
+                <div class="sgt-kpi-grid">
+                    <t t-if="state.kpis.total_employees">
+                        <KpiCard card="state.kpis.total_employees" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.present">
+                        <KpiCard card="state.kpis.present" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.currently_working">
+                        <KpiCard card="state.kpis.currently_working" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.late">
+                        <KpiCard card="state.kpis.late" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.early_leave">
+                        <KpiCard card="state.kpis.early_leave" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.absent">
+                        <KpiCard card="state.kpis.absent" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.on_leave">
+                        <KpiCard card="state.kpis.on_leave" onClick.bind="this.onKpiClick"/>
+                    </t>
+                    <t t-if="state.kpis.attendance_rate">
+                        <KpiCard card="state.kpis.attendance_rate" onClick.bind="this.onKpiClick"/>
+                    </t>
+                </div>
+
+                <!-- CHARTS ROW 1: TREND & STATUS DONUT -->
+                <div class="sgt-charts-grid">
+                    <AttendanceChart data="state.attendanceTrend"/>
+                    <StatusDonutChart data="state.statusDistribution"/>
+                </div>
+
+                <!-- CHARTS ROW 2: DEPARTMENT ATTENDANCE -->
+                <div class="mb-4">
+                    <DepartmentChart 
+                        data="state.departmentStats" 
+                        onDepartmentClick.bind="this.onDepartmentFilter"
+                    />
+                </div>
+
+                <!-- RANKINGS ROW: TOP 10 LATE & ABSENCE -->
+                <RankingsTable 
+                    lateRanking="state.lateRanking"
+                    absenceRanking="state.absenceRanking"
+                    onEmployeeClick.bind="this.onEmployeeClick"
+                    onViewAllLate.bind="this.onViewAllLate"
+                />
+
+                <!-- LIVE TODAY ATTENDANCE TABLE -->
+                <AttendanceTable 
+                    records="state.todayAttendance"
+                    onEmployeeClick.bind="this.onEmployeeClick"
+                    onAttendanceClick.bind="this.onAttendanceClick"
+                />
+            </t>
+        </div>
+    </t>
+</templates>

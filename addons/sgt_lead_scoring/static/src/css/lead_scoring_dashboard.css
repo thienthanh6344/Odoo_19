@@ -1,0 +1,120 @@
+/* SGT Lead Scoring Analytics Dashboard CSS */
+.o_sgt_lead_scoring_dashboard {
+    background-color: #f8fafc;
+    min-height: 100%;
+    padding: 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.sgt-dashboard-header {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.sgt-kpi-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sgt-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.sgt-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.sgt-kpi-icon-hot {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+.sgt-kpi-icon-warm {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.sgt-kpi-icon-cold {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.sgt-kpi-icon-total {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.sgt-kpi-icon-avg {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+.sgt-kpi-icon-max {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.sgt-chart-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+    height: calc(100% - 1.5rem);
+}
+
+.sgt-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.sgt-chart-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.sgt-chart-container {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+}
+
+.sgt-filter-select {
+    font-size: 0.875rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 0.4rem 0.75rem;
+}
+
+.sgt-btn-action {
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
+}

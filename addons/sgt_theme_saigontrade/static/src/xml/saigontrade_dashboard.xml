@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_theme_saigontrade.SaigonTradeMainDashboard">
+        <div class="sgt-main-dashboard">
+            <!-- 1. GREETING HERO SECTION -->
+            <div class="sgt-dashboard-hero">
+                <div>
+                    <h1 class="sgt-hero-title">
+                        Good morning, <t t-esc="state.userName"/> 👋
+                    </h1>
+                    <p class="sgt-hero-subtitle">
+                        Here's what's happening with your business today. (Saigon Trade Business Management Platform)
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="sgt-hero-badge">
+                        <i class="fa fa-circle text-danger" style="font-size: 8px;"/> SAIGON TRADE ENTERPRISE
+                    </span>
+                    <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" t-on-click="fetchData">
+                        <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. KPI CARDS (6 CARDS PER USER SPECIFICATION) -->
+            <div class="sgt-kpi-grid">
+                <!-- 1. Total Leads -->
+                <div class="sgt-kpi-card" t-on-click="() => this.openAction(212)">
+                    <div class="sgt-kpi-header">
+                        <span class="sgt-kpi-title">Total Leads</span>
+                        <div class="sgt-kpi-icon-box" style="background: #FDEBEC; color: #C91D25;">
+                            <i class="fa fa-bullseye"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="sgt-kpi-value"><t t-esc="state.kpis.total_leads"/></div>
+                        <div class="sgt-kpi-trend sgt-trend-up">
+                            <i class="fa fa-arrow-up"/> 12.4% <span class="text-muted">vs last period</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Total Contacts -->
+                <div class="sgt-kpi-card" t-on-click="() => this.openAction(161)">
+                    <div class="sgt-kpi-header">
+                        <span class="sgt-kpi-title">Total Contacts</span>
+                        <div class="sgt-kpi-icon-box" style="background: #F3F4F6; color: #374151;">
+                            <i class="fa fa-address-book-o"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="sgt-kpi-value"><t t-esc="state.kpis.total_contacts"/></div>
+                        <div class="sgt-kpi-trend sgt-trend-up">
+                            <i class="fa fa-arrow-up"/> 8.1% <span class="text-muted">vs last period</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Total Deals -->
+                <div class="sgt-kpi-card" t-on-click="() => this.openAction(212)">
+                    <div class="sgt-kpi-header">
+                        <span class="sgt-kpi-title">Total Deals</span>
+                        <div class="sgt-kpi-icon-box" style="background: #F3F4F6; color: #4B5563;">
+                            <i class="fa fa-handshake-o"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="sgt-kpi-value"><t t-esc="state.kpis.total_deals"/></div>
+                        <div class="sgt-kpi-trend sgt-trend-up">
+                            <i class="fa fa-arrow-up"/> 15.3% <span class="text-muted">vs last period</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Won Deals -->
+                <div class="sgt-kpi-card" t-on-click="() => this.openAction(212)">
+                    <div class="sgt-kpi-header">
+                        <span class="sgt-kpi-title">Won Deals</span>
+                        <div class="sgt-kpi-icon-box" style="background: #DCFCE7; color: #16A34A;">
+                            <i class="fa fa-trophy"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="sgt-kpi-value"><t t-esc="state.kpis.won_deals"/></div>
+                        <div class="sgt-kpi-trend sgt-trend-up">
+                            <i class="fa fa-arrow-up"/> 18.5% <span class="text-muted">vs last period</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Total Revenue (RED ACCENT FOR IMPORTANT KPI) -->
+                <div class="sgt-kpi-card highlight" t-on-click="() => this.openAction(497)">
+                    <div class="sgt-kpi-header">
+                        <span class="sgt-kpi-title" style="color: #C91D25;">Total Revenue</span>
+                        <div class="sgt-kpi-icon-box" style="background: #FDEBEC; color: #C91D25;">
+                            <i class="fa fa-money"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="sgt-kpi-value red-accent"><t t-esc="this.formatMoney(state.kpis.total_revenue)"/></div>
+                        <div class="sgt-kpi-trend sgt-trend-up">
+                            <i class="fa fa-arrow-up"/> 22.0% <span class="text-muted">vs target</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Conversion Rate -->
+                <div class="sgt-kpi-card" t-on-click="() => this.openAction(497)">
+                    <div class="sgt-kpi-header">
+                        <span class="sgt-kpi-title">Conversion Rate</span>
+                        <div class="sgt-kpi-icon-box" style="background: #FEF3C7; color: #D97706;">
+                            <i class="fa fa-percent"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="sgt-kpi-value"><t t-esc="state.kpis.conversion_rate"/>%</div>
+                        <div class="sgt-kpi-trend sgt-trend-up">
+                            <i class="fa fa-arrow-up"/> 2.4% <span class="text-muted">vs last month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. QUICK SHORTCUTS -->
+            <div class="sgt-quick-actions">
+                <span class="sgt-quick-title">Quick Actions:</span>
+                <button class="sgt-quick-btn" t-on-click="() => this.openAction(212)">
+                    <i class="fa fa-plus text-danger"/> New CRM Deal
+                </button>
+                <button class="sgt-quick-btn" t-on-click="() => this.openAction(307)">
+                    <i class="fa fa-magic text-danger"/> AI Thiên Scan CV
+                </button>
+                <button class="sgt-quick-btn" t-on-click="() => this.openAction(480)">
+                    <i class="fa fa-compress text-primary"/> Match Making
+                </button>
+                <button class="sgt-quick-btn" t-on-click="() => this.openAction(497)">
+                    <i class="fa fa-line-chart text-success"/> CRM Analytics
+                </button>
+                <button class="sgt-quick-btn" t-on-click="() => this.openAction('sgt_contact_sync.action_saigontrade_integration_hub')">
+                    <i class="fa fa-plug text-warning"/> Integration Center
+                </button>
+            </div>
+
+            <!-- 4. CONTENT TWO-COLUMN GRID -->
+            <div class="sgt-dashboard-content-grid">
+                <!-- RECENT DEALS TABLE -->
+                <div class="sgt-card">
+                    <div class="sgt-card-header">
+                        <div class="sgt-card-title">
+                            <i class="fa fa-briefcase"/> Recent CRM Deals &amp; Opportunities
+                        </div>
+                        <a class="sgt-card-action" t-on-click="() => this.openAction(212)">View All Deals &#8594;</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sgt-table">
+                            <thead>
+                                <tr>
+                                    <th>Deal Name</th>
+                                    <th>Customer</th>
+                                    <th>Salesperson</th>
+                                    <th>Stage</th>
+                                    <th>Revenue</th>
+                                    <th>HubSpot</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.recentDeals" t-as="deal" t-key="deal.id">
+                                    <tr>
+                                        <td class="fw-bold"><t t-esc="deal.name"/></td>
+                                        <td><t t-esc="deal.partner"/></td>
+                                        <td><t t-esc="deal.salesperson"/></td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border"><t t-esc="deal.stage"/></span>
+                                        </td>
+                                        <td class="fw-bold" style="color: #C91D25;"><t t-esc="this.formatMoney(deal.revenue)"/></td>
+                                        <td>
+                                            <t t-if="deal.sync_status === 'success'">
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle">Synced</span>
+                                            </t>
+                                            <t t-elif="deal.sync_status === 'failed'">
+                                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Failed</span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Pending</span>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: RECENT AI CV SCANS -->
+                <div class="sgt-card">
+                    <div class="sgt-card-header">
+                        <div class="sgt-card-title">
+                            <i class="fa fa-magic"/> Thiên Scan CV
+                        </div>
+                        <a class="sgt-card-action" t-on-click="() => this.openAction(307)">Scan New CV &#8594;</a>
+                    </div>
+                    <div class="d-flex flex-column gap-3">
+                        <t t-foreach="state.recentCvs" t-as="cv" t-key="cv.id">
+                            <div class="p-3 bg-light rounded-3 border d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold text-dark"><t t-esc="cv.name"/></div>
+                                    <div class="text-muted small"><t t-esc="cv.job"/> &#8226; <t t-esc="cv.date"/></div>
+                                </div>
+                                <div>
+                                    <t t-if="cv.state === 'imported'">
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">Imported</span>
+                                    </t>
+                                    <t t-elif="cv.state === 'scanned'">
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Scanned</span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="badge bg-light text-dark border">Draft</span>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

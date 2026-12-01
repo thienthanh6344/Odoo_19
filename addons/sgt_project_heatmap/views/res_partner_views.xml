@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_sgt_project_heatmap" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.sgt.project.heatmap</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Vietnam Projects &amp; Geocoding" name="vietnam_project_heatmap">
+                    <group string="Dự án Liên kết &amp; Vị trí Bản đồ nhiệt (Vietnam Projects)">
+                        <field name="project_ids" widget="many2many_tags" placeholder="Chọn các dự án (Gearea, Argo, YingBo...)"/>
+                        <field name="contact_province" placeholder="VD: Bình Dương, TP.HCM, Quảng Ninh..."/>
+                        <field name="contact_district" placeholder="VD: Bến Cát, Long Thành, Hạ Long..."/>
+                        <field name="contact_ward" placeholder="VD: Phường Thới Hòa, Xã Lộc An..."/>
+                        <field name="location_source" readonly="1"/>
+                        <field name="geocoded_at" readonly="1"/>
+                        <field name="contact_has_coordinates" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_sgt_quotation_advanced" model="ir.actions.report">
+        <field name="name">Báo Giá Chuyên Nghiệp SaigonTrade (PDF)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_sales_quotation_pdf.report_quotation_advanced</field>
+        <field name="report_file">sgt_sales_quotation_pdf.report_quotation_advanced</field>
+        <field name="print_report_name">'Bao_Gia_SaigonTrade_' + (object.name or '').replace('/','_')</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="sgt_sales_quotation_pdf.paperformat_sgt_quotation"/>
+    </record>
+</odoo>

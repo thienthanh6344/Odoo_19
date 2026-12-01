@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_sgt_contact_sync" model="ir.ui.view">
+        <field name="name">crm.lead.form.sgt.contact.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Header buttons -->
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_create_contact_odoo1_odoo2"
+                    type="object"
+                    string="Tạo Contact Odoo 1 &amp; Odoo 2"
+                    class="btn-secondary"
+                    icon="fa-exchange"
+                />
+                <button
+                    name="action_sync_to_hubspot"
+                    type="object"
+                    string="Sync to HubSpot"
+                    class="btn-primary"
+                    icon="fa-cloud-upload"
+                />
+                <button
+                    name="action_retry_hubspot_sync"
+                    type="object"
+                    string="Retry HubSpot Sync"
+                    class="btn-danger"
+                    icon="fa-refresh"
+                    invisible="x_hubspot_sync_status != 'failed'"
+                />
+            </xpath>
+
+            <!-- Stat button in button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_in_hubspot"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-external-link"
+                    invisible="not x_hubspot_deal_id"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">HubSpot</span>
+                        <span class="o_stat_value" style="font-size: 11px; font-weight: bold; color: #ff7a59;">Open Deal ↗</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="mobile"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Đồng bộ Contact">
+                    <group string="Thông tin tùy chỉnh Contact">
+                        <group>
+                            <field name="phone" string="Phone (Số điện thoại)"/>
+                            <field name="x_firstname" string="First Name"/>
+                            <field name="x_lastname" string="Last Name"/>
+                            <field name="x_salutation" string="Salutation"/>
+                            <field name="x_jobtitle" string="Job Title"/>
+                            <field name="x_country" string="Country"/>
+                            <field name="x_website" string="Website"/>
+                            <field name="x_type_contact" string="Type Contact"/>
+                            <field name="x_getfly_id" string="Getfly ID"/>
+                        </group>
+                        <group>
+                            <field name="BD" string="BD"/>
+                            <field name="x_event" string="Event"/>
+                            <field name="x_event_location" string="Event Location"/>
+                            <field name="x_email_report" string="Email Report"/>
+                            <field name="x_fb_industry" string="FB Industry"/>
+                            <field name="x_product_category" string="Product Category"/>
+                            <field name="x_url_zalo_group" string="URL Zalo Group"/>
+                            <field name="x_url_whatsapp_group" string="URL WhatsApp Group"/>
+                            <field name="x_url_fb_profile" string="URL FB Profile"/>
+                        </group>
+                    </group>
+                    <group string="Chi tiết &amp; Ghi chú">
+                        <field name="x_product_details" string="Product Details"/>
+                        <field name="x_notes" string="SGT Notes"/>
+                    </group>
+                    <group string="Trạng thái đồng bộ Odoo 2">
+                        <group>
+                            <field name="remote_sync_state" readonly="1"/>
+                            <field name="remote_sync_last_attempt" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="remote_partner_id" readonly="1"/>
+                            <field name="remote_sync_last_error" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <field name="sync_log_ids" readonly="1">
+                        <list create="false" delete="false">
+                            <field name="attempted_at"/>
+                            <field name="status"/>
+                            <field name="local_partner_id"/>
+                            <field name="remote_partner_id"/>
+                            <field name="error_message" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="HubSpot Deal Sync">
+                    <!-- Banner for Success -->
+                    <div class="alert alert-success d-flex align-items-center justify-content-between p-3 mb-3"
+                         role="alert"
+                         invisible="x_hubspot_sync_status != 'success'">
+                        <div>
+                            <i class="fa fa-check-circle fa-2x me-3 text-success"/>
+                            <span><strong>Đã đồng bộ thành công với HubSpot CRM!</strong> Thẻ Deal đã liên kết với tài khoản HubSpot <strong>SAIGON TRADE</strong>.</span>
+                        </div>
+                        <button name="action_open_in_hubspot" type="object" class="btn btn-sm btn-outline-success" invisible="not x_hubspot_deal_id">
+                            <i class="fa fa-external-link me-1"/> Xem trên HubSpot ↗
+                        </button>
+                    </div>
+
+                    <!-- Banner for Pending -->
+                    <div class="alert alert-warning d-flex align-items-center p-3 mb-3"
+                         role="alert"
+                         invisible="x_hubspot_sync_status != 'pending'">
+                        <i class="fa fa-clock-o fa-2x me-3 text-warning"/>
+                        <span><strong>Deal đang chờ đồng bộ sang HubSpot.</strong> Bấm nút <em>"Sync to HubSpot"</em> trên Header để đồng bộ ngay.</span>
+                    </div>
+
+                    <!-- Banner for Failed -->
+                    <div class="alert alert-danger p-3 mb-3"
+                         role="alert"
+                         invisible="x_hubspot_sync_status != 'failed'">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <i class="fa fa-exclamation-triangle fa-2x me-3 text-danger"/>
+                                <span><strong>Đồng bộ thất bại.</strong> Vui lòng kiểm tra chi tiết lỗi bên dưới và bấm nút <em>"Retry HubSpot Sync"</em>.</span>
+                            </div>
+                            <button name="action_retry_hubspot_sync" type="object" class="btn btn-sm btn-danger">
+                                <i class="fa fa-refresh me-1"/> Thử lại ngay
+                            </button>
+                        </div>
+                        <div class="mt-2 pt-2 border-top border-danger-subtle">
+                            <field name="x_hubspot_sync_error" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+
+                    <group string="Chi tiết đồng bộ HubSpot CRM">
+                        <group>
+                            <field name="x_hubspot_deal_id" readonly="1"/>
+                            <field name="x_hubspot_sync_status" widget="badge"
+                                   decoration-success="x_hubspot_sync_status == 'success'"
+                                   decoration-danger="x_hubspot_sync_status == 'failed'"
+                                   decoration-warning="x_hubspot_sync_status == 'pending'"/>
+                        </group>
+                        <group>
+                            <field name="x_hubspot_sync_date" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tree/List view enhancement -->
+    <record id="view_crm_lead_tree_inherit_hubspot_sync" model="ir.ui.view">
+        <field name="name">crm.lead.list.inherit.hubspot.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field
+                    name="x_hubspot_sync_status"
+                    string="HubSpot"
+                    widget="badge"
+                    decoration-success="x_hubspot_sync_status == 'success'"
+                    decoration-danger="x_hubspot_sync_status == 'failed'"
+                    decoration-warning="x_hubspot_sync_status == 'pending'"
+                    optional="show"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

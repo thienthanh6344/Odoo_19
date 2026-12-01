@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgt_deal_sync_log_tree" model="ir.ui.view">
+        <field name="name">sgt.deal.sync.log.list</field>
+        <field name="model">sgt.deal.sync.log</field>
+        <field name="arch" type="xml">
+            <list string="Deal Sync Logs" create="false" edit="false" delete="false">
+                <field name="attempt_date"/>
+                <field name="lead_id"/>
+                <field name="sync_type"/>
+                <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+                <field name="remote_deal_id"/>
+                <field name="error_message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sgt_deal_sync_log_form" model="ir.ui.view">
+        <field name="name">sgt.deal.sync.log.form</field>
+        <field name="model">sgt.deal.sync.log</field>
+        <field name="arch" type="xml">
+            <form string="Deal Sync Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="attempt_date"/>
+                            <field name="lead_id"/>
+                            <field name="sync_type"/>
+                        </group>
+                        <group>
+                            <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+                            <field name="remote_deal_id"/>
+                        </group>
+                    </group>
+                    <group string="Error Details" invisible="not error_message">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

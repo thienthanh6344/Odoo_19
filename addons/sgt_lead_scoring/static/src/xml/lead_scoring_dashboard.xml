@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_lead_scoring.LeadScoringDashboard">
+        <div class="o_sgt_lead_scoring_dashboard">
+            <!-- Header and Filter Toolbar -->
+            <div class="sgt-dashboard-header">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h4 class="mb-1 fw-bold text-dark d-flex align-items-center">
+                            <i class="fa fa-fire text-danger me-2"></i>
+                            CRM Lead Scoring &amp; Qualification Dashboard
+                        </h4>
+                        <p class="text-muted small mb-0">
+                            Real-time AI-ready lead scoring metrics, behavioral engagement, and distribution analytics.
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button class="btn btn-primary sgt-btn-action shadow-sm" t-on-click="openRecalculateWizard">
+                            <i class="fa fa-refresh me-1"></i> Recalculate Leads
+                        </button>
+                        <button class="btn btn-outline-success sgt-btn-action" t-on-click="openExportWizard">
+                            <i class="fa fa-download me-1"></i> Export ML Dataset
+                        </button>
+                        <button class="btn btn-outline-secondary sgt-btn-action" t-on-click="openScoringRules">
+                            <i class="fa fa-sliders me-1"></i> Scoring Rules
+                        </button>
+                        <button class="btn btn-outline-dark sgt-btn-action" t-on-click="openLeadsView">
+                            <i class="fa fa-list me-1"></i> View Scored Leads
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="my-3"/>
+
+                <!-- Interactive Filters -->
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-3 col-sm-6">
+                        <label class="small text-muted mb-1 fw-semibold">Timeframe:</label>
+                        <select class="form-select sgt-filter-select"
+                                t-model="state.filters.date_filter"
+                                t-on-change="onFilterChange">
+                            <option value="all">All Time</option>
+                            <option value="today">Created Today</option>
+                            <option value="this_month">Created This Month</option>
+                            <option value="this_year">Created This Year</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <label class="small text-muted mb-1 fw-semibold">Score Level:</label>
+                        <select class="form-select sgt-filter-select"
+                                t-model="state.filters.score_level"
+                                t-on-change="onFilterChange">
+                            <option value="all">All Score Levels</option>
+                            <option value="hot">🔥 HOT (70+)</option>
+                            <option value="warm">⚡ WARM (40–69)</option>
+                            <option value="cold">❄️ COLD (0–39)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <label class="small text-muted mb-1 fw-semibold">Salesperson:</label>
+                        <select class="form-select sgt-filter-select"
+                                t-model="state.filters.salesperson_id"
+                                t-on-change="onFilterChange">
+                            <option value="all">All Salespeople</option>
+                            <t t-foreach="state.data.filters.salespeople" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id"><t t-esc="sp.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <label class="small text-muted mb-1 fw-semibold">Lead Source:</label>
+                        <select class="form-select sgt-filter-select"
+                                t-model="state.filters.source_id"
+                                t-on-change="onFilterChange">
+                            <option value="all">All Sources</option>
+                            <t t-foreach="state.data.filters.sources" t-as="src" t-key="src.id">
+                                <option t-att-value="src.id"><t t-esc="src.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div t-if="state.loading" class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading dashboard metrics...</span>
+                </div>
+                <p class="text-muted mt-2">Computing lead scores and aggregation analytics...</p>
+            </div>
+
+            <div t-else="">
+                <!-- Row 1: KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <!-- KPI 1: Total Leads -->
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted small fw-semibold">Total Leads</span>
+                                <div class="sgt-kpi-icon sgt-kpi-icon-total">
+                                    <i class="fa fa-users"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0 text-dark"><t t-esc="state.data.kpi.total_leads"/></h3>
+                                <small class="text-muted">In CRM Pipeline</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: HOT Leads -->
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card" style="border-left: 4px solid #ef4444;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-danger small fw-semibold">HOT Leads (70+)</span>
+                                <div class="sgt-kpi-icon sgt-kpi-icon-hot">
+                                    <i class="fa fa-fire"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0 text-danger"><t t-esc="state.data.kpi.hot_count"/></h3>
+                                <small class="text-muted"><t t-esc="state.data.kpi.hot_pct"/>% of total leads</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: WARM Leads -->
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card" style="border-left: 4px solid #f59e0b;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-warning small fw-semibold">WARM Leads (40–69)</span>
+                                <div class="sgt-kpi-icon sgt-kpi-icon-warm">
+                                    <i class="fa fa-bolt"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0 text-warning"><t t-esc="state.data.kpi.warm_count"/></h3>
+                                <small class="text-muted"><t t-esc="state.data.kpi.warm_pct"/>% of total leads</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: COLD Leads -->
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card" style="border-left: 4px solid #0284c7;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-info small fw-semibold">COLD Leads (0–39)</span>
+                                <div class="sgt-kpi-icon sgt-kpi-icon-cold">
+                                    <i class="fa fa-snowflake-o"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0 text-info"><t t-esc="state.data.kpi.cold_count"/></h3>
+                                <small class="text-muted"><t t-esc="state.data.kpi.cold_pct"/>% of total leads</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI 5: Average Score -->
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted small fw-semibold">Average Score</span>
+                                <div class="sgt-kpi-icon sgt-kpi-icon-avg">
+                                    <i class="fa fa-line-chart"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0 text-purple" style="color: #7c3aed;">
+                                    <t t-esc="state.data.kpi.avg_score"/> pts
+                                </h3>
+                                <small class="text-muted">Mean Pipeline Score</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI 6: Highest Score -->
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted small fw-semibold">Highest Score</span>
+                                <div class="sgt-kpi-icon sgt-kpi-icon-max">
+                                    <i class="fa fa-trophy"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-0 text-success"><t t-esc="state.data.kpi.max_score"/> pts</h3>
+                                <small class="text-muted">Peak Lead Score</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Distribution & Score Level Charts -->
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-7">
+                        <div class="sgt-chart-card">
+                            <div class="sgt-chart-header">
+                                <h5 class="sgt-chart-title">
+                                    <i class="fa fa-bar-chart text-primary me-2"></i>
+                                    Score Distribution Histogram (Buckets)
+                                </h5>
+                                <span class="badge bg-light text-muted border">Lead Count</span>
+                            </div>
+                            <div class="sgt-chart-container">
+                                <canvas t-ref="distributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="sgt-chart-card">
+                            <div class="sgt-chart-header">
+                                <h5 class="sgt-chart-title">
+                                    <i class="fa fa-pie-chart text-danger me-2"></i>
+                                    Leads by Score Level (HOT / WARM / COLD)
+                                </h5>
+                                <span class="badge bg-light text-muted border">Share %</span>
+                            </div>
+                            <div class="sgt-chart-container">
+                                <canvas t-ref="levelDoughnutChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Dimensions Breakdown Charts (Source, Country, Industry) -->
+                <div class="row g-3">
+                    <!-- Chart 3: Avg Score by Source -->
+                    <div class="col-lg-4">
+                        <div class="sgt-chart-card">
+                            <div class="sgt-chart-header">
+                                <h5 class="sgt-chart-title">
+                                    <i class="fa fa-bullhorn text-warning me-2"></i>
+                                    Average Score by Source
+                                </h5>
+                            </div>
+                            <div class="sgt-chart-container">
+                                <canvas t-ref="sourceBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Avg Score by Country -->
+                    <div class="col-lg-4">
+                        <div class="sgt-chart-card">
+                            <div class="sgt-chart-header">
+                                <h5 class="sgt-chart-title">
+                                    <i class="fa fa-globe text-info me-2"></i>
+                                    Average Score by Country
+                                </h5>
+                            </div>
+                            <div class="sgt-chart-container">
+                                <canvas t-ref="countryBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 5: Avg Score by Industry -->
+                    <div class="col-lg-4">
+                        <div class="sgt-chart-card">
+                            <div class="sgt-chart-header">
+                                <h5 class="sgt-chart-title">
+                                    <i class="fa fa-industry text-success me-2"></i>
+                                    Average Score by Industry
+                                </h5>
+                            </div>
+                            <div class="sgt-chart-container">
+                                <canvas t-ref="industryBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

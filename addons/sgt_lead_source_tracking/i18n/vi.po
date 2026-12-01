@@ -1,0 +1,214 @@
+# Vietnamese translation for sgt_lead_source_tracking
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sgt_lead_source_tracking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-28 00:00+0000\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Antigravity AI Team\n"
+"Language-Team: Vietnamese <vi@li.org>\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_root
+msgid "Lead Source Tracking"
+msgstr "Theo dõi Nguồn Lead"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_dashboard
+#: model:ir.actions.client,name:sgt_lead_source_tracking.action_sgt_lead_source_dashboard
+msgid "Dashboard"
+msgstr "Bảng điều khiển"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_sources
+#: model:ir.actions.act_window,name:sgt_lead_source_tracking.action_sgt_lead_source
+#: model:ir.model,name:sgt_lead_source_tracking.model_sgt_lead_source
+msgid "Lead Sources"
+msgstr "Nguồn Khách hàng"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_campaigns
+#: model:ir.actions.act_window,name:sgt_lead_source_tracking.action_sgt_marketing_campaign
+msgid "Campaigns"
+msgstr "Chiến dịch Marketing"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_analysis
+#: model:ir.actions.act_window,name:sgt_lead_source_tracking.action_sgt_source_analysis
+msgid "Source Analysis"
+msgstr "Phân tích Nguồn"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_reports
+msgid "Reports"
+msgstr "Báo cáo"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_report_pivot
+#: model:ir.actions.act_window,name:sgt_lead_source_tracking.action_sgt_lead_source_report
+#: model:ir.model,name:sgt_lead_source_tracking.model_sgt_lead_source_report
+msgid "Lead Source Report"
+msgstr "Báo cáo Nguồn Lead"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_campaign_performance_report
+msgid "Campaign Performance"
+msgstr "Hiệu quả Chiến dịch"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__name
+msgid "Source Name"
+msgstr "Tên Nguồn"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__code
+msgid "Code"
+msgstr "Mã Nguồn"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__description
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__lead_count
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__lead_count
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__lead_count
+msgid "Total Leads"
+msgstr "Tổng số Lead"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__won_count
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__won_count
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__won_count
+msgid "Won Deals"
+msgstr "Giao dịch Thắng"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__conversion_rate
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__conversion_rate
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_crm_lead__conversion_rate
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__conversion_rate
+msgid "Conversion Rate (%)"
+msgstr "Tỷ lệ Chuyển đổi (%)"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__total_revenue
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__total_revenue
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_crm_lead__source_revenue
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__revenue
+msgid "Revenue"
+msgstr "Doanh thu"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__campaign_cost
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_crm_lead__campaign_cost
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__campaign_cost
+msgid "Campaign Cost"
+msgstr "Chi phí Chiến dịch"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__cac
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__cac
+msgid "CAC"
+msgstr "Chi phí Khách hàng (CAC)"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__roi
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source_report__roi
+msgid "ROI (%)"
+msgstr "Tỷ suất Hoàn vốn ROI (%)"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__event
+msgid "Event"
+msgstr "Sự kiện"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_crm_lead__lead_source_id
+msgid "Lead Source"
+msgstr "Nguồn Khách hàng"
+
+#. module: sgt_lead_source_tracking
+#: model:res.groups,name:sgt_lead_source_tracking.group_lead_source_user
+msgid "Lead Source: User (View Only)"
+msgstr "Nguồn Lead: Nhân viên (Chỉ xem)"
+
+#. module: sgt_lead_source_tracking
+#: model:res.groups,name:sgt_lead_source_tracking.group_lead_source_manager
+msgid "Lead Source: Manager (Full Control)"
+msgstr "Nguồn Lead: Quản lý (Toàn quyền)"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_lead_source_alerts
+#: model:ir.actions.act_window,name:sgt_lead_source_tracking.action_sgt_lead_source_alerts
+#: model:ir.model,name:sgt_lead_source_tracking.model_sgt_lead_source_alert
+msgid "Performance Alerts"
+msgstr "Cảnh báo Hiệu suất"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.ui.menu,name:sgt_lead_source_tracking.menu_sgt_campaign_goals
+#: model:ir.actions.act_window,name:sgt_lead_source_tracking.action_sgt_campaign_goals
+#: model:ir.model,name:sgt_lead_source_tracking.model_sgt_campaign_goal
+msgid "Campaign Goals"
+msgstr "Mục tiêu Chiến dịch"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__performance_score
+msgid "Performance Score"
+msgstr "Điểm Hiệu suất"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_sgt_lead_source__performance_rating
+msgid "Performance Rating"
+msgstr "Xếp hạng Hiệu suất"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__budget
+msgid "Budget"
+msgstr "Ngân sách"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__remaining_budget
+msgid "Remaining Budget"
+msgstr "Ngân sách Còn lại"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__budget_usage
+msgid "Budget Usage (%)"
+msgstr "Tỷ lệ Sử dụng Ngân sách (%)"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__target_leads
+msgid "Target Leads"
+msgstr "Mục tiêu Số Leads"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__target_won
+msgid "Target Won Deals"
+msgstr "Mục tiêu Số Deal Thắng"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__target_revenue
+msgid "Target Revenue"
+msgstr "Mục tiêu Doanh thu"
+
+#. module: sgt_lead_source_tracking
+#: model:ir.model.fields,field_description:sgt_lead_source_tracking.field_utm_campaign__target_roi
+msgid "Target ROI (%)"
+msgstr "Mục tiêu ROI (%)"

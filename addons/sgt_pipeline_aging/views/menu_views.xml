@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-Level or Reporting Menu Integrations -->
+    
+    <!-- Under CRM > Reporting -->
+    <menuitem id="menu_crm_pipeline_aging_dashboard"
+              name="Pipeline Aging Dashboard"
+              parent="crm.crm_menu_report"
+              action="action_sgt_pipeline_aging_dashboard"
+              sequence="12"/>
+
+    <menuitem id="menu_crm_pipeline_aging_report"
+              name="Pipeline Aging Analysis"
+              parent="crm.crm_menu_report"
+              action="action_sgt_pipeline_aging_report"
+              sequence="13"/>
+
+    <menuitem id="menu_crm_pipeline_aging_overdue"
+              name="Overdue Deals"
+              parent="crm.crm_menu_report"
+              action="action_sgt_pipeline_aging_overdue"
+              sequence="14"/>
+
+    <menuitem id="menu_crm_pipeline_stage_history"
+              name="Stage Transition History"
+              parent="crm.crm_menu_report"
+              action="action_sgt_pipeline_stage_history"
+              sequence="15"/>
+
+    <!-- Under CRM Configuration for Stage SLAs -->
+    <menuitem id="menu_crm_stage_sla_config"
+              name="Stage SLAs &amp; Aging Limits"
+              parent="crm.menu_crm_config_lead"
+              action="crm.crm_stage_action"
+              sequence="10"/>
+</odoo>

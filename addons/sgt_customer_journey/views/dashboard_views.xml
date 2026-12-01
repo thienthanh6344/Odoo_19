@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer Journey Dashboard Client Action -->
+    <record id="action_sgt_customer_journey_dashboard" model="ir.actions.client">
+        <field name="name">Customer Journey Analytics</field>
+        <field name="tag">customer_journey_dashboard</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Server Action: Generate Demo Data -->
+    <record id="action_generate_journey_demo_data" model="ir.actions.server">
+        <field name="name">Generate Demo Journeys</field>
+        <field name="model_id" ref="model_sgt_customer_journey"/>
+        <field name="binding_model_id" ref="model_sgt_customer_journey"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.action_generate_demo_data()
+        </field>
+    </record>
+</odoo>

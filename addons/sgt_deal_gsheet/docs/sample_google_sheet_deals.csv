@@ -1,0 +1,6 @@
+Deal ID,Deal Name,Contact,Phone,Email,Amount,Salesperson,Event,Event Location,Created Date,Sync Odoo2 Status
+NL56,Khách hàng VIP đăng ký AI Summit,Nguyễn Văn Bình,0988112233,binh.tran@example.com,50000000,Marc Demo,AI Summit 2026,Saigon Exhibition Center,2026-09-28 12:00:00,success
+NL57,Gói đào tạo Odoo Developer Khóa 12,Trần Thị Mai,0912345678,mai.tran@example.com,25000000,Mitchell Admin,Vietnam Expo 2026,Trung tâm Triển lãm SECC,2026-09-28 12:15:00,success
+NL58,Tư vấn Chuyển đổi số CRM,Lê Hoàng Nam,0903998877,nam.le@example.com,75000000,Marc Demo,Techfest 2026,Khách sạn Rex Sài Gòn,2026-09-28 12:30:00,not_synced
+NL59,Đăng ký tham quan Gian hàng SGT,Phạm Thu Hà,0977665544,ha.pham@example.com,12000000,Mitchell Admin,Saigon SME Forum,Hội trường Dinh Độc Lập,2026-09-28 13:00:00,error
+NL60,Hợp đồng triển khai Odoo ERP Mini,Hoàng Văn Long,0933221100,long.hoang@example.com,120000000,Marc Demo,Vietnam Expo 2026,Trung tâm Triển lãm SECC,2026-09-28 13:30:00,success

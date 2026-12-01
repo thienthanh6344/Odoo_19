@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_customer_360">
+        <field name="name">Customer 360 PDF Report</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="base.module_category_sales_sales"/>
+    </record>
+
+    <!-- Nhóm Người dùng Customer 360: Được xem và in báo cáo Customer 360 -->
+    <record id="group_customer_360_user" model="res.groups">
+        <field name="name">Customer 360: Người dùng</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_customer_360"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Cho phép người dùng xem thông tin và xuất hồ sơ Customer 360 PDF trên form Khách hàng.</field>
+    </record>
+
+    <!-- Nhóm Quản lý Customer 360: Toàn quyền cấu hình và báo cáo -->
+    <record id="group_customer_360_manager" model="res.groups">
+        <field name="name">Customer 360: Quản lý</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_customer_360"/>
+        <field name="implied_ids" eval="[(4, ref('group_customer_360_user')), (4, ref('sales_team.group_sale_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Quản lý bán hàng và toàn quyền xem, xuất báo cáo Customer 360 của tất cả khách hàng.</field>
+    </record>
+</odoo>

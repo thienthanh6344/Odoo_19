@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_executive_sales_dashboard.ExecutiveSalesDashboard">
+        <div class="sgt-sales-dashboard-container">
+            <!-- 1. TOP HEADER BRANDING -->
+            <div class="sgt-dash-header">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex align-items-center">
+                        <div class="sgt-brand-logo me-3">
+                            <i class="fa fa-tachometer fa-2x text-primary"/>
+                        </div>
+                        <div>
+                            <h2 class="sgt-dash-title mb-0">Executive Sales Dashboard</h2>
+                            <p class="sgt-dash-subtitle mb-0">Hệ thống Điều hành &amp; Theo dõi Hiệu suất Bán hàng Toàn diện</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-7">
+                            <i class="fa fa-calendar me-1 text-primary"/>
+                            <t t-esc="state.data.period_label"/>: 
+                            <t t-if="state.data.date_from">
+                                <t t-esc="state.data.date_from"/> đến <t t-esc="state.data.date_to"/>
+                            </t>
+                            <t t-else="">Toàn thời gian</t>
+                        </span>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-3" t-on-click="fetchDashboardData" title="Làm mới dữ liệu">
+                            <i class="fa fa-refresh me-1" t-att-class="state.loading ? 'fa-spin' : ''"/> Cập nhật
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. FILTER BAR -->
+            <div class="sgt-filter-card mb-4">
+                <div class="row g-2 align-items-end">
+                    <!-- Filter: Period -->
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-calendar-check-o me-1"/>Thời gian</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.period" t-on-change="onPeriodChange">
+                            <option value="today">Hôm nay</option>
+                            <option value="this_week">Tuần này</option>
+                            <option value="this_month">Tháng này</option>
+                            <option value="last_month">Tháng trước</option>
+                            <option value="this_quarter">Quý này</option>
+                            <option value="this_year">Năm nay</option>
+                            <option value="all">Toàn bộ thời gian</option>
+                            <option value="custom">Tùy chọn ngày...</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter: Sales Team -->
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-users me-1"/>Đội ngũ (Sales Team)</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.team_id" t-on-change="onTeamChange">
+                            <option value="all">Tất cả đội ngũ</option>
+                            <t t-foreach="state.filterOptions.teams" t-as="team" t-key="team.id">
+                                <option t-att-value="team.id"><t t-esc="team.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Filter: Lead Source -->
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-bullhorn me-1"/>Nguồn khách hàng (Source)</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.source_id" t-on-change="onSourceChange">
+                            <option value="all">Tất cả nguồn</option>
+                            <t t-foreach="state.filterOptions.sources" t-as="source" t-key="source.id">
+                                <option t-att-value="source.id"><t t-esc="source.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Filter: Salesperson -->
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label fs-7 fw-bold text-muted mb-1"><i class="fa fa-user me-1"/>Nhân viên (Salesperson)</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.user_id" t-on-change="onUserChange">
+                            <option value="all">Tất cả nhân viên</option>
+                            <t t-foreach="state.filterOptions.salespersons" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id"><t t-esc="sp.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <div class="col-md-1 col-sm-12 text-end">
+                        <button class="btn btn-light btn-sm border w-100" t-on-click="onResetFilters" title="Đặt lại bộ lọc">
+                            <i class="fa fa-undo"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Date Inputs (if custom chosen) -->
+                <t t-if="state.filters.period == 'custom'">
+                    <div class="row g-2 mt-2 pt-2 border-top align-items-center">
+                        <div class="col-md-4">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">Từ ngày</span>
+                                <input type="date" class="form-control" t-model="state.filters.date_from"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">Đến ngày</span>
+                                <input type="date" class="form-control" t-model="state.filters.date_to"/>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary btn-sm w-100" t-on-click="onCustomDateApply">
+                                Áp dụng
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <!-- 3. KPI CARDS GRID (6 TILES) -->
+            <div class="row g-3 mb-4">
+                <t t-foreach="state.data.kpis" t-as="card" t-key="card.id">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="sgt-kpi-card" t-att-class="card.bg_class" t-on-click="() => this.onKpiClick(card)" role="button" tabindex="0">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="sgt-kpi-label"><t t-esc="card.label"/></span>
+                                <div class="sgt-kpi-icon-wrap">
+                                    <i t-attf-class="fa {{card.icon}}"/>
+                                </div>
+                            </div>
+                            <div class="sgt-kpi-value" t-att-title="card.full_value">
+                                <t t-esc="card.value"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light-subtle">
+                                <span class="sgt-kpi-subtext"><t t-esc="card.subtext"/></span>
+                                <t t-if="card.delta !== null and card.delta !== undefined">
+                                    <span t-attf-class="badge {{card.direction == 'up' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}} fs-8">
+                                        <i t-attf-class="fa {{card.direction == 'up' ? 'fa-arrow-up' : 'fa-arrow-down'}}"/>
+                                        <t t-esc="card.delta"/>%
+                                    </span>
+                                </t>
+                            </div>
+                            <div class="sgt-kpi-drill-hint">
+                                <span>Xem chi tiết <i class="fa fa-angle-right ms-1"/></span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <!-- 4. MAIN CHARTS: REVENUE TREND & PIPELINE FUNNEL -->
+            <div class="row g-3 mb-4">
+                <!-- Chart 1: Revenue Trend -->
+                <div class="col-lg-8 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-line-chart text-primary me-2"/>Xu Hướng Doanh Số Bán Hàng (Revenue Trend)</h5>
+                                <span class="fs-8 text-muted">Doanh thu chốt thực tế kết hợp doanh thu cơ hội thắng 6 tháng gần nhất</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body" style="height: 320px; position: relative;">
+                            <canvas t-ref="revenueCanvas"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Pipeline Funnel -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-filter text-info me-2"/>Phễu Cơ Hội (Pipeline Funnel)</h5>
+                                <span class="fs-8 text-muted">Số lượng cơ hội &amp; giá trị theo từng giai đoạn</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body">
+                            <div style="height: 200px; position: relative;" class="mb-3">
+                                <canvas t-ref="funnelCanvas"/>
+                            </div>
+                            <!-- Stages Quick List -->
+                            <div class="sgt-funnel-stages">
+                                <t t-foreach="state.data.pipeline_funnel" t-as="stage" t-key="stage.stage_id">
+                                    <div class="sgt-stage-row p-2 mb-1 rounded d-flex justify-content-between align-items-center"
+                                         t-on-click="() => this.onFunnelStageClick(stage)" role="button" title="Bấm để xem danh sách cơ hội ở giai đoạn này">
+                                        <div class="d-flex align-items-center">
+                                            <span class="sgt-stage-dot me-2" t-attf-style="background-color: {{stage.color}};"/>
+                                            <span class="fw-bold fs-7"><t t-esc="stage.stage_name"/></span>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-light text-dark me-2"><t t-esc="stage.count"/> deals</span>
+                                            <span class="fw-bold text-primary fs-7"><t t-esc="stage.revenue_formatted"/></span>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SECONDARY ROW: TOP SALESPERSONS & SOURCE BREAKDOWN -->
+            <div class="row g-3 mb-4">
+                <!-- Top Salespersons -->
+                <div class="col-lg-7 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-trophy text-warning me-2"/>Bảng Xếp Hạng Top Salesperson</h5>
+                                <span class="fs-8 text-muted">Hiệu suất doanh số và số lượng deal đã chốt của nhân viên</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light fs-8 text-uppercase">
+                                        <tr>
+                                            <th class="ps-3">Hạng</th>
+                                            <th>Nhân viên</th>
+                                            <th class="text-end">Doanh số chốt</th>
+                                            <th class="text-center">Đơn hàng</th>
+                                            <th class="text-center">Won Deals</th>
+                                            <th class="text-center">Đang mở</th>
+                                            <th class="pe-3 text-center">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="fs-7">
+                                        <t t-if="!state.data.top_salespersons or !state.data.top_salespersons.length">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted py-3">Chưa có dữ liệu nhân viên kinh doanh trong kỳ này.</td>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="state.data.top_salespersons" t-as="sp" t-key="sp.user_id">
+                                            <tr t-on-click="() => this.onSalespersonClick(sp)" role="button" class="sgt-table-row">
+                                                <td class="ps-3">
+                                                    <span t-attf-class="sgt-rank-badge rank-{{sp_index + 1}}">
+                                                        <t t-esc="sp_index + 1"/>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span class="fw-bold text-dark"><t t-esc="sp.name"/></span>
+                                                </td>
+                                                <td class="text-end fw-bold text-primary">
+                                                    <t t-esc="sp.revenue_formatted"/>
+                                                </td>
+                                                <td class="text-center"><t t-esc="sp.orders_count"/></td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-success-subtle text-success"><t t-esc="sp.won_count"/></span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-info-subtle text-info"><t t-esc="sp.open_count"/></span>
+                                                </td>
+                                                <td class="pe-3 text-center">
+                                                    <span class="btn btn-sm btn-outline-primary py-0 px-2 fs-8">
+                                                        Drill-down <i class="fa fa-angle-right"/>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Source Breakdown -->
+                <div class="col-lg-5 col-md-12">
+                    <div class="sgt-panel-card h-100">
+                        <div class="sgt-panel-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="sgt-panel-title mb-0"><i class="fa fa-pie-chart text-success me-2"/>Cơ Cấu Nguồn Khách Hàng (Source Breakdown)</h5>
+                                <span class="fs-8 text-muted">Phân bổ cơ hội và doanh số theo nguồn UTM / Lead source</span>
+                            </div>
+                        </div>
+                        <div class="sgt-panel-body">
+                            <div style="height: 220px; position: relative;" class="mb-2">
+                                <canvas t-ref="sourceCanvas"/>
+                            </div>
+                            <!-- Sources Pills -->
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                <t t-foreach="state.data.source_breakdown" t-as="src" t-key="src.source_id">
+                                    <button class="btn btn-light btn-sm border fs-8 py-1 px-2 text-start"
+                                            t-on-click="() => this.onSourceClick(src)" title="Bấm để lọc chi tiết các cơ hội từ nguồn này">
+                                        <strong><t t-esc="src.source_name"/></strong>: <t t-esc="src.count"/> deals (<t t-esc="src.amount_formatted"/>)
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. RECENT TRANSACTIONS (ORDERS & DEALS TABS) -->
+            <div class="sgt-panel-card mb-4">
+                <div class="sgt-panel-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <ul class="nav nav-pills card-header-pills">
+                        <li class="nav-item">
+                            <a class="nav-link py-1 px-3 fs-7" t-att-class="state.activeTab == 'orders' ? 'active' : ''" href="#" t-on-click.prevent="() => this.setTab('orders')">
+                                <i class="fa fa-shopping-cart me-1"/> Đơn Hàng Gần Nhất (<t t-esc="state.data.recent_orders.length"/>)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-1 px-3 fs-7" t-att-class="state.activeTab == 'deals' ? 'active' : ''" href="#" t-on-click.prevent="() => this.setTab('deals')">
+                                <i class="fa fa-handshake-o me-1"/> Cơ Hội CRM Gần Nhất (<t t-esc="state.data.recent_deals.length"/>)
+                            </a>
+                        </li>
+                    </ul>
+                    <span class="fs-8 text-muted">Nhấp vào từng dòng để mở form chi tiết bản ghi (Drill-down)</span>
+                </div>
+                <div class="sgt-panel-body p-0">
+                    <!-- Tab 1: Recent Orders -->
+                    <t t-if="state.activeTab == 'orders'">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light fs-8 text-uppercase">
+                                    <tr>
+                                        <th class="ps-3">Mã đơn hàng</th>
+                                        <th>Khách hàng</th>
+                                        <th>Ngày đặt</th>
+                                        <th class="text-end">Tổng tiền (VND)</th>
+                                        <th>Nhân viên</th>
+                                        <th class="pe-3 text-center">Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="fs-7">
+                                    <t t-if="!state.data.recent_orders or !state.data.recent_orders.length">
+                                        <tr><td colspan="6" class="text-center text-muted py-3">Chưa có đơn hàng nào trong khoảng thời gian này.</td></tr>
+                                    </t>
+                                    <t t-foreach="state.data.recent_orders" t-as="ord" t-key="ord.id">
+                                        <tr t-on-click="() => this.onRecordClick('sale.order', ord.id)" role="button" class="sgt-table-row">
+                                            <td class="ps-3 fw-bold text-primary"><t t-esc="ord.name"/></td>
+                                            <td><t t-esc="ord.partner_name"/></td>
+                                            <td><t t-esc="ord.date"/></td>
+                                            <td class="text-end fw-bold text-dark"><t t-esc="ord.amount_total"/></td>
+                                            <td><t t-esc="ord.salesperson"/></td>
+                                            <td class="pe-3 text-center">
+                                                <span class="badge bg-success-subtle text-success"><t t-esc="ord.state_label"/></span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <!-- Tab 2: Recent Deals -->
+                    <t t-if="state.activeTab == 'deals'">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light fs-8 text-uppercase">
+                                    <tr>
+                                        <th class="ps-3">Tên cơ hội / Deal</th>
+                                        <th>Khách hàng</th>
+                                        <th>Ngày tạo</th>
+                                        <th class="text-end">Doanh thu kỳ vọng</th>
+                                        <th class="text-center">Xác suất</th>
+                                        <th>Nhân viên</th>
+                                        <th class="pe-3 text-center">Giai đoạn</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="fs-7">
+                                    <t t-if="!state.data.recent_deals or !state.data.recent_deals.length">
+                                        <tr><td colspan="7" class="text-center text-muted py-3">Chưa có cơ hội CRM nào trong khoảng thời gian này.</td></tr>
+                                    </t>
+                                    <t t-foreach="state.data.recent_deals" t-as="deal" t-key="deal.id">
+                                        <tr t-on-click="() => this.onRecordClick('crm.lead', deal.id)" role="button" class="sgt-table-row">
+                                            <td class="ps-3 fw-bold text-primary"><t t-esc="deal.name"/></td>
+                                            <td><t t-esc="deal.partner_name"/></td>
+                                            <td><t t-esc="deal.date"/></td>
+                                            <td class="text-end fw-bold text-dark"><t t-esc="deal.expected_revenue"/></td>
+                                            <td class="text-center"><t t-esc="deal.probability"/></td>
+                                            <td><t t-esc="deal.salesperson"/></td>
+                                            <td class="pe-3 text-center">
+                                                <span t-attf-class="badge {{deal.stage_class == 'badge-success' ? 'bg-success-subtle text-success' : (deal.stage_class == 'badge-danger' ? 'bg-danger-subtle text-danger' : 'bg-primary-subtle text-primary')}}">
+                                                    <t t-esc="deal.stage_label"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>

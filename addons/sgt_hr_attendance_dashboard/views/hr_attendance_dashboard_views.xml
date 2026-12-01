@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Client Action for OWL Dashboard -->
+    <record id="action_hr_attendance_dashboard" model="ir.actions.client">
+        <field name="name">Attendance Dashboard</field>
+        <field name="tag">hr_attendance_dashboard</field>
+        <field name="target">main</field>
+    </record>
+
+    <!-- Menu in Attendance App (Top Priority Sequence 1) -->
+    <menuitem
+        id="menu_hr_attendance_dashboard_root"
+        name="Attendance Dashboard"
+        parent="hr_attendance.menu_hr_attendance_root"
+        action="action_hr_attendance_dashboard"
+        sequence="1"/>
+
+    <!-- Menu in Employees App (HR -> Attendances -> Dashboard) -->
+    <menuitem
+        id="menu_hr_attendance_dashboard_in_hr"
+        name="Attendance Dashboard"
+        parent="hr.menu_hr_root"
+        action="action_hr_attendance_dashboard"
+        sequence="2"/>
+
+</odoo>

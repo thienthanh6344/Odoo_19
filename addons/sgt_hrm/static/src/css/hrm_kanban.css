@@ -1,0 +1,85 @@
+/* ==========================================================================
+   HRM Module - Saigon Trade Kanban Card & Pipeline Styles
+   File: sgt_hrm/static/src/css/hrm_kanban.css
+   ========================================================================== */
+
+/* --- Card container --- */
+.hrm-kanban-card {
+    background: #ffffff !important;
+    border: 1px solid #E5E7EB !important;
+    border-left: 4px solid var(--urgency-color, #16A34A) !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hrm-kanban-card:hover {
+    box-shadow: 0 8px 20px -2px rgba(15, 23, 42, 0.08) !important;
+    transform: translateY(-2px) !important;
+    border-color: #FCA5A5 !important;
+    border-left-color: var(--urgency-color, #C91D25) !important;
+}
+
+/* --- Card title --- */
+.hrm-kanban-card .hrm-card-title {
+    font-size: 1.02rem !important;
+    color: #202124 !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    display: block !important;
+    margin-bottom: 6px !important;
+}
+
+/* --- Info rows (job, phone, email) --- */
+.hrm-kanban-card .hrm-card-info {
+    margin-top: 5px !important;
+    color: #4B5563 !important;
+    font-size: 0.86rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.hrm-kanban-card .hrm-card-info i {
+    color: #9CA3AF !important;
+    width: 14px !important;
+    text-align: center !important;
+    font-size: 0.9em !important;
+}
+
+.hrm-kanban-card .hrm-card-info span {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* --- Days badge row --- */
+.hrm-card-badge-row {
+    margin-top: 10px !important;
+    padding-top: 8px !important;
+    border-top: 1px dashed #F3F4F6 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+
+/* --- Urgency badge --- */
+.hrm-urgency-badge {
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    padding: 3px 10px !important;
+    border-radius: 99px !important;
+    background: #F9FAFB !important;
+    color: #4B5563 !important;
+    border: 1px solid #E5E7EB !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    letter-spacing: 0.02em !important;
+}
+
+.hrm-urgency-badge i {
+    color: #6B7280 !important;
+}

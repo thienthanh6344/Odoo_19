@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lead Form Extension -->
+    <record id="view_crm_lead_form_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.form.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Sheet Lost Banner -->
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger d-flex align-items-center mb-2" role="alert" invisible="not is_lost_deal">
+                    <i class="fa fa-times-circle fa-2x me-3 text-danger" title="Lost Deal"/>
+                    <div class="flex-grow-1">
+                        <strong class="d-block text-danger">CƠ HỘI ĐÃ THẤT BẠI (Lost Deal)</strong>
+                        <span>
+                            Lý do: <b><field name="lost_reason_id" readonly="1" class="d-inline"/></b>
+                            <span invisible="not competitor_id"> | Đối thủ thắng deal: <b><field name="competitor_id" readonly="1" class="d-inline"/></b></span>
+                            <span invisible="not lost_category"> | Phân nhóm AI: <field name="lost_category" widget="badge" class="d-inline ms-1"/></span>
+                        </span>
+                    </div>
+                </div>
+            </xpath>
+
+            <!-- Notebook Tab for Lost Deal Analysis -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Phân Tích Thất Bại &amp; AI" name="page_lost_analysis" invisible="not is_lost_deal and not lost_reason_id">
+                    <group>
+                        <group string="Chi Tiết Thất Bại">
+                            <field name="lost_reason_id" required="is_lost_deal"/>
+                            <field name="competitor_id"/>
+                            <field name="lost_date"/>
+                            <field name="is_lost_deal" invisible="1"/>
+                        </group>
+                        <group string="Bóc Tách Nguyên Nhân AI (AI Insights)">
+                            <field name="lost_category" widget="badge"
+                                   decoration-danger="lost_category == 'pricing'"
+                                   decoration-warning="lost_category == 'competitor'"
+                                   decoration-info="lost_category == 'product_fit'"
+                                   decoration-muted="lost_category == 'timing'"/>
+                            <field name="lost_sentiment" widget="badge"
+                                   decoration-danger="lost_sentiment == 'negative'"
+                                   decoration-success="lost_sentiment == 'constructive'"
+                                   decoration-info="lost_sentiment == 'neutral'"/>
+                            <field name="lost_keywords"/>
+                        </group>
+                    </group>
+                    <group string="Ghi Chú Phản Hồi Từ Khách Hàng">
+                        <field name="lost_notes" placeholder="Nhập ghi chú chi tiết phản hồi từ khách hàng hoặc nguyên nhân dự án không thành công..." nolabel="1"/>
+                    </group>
+                    <div class="d-flex align-items-center gap-3 mt-2 p-3 bg-light rounded border">
+                        <div class="flex-grow-1">
+                            <strong class="text-primary"><i class="fa fa-magic me-1"/> AI Nhận Định:</strong>
+                            <span class="ms-2"><field name="ai_analysis_summary" readonly="1" class="d-inline"/></span>
+                        </div>
+                        <button name="action_reanalyze_lost_notes"
+                                type="object"
+                                string="Phân Tích Lại Bằng AI"
+                                class="btn btn-outline-primary btn-sm"
+                                icon="fa-refresh"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Opportunity List View Extension -->
+    <record id="view_crm_lead_tree_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.tree.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="lost_reason_id" optional="hide"/>
+                <field name="competitor_id" optional="hide"/>
+                <field name="lost_category" widget="badge" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

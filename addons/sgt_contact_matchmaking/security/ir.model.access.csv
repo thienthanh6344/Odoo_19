@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_contact_match_user,sgt.contact.match.user,model_sgt_contact_match,base.group_user,1,1,1,0
+access_sgt_contact_match_manager,sgt.contact.match.manager,model_sgt_contact_match,group_contact_match_manager,1,1,1,1
+access_sgt_contact_match_wizard_user,sgt.contact.match.wizard.user,model_sgt_contact_match_wizard,base.group_user,1,1,1,1
+access_sgt_contact_match_wizard_manager,sgt.contact.match.wizard.manager,model_sgt_contact_match_wizard,group_contact_match_manager,1,1,1,1
+access_sgt_matchmaking_recommendation_wizard_user,sgt.matchmaking.recommendation.wizard.user,model_sgt_matchmaking_recommendation_wizard,base.group_user,1,1,1,1
+access_sgt_matchmaking_recommendation_wizard_manager,sgt.matchmaking.recommendation.wizard.manager,model_sgt_matchmaking_recommendation_wizard,group_contact_match_manager,1,1,1,1
+access_sgt_matchmaking_recommendation_wizard_line_user,sgt.matchmaking.recommendation.wizard.line.user,model_sgt_matchmaking_recommendation_wizard_line,base.group_user,1,1,1,1
+access_sgt_matchmaking_recommendation_wizard_line_manager,sgt.matchmaking.recommendation.wizard.line.manager,model_sgt_matchmaking_recommendation_wizard_line,group_contact_match_manager,1,1,1,1

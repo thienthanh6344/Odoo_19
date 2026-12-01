@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_lost_form_inherit_sgt" model="ir.ui.view">
+        <field name="name">crm.lead.lost.form.inherit.sgt</field>
+        <field name="model">crm.lead.lost</field>
+        <field name="inherit_id" ref="crm.crm_lead_lost_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <group>
+                    <field name="competitor_id"
+                           placeholder="Chọn đối thủ cạnh tranh thắng deal này (nếu có)..."
+                           options="{'no_create_edit': False, 'no_quick_create': False}"/>
+                    <field name="lost_category" widget="badge"/>
+                </group>
+                <div class="alert alert-info py-2 px-3 small d-flex align-items-center mb-2" role="alert" invisible="not ai_suggestion">
+                    <i class="fa fa-magic me-2 text-primary" title="AI Insight"/>
+                    <field name="ai_suggestion" readonly="1" class="d-inline text-dark"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

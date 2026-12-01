@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_customer_journey.CustomerJourneyDashboard">
+        <div class="o_action o_view_controller">
+            <div class="o_content o_customer_journey_dashboard">
+                <!-- Header & Controls -->
+                <div class="cj-header-bar">
+                    <div class="cj-title">
+                        <i class="fa fa-road text-primary"/>
+                        <span>Customer Journey Analytics</span>
+                    </div>
+
+                    <div class="cj-filter-bar">
+                        <!-- Period Filter -->
+                        <select class="cj-select" t-on-change="onFilterPeriodChange">
+                            <option value="all">All Time</option>
+                            <option value="this_month">This Month</option>
+                            <option value="last_month">Last Month</option>
+                            <option value="this_quarter">This Quarter</option>
+                            <option value="this_year">This Year</option>
+                        </select>
+
+                        <!-- Salesperson Filter -->
+                        <select class="cj-select" t-on-change="onFilterSalespersonChange">
+                            <option value="">All Sales Reps</option>
+                            <t t-foreach="state.filter_options.salespeople" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id" t-esc="sp.name"/>
+                            </t>
+                        </select>
+
+                        <!-- Customer Filter -->
+                        <select class="cj-select" t-on-change="onFilterCustomerChange">
+                            <option value="">All Customers</option>
+                            <t t-foreach="state.filter_options.customers" t-as="cust" t-key="cust.id">
+                                <option t-att-value="cust.id" t-esc="cust.name"/>
+                            </t>
+                        </select>
+
+                        <button class="btn btn-outline-secondary btn-sm" t-on-click="onRefreshClick" title="Refresh">
+                            <i class="fa fa-refresh me-1"/> Refresh
+                        </button>
+
+                        <button class="btn btn-primary btn-sm" t-on-click="onGenerateDemoClick" title="Generate 5 Benchmark Journeys">
+                            <i class="fa fa-magic me-1"/> Generate Demo Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <t t-if="state.isLoading">
+                    <div class="text-center py-5">
+                        <i class="fa fa-circle-o-notch fa-spin fa-3x text-muted mb-3"/>
+                        <p class="text-muted">Loading customer lifecycle metrics...</p>
+                    </div>
+                </t>
+
+                <!-- Dashboard Content -->
+                <t t-else="">
+                    <!-- 1. KPI Cards Grid -->
+                    <div class="cj-kpi-grid">
+                        <!-- Total Customers -->
+                        <div class="cj-kpi-card kpi-blue">
+                            <div class="cj-kpi-label">
+                                <span>Tracked Customers</span>
+                                <i class="fa fa-users text-primary"/>
+                            </div>
+                            <div class="cj-kpi-value" t-esc="state.kpi.total_customers || 0"/>
+                            <div class="cj-kpi-sub">Distinct partners with journey touchpoints</div>
+                        </div>
+
+                        <!-- Active Journeys -->
+                        <div class="cj-kpi-card kpi-indigo">
+                            <div class="cj-kpi-label">
+                                <span>Active Journeys</span>
+                                <i class="fa fa-spinner text-indigo"/>
+                            </div>
+                            <div class="cj-kpi-value" t-esc="state.kpi.active_journeys || 0"/>
+                            <div class="cj-kpi-sub">Customers progressing through stages</div>
+                        </div>
+
+                        <!-- Won Deals -->
+                        <div class="cj-kpi-card kpi-emerald">
+                            <div class="cj-kpi-label">
+                                <span>Won Customers</span>
+                                <i class="fa fa-trophy text-success"/>
+                            </div>
+                            <div class="cj-kpi-value" t-esc="state.kpi.won_customers || 0"/>
+                            <div class="cj-kpi-sub">Customers with closed-won opportunities</div>
+                        </div>
+
+                        <!-- Repeat Purchase Rate -->
+                        <div class="cj-kpi-card kpi-purple">
+                            <div class="cj-kpi-label">
+                                <span>Repeat Rate</span>
+                                <i class="fa fa-repeat text-purple"/>
+                            </div>
+                            <div class="cj-kpi-value">
+                                <t t-esc="state.kpi.repeat_purchase_rate || 0"/>%
+                            </div>
+                            <div class="cj-kpi-sub">
+                                <t t-esc="state.kpi.repeat_customers_count || 0"/> customers with &gt;= 2 orders
+                            </div>
+                        </div>
+
+                        <!-- Average Journey Duration -->
+                        <div class="cj-kpi-card kpi-amber">
+                            <div class="cj-kpi-label">
+                                <span>Avg Journey Time</span>
+                                <i class="fa fa-clock-o text-warning"/>
+                            </div>
+                            <div class="cj-kpi-value">
+                                <t t-esc="state.kpi.avg_journey_duration || 0"/> <span style="font-size: 1rem; font-weight: normal;">days</span>
+                            </div>
+                            <div class="cj-kpi-sub">First contact to latest touchpoint</div>
+                        </div>
+
+                        <!-- Bottleneck Stage -->
+                        <div class="cj-kpi-card kpi-rose">
+                            <div class="cj-kpi-label">
+                                <span>Bottleneck Stage</span>
+                                <i class="fa fa-hourglass-half text-danger"/>
+                            </div>
+                            <div class="cj-kpi-value text-danger" style="font-size: 1.25rem; font-weight: 700; word-break: break-word;">
+                                <t t-esc="state.kpi.bottleneck_stage || 'None'"/>
+                            </div>
+                            <div class="cj-kpi-sub">
+                                Avg latency: <strong t-esc="state.kpi.bottleneck_duration || 0"/> days
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Bottleneck Alert Banner -->
+                    <div class="cj-bottleneck-card" t-if="state.kpi.bottleneck_duration &gt; 0">
+                        <div class="cj-bottleneck-info">
+                            <i class="fa fa-exclamation-triangle cj-bottleneck-icon"/>
+                            <div>
+                                <h5 class="cj-bottleneck-title">
+                                    Journey Bottleneck Detected: <t t-esc="state.kpi.bottleneck_stage"/> (<t t-esc="state.kpi.bottleneck_duration"/> days)
+                                </h5>
+                                <p class="cj-bottleneck-desc">
+                                    Customers experience the longest latency during this transition. Consider automating follow-ups, standardizing quotes, or offering fast-track onboarding to accelerate deal velocity.
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="badge bg-warning text-dark px-3 py-2 fs-6">
+                                <i class="fa fa-bolt me-1"/> Priority Optimization
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Lifecycle Stage Funnel Progression -->
+                    <div class="cj-funnel-card">
+                        <div class="cj-section-title">
+                            <i class="fa fa-filter text-primary"/>
+                            <span>End-to-End Lifecycle Funnel (Lead → Repeat Purchase)</span>
+                        </div>
+                        <div class="cj-funnel-steps">
+                            <t t-foreach="state.funnel" t-as="step" t-key="step.code">
+                                <div class="cj-funnel-step">
+                                    <span class="cj-funnel-badge" t-attf-style="background-color: #{step.color};">
+                                        <t t-esc="step.label"/>
+                                    </span>
+                                    <div class="cj-funnel-count" t-esc="step.count"/>
+                                    <div class="cj-funnel-pct text-muted">
+                                        <t t-esc="step.conversion_overall"/>% of base
+                                    </div>
+                                </div>
+                                <t t-if="!step_last">
+                                    <i class="fa fa-chevron-right cj-funnel-arrow"/>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- 4. Duration Metrics & Charts Grid -->
+                    <div class="cj-charts-grid">
+                        <!-- Transition Duration Chart -->
+                        <div class="cj-chart-card">
+                            <div class="cj-section-title">
+                                <i class="fa fa-clock-o text-primary"/>
+                                <span>Average Transition Latency (Days)</span>
+                            </div>
+                            <div class="cj-chart-container">
+                                <canvas t-ref="chartDuration"/>
+                            </div>
+                        </div>
+
+                        <!-- Repeat Purchases Distribution -->
+                        <div class="cj-chart-card">
+                            <div class="cj-section-title">
+                                <i class="fa fa-pie-chart text-primary"/>
+                                <span>Customer Loyalty &amp; Repeat Orders</span>
+                            </div>
+                            <div class="cj-chart-container">
+                                <canvas t-ref="chartRepeat"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Sales Rep Velocity Chart -->
+                    <div class="cj-chart-card mb-4" t-if="state.chartsData.chart5_salesperson_duration and state.chartsData.chart5_salesperson_duration.labels.length &gt; 0">
+                        <div class="cj-section-title">
+                            <i class="fa fa-tachometer text-primary"/>
+                            <span>Lifecycle Completion Velocity by Salesperson</span>
+                        </div>
+                        <div class="cj-chart-container" style="height: 240px;">
+                            <canvas t-ref="chartSalesperson"/>
+                        </div>
+                    </div>
+
+                    <!-- 6. Details Grid: Timeline Feed & Customers Scorecard -->
+                    <div class="cj-details-grid">
+                        <!-- Left: Milestone Activity Feed -->
+                        <div class="cj-timeline-card">
+                            <div class="cj-section-title">
+                                <i class="fa fa-history text-primary"/>
+                                <span>Recent Milestone Activity</span>
+                            </div>
+                            <div class="cj-timeline-list">
+                                <t t-if="!state.timeline.length">
+                                    <p class="text-muted text-center py-4">No recent milestone activity recorded.</p>
+                                </t>
+                                <t t-foreach="state.timeline" t-as="ev" t-key="ev.id">
+                                    <div class="cj-timeline-item">
+                                        <div t-attf-class="cj-timeline-dot dot-#{ev.stage}"/>
+                                        <div class="cj-timeline-content">
+                                            <div class="cj-timeline-meta">
+                                                <span>
+                                                    <a href="#" class="fw-bold text-decoration-none" t-on-click.prevent="() => this.openCustomer(ev.customer_id)">
+                                                        <t t-esc="ev.customer_name"/>
+                                                    </a>
+                                                    • <span class="badge text-bg-light border text-muted"><t t-esc="ev.stage_label"/></span>
+                                                </span>
+                                                <span class="text-muted"><t t-esc="ev.datetime"/></span>
+                                            </div>
+                                            <div class="cj-timeline-title">
+                                                <t t-esc="ev.name"/>
+                                                <t t-if="ev.is_repeat_purchase">
+                                                    <span class="badge bg-success ms-1">Repeat #<t t-esc="ev.purchase_number"/></span>
+                                                </t>
+                                            </div>
+                                            <p class="cj-timeline-desc" t-if="ev.description">
+                                                <t t-esc="ev.description"/>
+                                            </p>
+                                            <div class="d-flex justify-content-between align-items-center mt-1 pt-1 border-top small text-muted">
+                                                <span>
+                                                    <i class="fa fa-file-text-o me-1"/>
+                                                    <a href="#" class="text-secondary text-decoration-none" t-on-click.prevent="() => this.openRecord(ev.record_model, ev.record_id)">
+                                                        <t t-esc="ev.record_name"/>
+                                                    </a>
+                                                </span>
+                                                <span>
+                                                    <i class="fa fa-clock-o me-1"/> <t t-esc="ev.duration_display"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Right: Customers Scorecard Table -->
+                        <div class="cj-table-card">
+                            <div class="cj-section-title">
+                                <i class="fa fa-id-card-o text-primary"/>
+                                <span>Tracked Customer Lifecycle Status</span>
+                            </div>
+                            <div class="cj-table-responsive">
+                                <table class="cj-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Current Stage</th>
+                                            <th>Events</th>
+                                            <th>Repeats</th>
+                                            <th>Total Days</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="!state.customers_table.length">
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4 text-muted">No customer lifecycle records available.</td>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="state.customers_table" t-as="cust" t-key="cust.id">
+                                            <tr>
+                                                <td>
+                                                    <a href="#" class="fw-bold text-decoration-none" t-on-click.prevent="() => this.openCustomer(cust.id)">
+                                                        <t t-esc="cust.name"/>
+                                                    </a>
+                                                    <div class="text-muted small">First: <t t-esc="cust.first_contact"/></div>
+                                                </td>
+                                                <td>
+                                                    <span class="badge text-bg-primary" t-if="cust.current_stage == 'lead'">Lead</span>
+                                                    <span class="badge text-bg-secondary" t-elif="cust.current_stage == 'contact'">Contact</span>
+                                                    <span class="badge text-bg-info" t-elif="cust.current_stage == 'deal'">Deal</span>
+                                                    <span class="badge text-bg-warning" t-elif="cust.current_stage == 'sale'">Sale</span>
+                                                    <span class="badge text-bg-dark" t-elif="cust.current_stage == 'invoice'">Invoice</span>
+                                                    <span class="badge text-bg-success" t-elif="cust.current_stage == 'repeat_purchase'">Repeat Purchase</span>
+                                                    <span class="badge text-bg-light border" t-else=""><t t-esc="cust.current_stage_label"/></span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-light text-dark border"><t t-esc="cust.total_events"/></span>
+                                                </td>
+                                                <td>
+                                                    <span t-if="cust.repeat_purchases &gt; 0" class="badge bg-success-subtle text-success border border-success-subtle">
+                                                        <i class="fa fa-repeat me-1"/> <t t-esc="cust.repeat_purchases"/>
+                                                    </span>
+                                                    <span t-else="" class="text-muted">-</span>
+                                                </td>
+                                                <td>
+                                                    <span class="fw-semibold text-secondary"><t t-esc="cust.journey_days"/> days</span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

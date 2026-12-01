@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_sgt_contact_sync" model="ir.ui.view">
+        <field name="name">crm.lead.form.sgt.contact.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_contact_odoo1_odoo2" type="object" string="Tạo Contact Odoo 1 &amp; Odoo 2" class="btn-primary" icon="fa-exchange"/>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="mobile"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Đồng bộ Contact">
+                    <group>
+                        <field name="remote_sync_state" readonly="1"/>
+                        <field name="remote_sync_last_attempt" readonly="1"/>
+                        <field name="remote_partner_id" readonly="1"/>
+                        <field name="remote_sync_last_error" readonly="1"/>
+                    </group>
+                    <field name="sync_log_ids" readonly="1">
+                        <list create="false" delete="false">
+                            <field name="attempted_at"/>
+                            <field name="status"/>
+                            <field name="local_partner_id"/>
+                            <field name="remote_partner_id"/>
+                            <field name="error_message" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Scoring Rule List View -->
+    <record id="view_sgt_lead_scoring_rule_list" model="ir.ui.view">
+        <field name="name">sgt.lead.scoring.rule.list</field>
+        <field name="model">sgt.lead.scoring.rule</field>
+        <field name="arch" type="xml">
+            <list string="Lead Scoring Rules" sample="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="rule_type" widget="badge"
+                       decoration-info="rule_type in ('source', 'country')"
+                       decoration-warning="rule_type == 'industry'"
+                       decoration-primary="rule_type == 'interest'"
+                       decoration-success="rule_type in ('activity', 'interaction')"/>
+                <field name="operator"/>
+                <field name="value"/>
+                <field name="score" decoration-success="score &gt; 0" decoration-danger="score &lt; 0" decoration-bf="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Scoring Rule Form View -->
+    <record id="view_sgt_lead_scoring_rule_form" model="ir.ui.view">
+        <field name="name">sgt.lead.scoring.rule.form</field>
+        <field name="model">sgt.lead.scoring.rule</field>
+        <field name="arch" type="xml">
+            <form string="Lead Scoring Rule">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Rule Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Website Lead (+15)"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Rule Classification">
+                            <field name="rule_type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Score Impact">
+                            <field name="score"/>
+                        </group>
+                    </group>
+                    <group string="Evaluation Condition">
+                        <group>
+                            <field name="operator"/>
+                            <field name="value" placeholder="e.g. Website, Vietnam, 5, etc."/>
+                        </group>
+                        <group string="Quick Helpers (Auto-fills Value &amp; Name)">
+                            <field name="source_id" invisible="rule_type != 'source'"/>
+                            <field name="country_id" invisible="rule_type != 'country'"/>
+                            <field name="industry_id" invisible="rule_type != 'industry'"/>
+                            <field name="interest_level" invisible="rule_type != 'interest'"/>
+                        </group>
+                    </group>
+                    <group string="Description / Notes">
+                        <field name="description" placeholder="Explain the rationale behind this rule and scoring impact..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Scoring Rule Search View -->
+    <record id="view_sgt_lead_scoring_rule_search" model="ir.ui.view">
+        <field name="name">sgt.lead.scoring.rule.search</field>
+        <field name="model">sgt.lead.scoring.rule</field>
+        <field name="arch" type="xml">
+            <search string="Search Scoring Rules">
+                <field name="name" string="Rule Name"/>
+                <field name="value" string="Value"/>
+                <field name="rule_type" string="Rule Type"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="Source Rules" name="rule_source" domain="[('rule_type', '=', 'source')]"/>
+                <filter string="Country Rules" name="rule_country" domain="[('rule_type', '=', 'country')]"/>
+                <filter string="Industry Rules" name="rule_industry" domain="[('rule_type', '=', 'industry')]"/>
+                <filter string="Interest Rules" name="rule_interest" domain="[('rule_type', '=', 'interest')]"/>
+                <filter string="Activity Rules" name="rule_activity" domain="[('rule_type', '=', 'activity')]"/>
+                <filter string="Interaction Rules" name="rule_interaction" domain="[('rule_type', '=', 'interaction')]"/>
+                <group>
+                    <filter string="Rule Type" name="group_rule_type" domain="[]" context="{'group_by': 'rule_type'}"/>
+                    <filter string="Operator" name="group_operator" domain="[]" context="{'group_by': 'operator'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Scoring Rule Action -->
+    <record id="action_sgt_lead_scoring_rules" model="ir.actions.act_window">
+        <field name="name">Scoring Rules</field>
+        <field name="res_model">sgt.lead.scoring.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Lead Scoring Rule!
+            </p>
+            <p>
+                Configure rules based on Lead Source, Country, Industry, Interest Level, Activity Count, and Customer Interactions.
+            </p>
+        </field>
+    </record>
+</odoo>

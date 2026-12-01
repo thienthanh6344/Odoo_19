@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top Level Menu -->
+    <menuitem id="menu_meeting_evaluation_root"
+              name="Chấm Điểm Meeting"
+              sequence="45"
+              web_icon="sgt_meeting_evaluation,static/description/icon.png"/>
+
+    <!-- Sub-menus -->
+    <menuitem id="menu_meeting_evaluation_main"
+              name="Đánh Giá Cuộc Họp"
+              parent="menu_meeting_evaluation_root"
+              sequence="10"/>
+
+    <menuitem id="menu_meeting_evaluation_list"
+              name="Danh Sách Phiếu Đánh Giá"
+              parent="menu_meeting_evaluation_main"
+              action="action_meeting_evaluation"
+              sequence="10"/>
+
+    <menuitem id="menu_meeting_evaluation_reports"
+              name="Báo Cáo &amp; Thống Kê"
+              parent="menu_meeting_evaluation_root"
+              sequence="20"/>
+
+    <menuitem id="menu_meeting_evaluation_pivot"
+              name="Phân Tích Tác Phong"
+              parent="menu_meeting_evaluation_reports"
+              action="action_meeting_evaluation"
+              sequence="10"/>
+
+    <menuitem id="menu_meeting_evaluation_config"
+              name="Cấu Hình"
+              parent="menu_meeting_evaluation_root"
+              sequence="90"
+              groups="sgt_meeting_evaluation.group_meeting_evaluation_manager"/>
+
+    <menuitem id="menu_meeting_evaluation_criteria"
+              name="Tiêu Chuẩn Đánh Giá"
+              parent="menu_meeting_evaluation_config"
+              action="action_meeting_evaluation_criteria"
+              sequence="10"/>
+
+    <menuitem id="menu_meeting_evaluation_settings"
+              name="Cài Đặt"
+              parent="menu_meeting_evaluation_config"
+              action="action_meeting_evaluation_config_settings"
+              sequence="20"/>
+</odoo>

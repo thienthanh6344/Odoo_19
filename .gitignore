@@ -1,0 +1,25 @@
+# Ignore everything at workspace root except .gitignore and addons/
+/*
+!/.gitignore
+!/addons/
+
+# Environment & Secrets
+.env
+*.env.local
+
+# Python cache & compiled bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Editor & OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Duplicate addon archive backups
+/addons/*.zip

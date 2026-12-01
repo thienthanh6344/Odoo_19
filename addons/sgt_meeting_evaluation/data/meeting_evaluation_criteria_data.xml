@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="criteria_uniform" model="meeting.evaluation.criteria">
+            <field name="code">uniform</field>
+            <field name="name">1. Đồng phục công ty (Company Uniform)</field>
+            <field name="sequence">10</field>
+            <field name="max_score">25.0</field>
+            <field name="standard_requirement">Nhân viên đại diện Saigon Trade khi tham gia họp trực tuyến hoặc tiếp khách B2B bắt buộc mặc áo Polo đồng phục đỏ chuẩn của Saigon Trade (cổ áo bẻ, viền trắng, có thêu/in logo SGT bên ngực trái). Trang phục cần phẳng phiu, lịch sự.</field>
+            <field name="description">Kiểm tra màu sắc áo đỏ chuẩn SGT, cổ áo polo, độ chỉn chu và tác phong trang phục.</field>
+        </record>
+
+        <record id="criteria_badge" model="meeting.evaluation.criteria">
+            <field name="code">badge</field>
+            <field name="name">2. Thẻ đeo nhân viên (Employee Badge / Lanyard)</field>
+            <field name="sequence">20</field>
+            <field name="max_score">25.0</field>
+            <field name="standard_requirement">Nhân viên bắt buộc đeo thẻ nhân viên Saigon Trade (gồm dây đeo cổ màu trắng/đỏ chuẩn SGT và thẻ định danh có hình, họ tên, mã nhân viên và QR code được để ngay ngắn trước ngực, dễ nhận biết qua webcam).</field>
+            <field name="description">Kiểm tra dây đeo quanh cổ và bảng thẻ tên nhận diện nhân viên SGT trong suốt cuộc họp.</field>
+        </record>
+
+        <record id="criteria_logo" model="meeting.evaluation.criteria">
+            <field name="code">logo</field>
+            <field name="name">3. Logo công ty (Company Logo Presence)</field>
+            <field name="sequence">30</field>
+            <field name="max_score">25.0</field>
+            <field name="standard_requirement">Biểu tượng logo Saigon Trade (2 mũi tên đối xứng cách điệu chữ S màu đỏ/trắng) hoặc chữ SAIGON TRADE phải hiện diện rõ nét trên màn hình: trên ngực áo đồng phục, hoặc trên virtual background, hoặc trên tài liệu slide giới thiệu dịch vụ.</field>
+            <field name="description">Phát hiện và đối soát logo nhận diện thương hiệu Saigon Trade trên khung hình cuộc họp.</field>
+        </record>
+
+        <record id="criteria_background" model="meeting.evaluation.criteria">
+            <field name="code">background</field>
+            <field name="name">4. Background công ty (Company Background / Virtual BG)</field>
+            <field name="sequence">40</field>
+            <field name="max_score">25.0</field>
+            <field name="standard_requirement">Họp trực tuyến bắt buộc bật Virtual Background chuẩn của Saigon Trade (tông màu đỏ nhận diện thương hiệu, skyline tòa nhà Landmark 81 &amp; Bitexco, logo SGT) hoặc phông nền họp chuyên nghiệp. Tuyệt đối không để lộ khung cảnh sinh hoạt gia đình, phòng ngủ hoặc nền lộn xộn.</field>
+            <field name="description">Kiểm tra việc sử dụng phông nền ảo chính thức của Saigon Trade hoặc backdrop họp chuyên nghiệp.</field>
+        </record>
+    </data>
+</odoo>

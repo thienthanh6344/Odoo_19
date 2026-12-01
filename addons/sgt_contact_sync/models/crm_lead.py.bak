@@ -1,0 +1,133 @@
+import json
+
+from odoo import _, fields, models
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+
+class CrmLead(models.Model):
+    _inherit = "crm.lead"
+
+    mobile = fields.Char(copy=False)
+    sync_log_ids = fields.One2many("sgt.contact.sync.log", "lead_id", string="Contact Sync Attempts")
+    remote_sync_state = fields.Selection(
+        [("not_synced", "Not synchronized"), ("success", "Synchronized"), ("error", "Needs retry")],
+        default="not_synced",
+        copy=False,
+        readonly=True,
+    )
+    remote_sync_last_attempt = fields.Datetime(copy=False, readonly=True)
+    remote_sync_last_error = fields.Text(copy=False, readonly=True)
+    remote_partner_id = fields.Integer(copy=False, readonly=True)
+
+    def _partner_values_from_lead(self):
+        self.ensure_one()
+        partner_name = (self.contact_name or self.name or "").strip()
+        phone = (self.phone or "").strip()
+        missing = []
+        if not partner_name:
+            missing.append(_("Contact Name or Lead Title"))
+        if not phone:
+            missing.append(_("Phone"))
+        if missing:
+            raise UserError(_("Cannot synchronize because these fields are missing: %s.") % ", ".join(missing))
+
+        values = {"name": partner_name, "phone": phone}
+        mobile = (self.mobile or "").strip()
+        email = (self.email_from or "").strip()
+        if mobile:
+            values["mobile"] = mobile
+        if email:
+            values["email"] = email
+        return values
+
+    def _upsert_local_partner(self, partner_values):
+        self.ensure_one()
+        partners = self.env["res.partner"].with_context(active_test=False).search(
+            [("phone", "=", partner_values["phone"])], limit=2
+        )
+        if len(partners) > 1:
+            raise UserError(
+                _("Odoo 1 has more than one Contact with this phone number; synchronization is ambiguous.")
+            )
+        if partners:
+            partners.write(partner_values)
+            return partners, False
+        return self.env["res.partner"].create(partner_values), True
+
+    @staticmethod
+    def _notification(message, level="danger", sticky=True):
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {"title": _("Odoo Contact Sync"), "message": message, "type": level, "sticky": sticky},
+        }
+
+    def _record_failure(self, sync_log, message, local_partner=False, remote_config=False):
+        self.ensure_one()
+        now = fields.Datetime.now()
+        self.sudo().write(
+            {
+                "remote_sync_state": "error",
+                "remote_sync_last_attempt": now,
+                "remote_sync_last_error": message,
+            }
+        )
+        sync_log.sudo().write(
+            {
+                "status": "error",
+                "error_message": message,
+                "local_partner_id": local_partner.id if local_partner else False,
+                "remote_config_id": remote_config.id if remote_config else False,
+            }
+        )
+        return self._notification(message)
+
+    def action_create_contact_odoo1_odoo2(self):
+        self.ensure_one()
+        try:
+            partner_values = self._partner_values_from_lead()
+        except (UserError, ValidationError) as error:
+            return self._notification(str(error), "warning")
+
+        sync_log = self.env["sgt.contact.sync.log"].sudo().create(
+            {
+                "lead_id": self.id,
+                "payload_json": json.dumps(partner_values, ensure_ascii=False, sort_keys=True),
+            }
+        )
+        local_partner = self.env["res.partner"]
+        try:
+            local_partner, local_created = self._upsert_local_partner(partner_values)
+        except (AccessError, UserError, ValidationError) as error:
+            return self._record_failure(sync_log, str(error))
+
+        try:
+            remote_config = self.env["sgt.remote.odoo"].sudo().get_active_config()
+            remote_partner_id, remote_created = remote_config.sync_partner_by_phone(partner_values)
+        except (AccessError, UserError, ValidationError) as error:
+            return self._record_failure(sync_log, str(error), local_partner)
+
+        now = fields.Datetime.now()
+        self.sudo().write(
+            {
+                "remote_sync_state": "success",
+                "remote_sync_last_attempt": now,
+                "remote_sync_last_error": False,
+                "remote_partner_id": remote_partner_id,
+            }
+        )
+        sync_log.sudo().write(
+            {
+                "status": "success",
+                "local_partner_id": local_partner.id,
+                "remote_partner_id": remote_partner_id,
+                "remote_config_id": remote_config.id,
+            }
+        )
+        local_result = _("created") if local_created else _("updated")
+        remote_result = _("created") if remote_created else _("updated")
+        return self._notification(
+            _("Odoo 1 Contact was %s and Odoo 2 Contact was %s.") % (local_result, remote_result),
+            "success",
+            False,
+        )

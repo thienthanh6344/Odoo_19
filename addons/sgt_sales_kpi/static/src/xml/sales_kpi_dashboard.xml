@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_sales_kpi.SalesKpiDashboard">
+        <div class="sgt_sales_kpi_dashboard_container">
+            <!-- HEADER & CONTROL BAR -->
+            <div class="sgt_kpi_header d-flex flex-wrap align-items-center justify-content-between p-3 mb-3 bg-white shadow-sm rounded">
+                <div class="d-flex align-items-center mb-2 mb-md-0">
+                    <i class="fa fa-line-chart text-primary fs-3 me-2"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold text-dark">SGT Sales KPI Dashboard</h4>
+                        <small class="text-muted">Monthly Revenue Targets, CRM Deals &amp; Performance Forecast</small>
+                    </div>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <!-- Month Selector -->
+                    <div class="input-group input-group-sm" style="width: auto;">
+                        <span class="input-group-text bg-light"><i class="fa fa-calendar"></i></span>
+                        <select class="form-select form-select-sm" t-att-value="state.filters.month" t-on-change="onMonthChange">
+                            <t t-foreach="state.data.available_months" t-as="m" t-key="m.value">
+                                <option t-att-value="m.value" t-att-selected="m.value == state.filters.month">
+                                    <t t-esc="m.label"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Salesperson Selector (Managers Only) -->
+                    <t t-if="state.data.is_manager">
+                        <div class="input-group input-group-sm" style="width: auto;">
+                            <span class="input-group-text bg-light"><i class="fa fa-user"></i></span>
+                            <select class="form-select form-select-sm" t-att-value="state.filters.salesperson_id" t-on-change="onSalespersonChange">
+                                <option value="all">All Salespeople</option>
+                                <t t-foreach="state.data.available_salespeople" t-as="sp" t-key="sp.id">
+                                    <option t-att-value="sp.id" t-att-selected="sp.id == state.filters.salesperson_id">
+                                        <t t-esc="sp.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </t>
+
+                    <button class="btn btn-sm btn-outline-secondary" t-on-click="onRefresh" title="Refresh Dashboard">
+                        <i class="fa fa-refresh me-1"></i> Refresh
+                    </button>
+
+                    <t t-if="state.data.is_manager">
+                        <button class="btn btn-sm btn-primary" t-on-click="openCreateKpi" title="Create New KPI Target">
+                            <i class="fa fa-plus-circle me-1"></i> New Target
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <!-- ERROR ALERT -->
+            <t t-if="state.error">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fa fa-exclamation-triangle me-2"></i>
+                    <t t-esc="state.error"/>
+                </div>
+            </t>
+
+            <!-- LOADING SPINNER -->
+            <t t-if="state.loading">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Calculating Sales KPI analytics...</p>
+                </div>
+            </t>
+
+            <!-- DASHBOARD BODY -->
+            <t t-if="!state.loading">
+                <!-- 1. KPI SUMMARY CARDS -->
+                <div class="row g-3 mb-4">
+                    <!-- Card 1: Target Revenue -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Target Revenue</span>
+                                <span class="badge bg-primary-subtle text-primary p-2 rounded-circle"><i class="fa fa-bullseye"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-primary">
+                                <t t-esc="formatCurrency(state.data.summary.total_target_revenue)"/>
+                            </h3>
+                            <small class="text-muted">Targeted monthly revenue</small>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Actual Revenue -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Actual Revenue</span>
+                                <span class="badge bg-success-subtle text-success p-2 rounded-circle"><i class="fa fa-money"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-success">
+                                <t t-esc="formatCurrency(state.data.summary.total_actual_revenue)"/>
+                            </h3>
+                            <small class="text-muted">Confirmed Sales Orders</small>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Revenue Achievement -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Achievement</span>
+                                <span class="badge bg-info-subtle text-info p-2 rounded-circle"><i class="fa fa-pie-chart"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1" t-att-class="state.data.summary.overall_rev_achievement >= 100 ? 'text-success' : (state.data.summary.overall_rev_achievement >= 80 ? 'text-primary' : 'text-warning')">
+                                <t t-esc="formatPercent(state.data.summary.overall_rev_achievement)"/>
+                            </h3>
+                            <div class="progress mt-2" style="height: 6px;">
+                                <div class="progress-bar"
+                                     t-att-class="state.data.summary.overall_rev_achievement >= 100 ? 'bg-success' : (state.data.summary.overall_rev_achievement >= 80 ? 'bg-primary' : 'bg-warning')"
+                                     role="progressbar"
+                                     t-att-style="'width: ' + Math.min(state.data.summary.overall_rev_achievement, 100) + '%;'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Forecast Revenue -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Month-End Forecast</span>
+                                <span class="badge bg-warning-subtle text-warning p-2 rounded-circle"><i class="fa fa-rocket"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-dark">
+                                <t t-esc="formatCurrency(state.data.summary.total_forecast_revenue)"/>
+                            </h3>
+                            <small class="text-muted">Pace-based projected revenue</small>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Target Deals -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Target Deals</span>
+                                <span class="badge bg-secondary-subtle text-secondary p-2 rounded-circle"><i class="fa fa-flag"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-secondary">
+                                <t t-esc="state.data.summary.total_target_deals"/>
+                            </h3>
+                            <small class="text-muted">Planned target deal volume</small>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Won Deals -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Won Deals</span>
+                                <span class="badge bg-success-subtle text-success p-2 rounded-circle"><i class="fa fa-check-circle"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-success">
+                                <t t-esc="state.data.summary.total_won_deals"/>
+                            </h3>
+                            <small class="text-muted">Won CRM Opportunities</small>
+                        </div>
+                    </div>
+
+                    <!-- Card 7: Conversion Rate -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Conversion Rate</span>
+                                <span class="badge bg-info-subtle text-info p-2 rounded-circle"><i class="fa fa-filter"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-info">
+                                <t t-esc="formatPercent(state.data.summary.overall_conversion_rate)"/>
+                            </h3>
+                            <small class="text-muted">Won Deals / Opportunities</small>
+                        </div>
+                    </div>
+
+                    <!-- Card 8: Sales Representatives -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card kpi-card border-0 shadow-sm rounded p-3 h-100 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-semibold small text-uppercase">Salespeople</span>
+                                <span class="badge bg-primary-subtle text-primary p-2 rounded-circle"><i class="fa fa-users"></i></span>
+                            </div>
+                            <h3 class="fw-bold mb-1 text-primary">
+                                <t t-esc="state.data.summary.salespeople_count"/>
+                            </h3>
+                            <small class="text-muted">Active sales personnel tracked</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. MAIN CHARTS & RANKING LEADERBOARD -->
+                <div class="row g-3 mb-4">
+                    <!-- Left: Target vs Actual Chart -->
+                    <div class="col-12 col-lg-8">
+                        <div class="card border-0 shadow-sm rounded p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0 text-dark">
+                                    <i class="fa fa-bar-chart text-primary me-2"></i>Target vs Actual Revenue by Salesperson
+                                </h5>
+                                <span class="badge bg-light text-muted">Comparison Chart</span>
+                            </div>
+                            <div class="chart-container position-relative" style="height: 320px;">
+                                <canvas t-ref="targetActualChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: KPI Performance Alerts -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card border-0 shadow-sm rounded p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0 text-dark">
+                                    <i class="fa fa-bell text-warning me-2"></i>KPI Alerts &amp; Status
+                                </h5>
+                                <span class="badge bg-secondary-subtle text-secondary">
+                                    <t t-esc="state.data.alerts.length"/> Notifications
+                                </span>
+                            </div>
+
+                            <div class="alerts-list overflow-auto" style="max-height: 320px;">
+                                <t t-if="state.data.alerts.length == 0">
+                                    <div class="text-center py-4 text-muted">
+                                        <i class="fa fa-check-circle fs-2 text-success mb-2"></i>
+                                        <p class="mb-0">No active alerts for this period.</p>
+                                    </div>
+                                </t>
+                                <t t-foreach="state.data.alerts" t-as="alert" t-key="alert_index">
+                                    <div class="p-2 mb-2 rounded border-start border-4 d-flex align-items-center justify-content-between"
+                                         t-att-class="'bg-light border-' + alert.badge_class">
+                                        <div>
+                                            <div class="fw-bold small">
+                                                <t t-esc="alert.message"/>
+                                            </div>
+                                            <small class="text-muted">
+                                                Status: <span t-att-class="'badge bg-' + alert.badge_class"><t t-esc="alert.status"/></span>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SALES RANKING LEADERBOARD TABLE -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm rounded p-3 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-0 text-dark">
+                                        <i class="fa fa-trophy text-warning me-2"></i>Sales Performance Ranking
+                                    </h5>
+                                    <small class="text-muted">Automatic ranking ordered by revenue achievement and confirmed sales volume</small>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="text-center" style="width: 70px;">Rank</th>
+                                            <th>Salesperson</th>
+                                            <th class="text-end">Target Revenue</th>
+                                            <th class="text-end">Actual Revenue</th>
+                                            <th class="text-center">Achievement</th>
+                                            <th class="text-end">Month Forecast</th>
+                                            <th class="text-center">Deals (Won/Target)</th>
+                                            <th class="text-center">Conv Rate</th>
+                                            <th class="text-center">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="state.data.ranking.length == 0">
+                                            <tr>
+                                                <td colspan="9" class="text-center py-4 text-muted">
+                                                    No KPI records found for this period.
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="state.data.ranking" t-as="r" t-key="r.salesperson_id">
+                                            <tr role="button" t-on-click="() => this.openKpiRecord(r.salesperson_id)">
+                                                <td class="text-center fw-bold">
+                                                    <t t-if="r.rank == 1"><span class="badge bg-warning text-dark px-2 py-1 fs-6">🥇 1</span></t>
+                                                    <t t-elif="r.rank == 2"><span class="badge bg-secondary-subtle text-dark px-2 py-1 fs-6">🥈 2</span></t>
+                                                    <t t-elif="r.rank == 3"><span class="badge bg-warning-subtle text-dark px-2 py-1 fs-6">🥉 3</span></t>
+                                                    <t t-else=""><span class="badge bg-light text-muted px-2 py-1 fs-6"><t t-esc="r.rank"/></span></t>
+                                                </td>
+                                                <td class="fw-bold text-primary">
+                                                    <t t-esc="r.salesperson"/>
+                                                </td>
+                                                <td class="text-end fw-semibold">
+                                                    <t t-esc="formatCurrency(r.target_revenue)"/>
+                                                </td>
+                                                <td class="text-end fw-bold text-success">
+                                                    <t t-esc="formatCurrency(r.actual_revenue)"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span class="badge px-2 py-1"
+                                                          t-att-class="r.revenue_achievement >= 100 ? 'bg-success' : (r.revenue_achievement >= 80 ? 'bg-primary' : (r.revenue_achievement >= 50 ? 'bg-warning' : 'bg-danger'))">
+                                                        <t t-esc="formatPercent(r.revenue_achievement)"/>
+                                                    </span>
+                                                </td>
+                                                <td class="text-end text-muted">
+                                                    <t t-esc="formatCurrency(r.forecast_revenue)"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span class="fw-bold text-success"><t t-esc="r.won_deals"/></span> / <t t-esc="r.target_deals"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-esc="formatPercent(r.conversion_rate)"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="r.kpi_status == 'achieved'"><span class="badge bg-success">Achieved</span></t>
+                                                    <t t-elif="r.kpi_status == 'on_track'"><span class="badge bg-info">On Track</span></t>
+                                                    <t t-elif="r.kpi_status == 'warning'"><span class="badge bg-warning">Warning</span></t>
+                                                    <t t-elif="r.kpi_status == 'failed'"><span class="badge bg-danger">Failed</span></t>
+                                                    <t t-else=""><span class="badge bg-secondary">Draft</span></t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

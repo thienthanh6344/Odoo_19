@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_crm_analytics.CrmSalesDashboard">
+        <div class="o_crm_analytics_dashboard">
+            <!-- 1. HEADER SECTION -->
+            <div class="o_crm_dashboard_header">
+                <div class="o_crm_header_title">
+                    <h2>
+                        <i class="fa fa-line-chart text-primary"/> CRM SALES ANALYTICS
+                    </h2>
+                    <p>Bảng điều khiển phân tích doanh số và hiệu suất chuyển đổi CRM (Real-time Odoo OWL)</p>
+                </div>
+                <div class="o_crm_header_actions">
+                    <button class="btn btn-outline-success d-flex align-items-center gap-1" t-on-click="exportCSV">
+                        <i class="fa fa-file-excel-o"/> Export CSV
+                    </button>
+                    <button class="btn btn-outline-danger d-flex align-items-center gap-1" t-on-click="exportPDF">
+                        <i class="fa fa-file-pdf-o"/> Export PDF
+                    </button>
+                    <button class="btn btn-outline-secondary d-flex align-items-center gap-1" t-on-click="applyFilters">
+                        <i class="fa fa-refresh"/> Làm mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. FILTER BAR -->
+            <div class="o_crm_filter_card">
+                <div class="o_crm_filter_grid">
+                    <!-- Date From -->
+                    <div class="o_crm_filter_item">
+                        <label class="o_crm_filter_label">
+                            <i class="fa fa-calendar"/> Từ ngày (Date From)
+                        </label>
+                        <input type="date" class="o_crm_filter_input" 
+                               t-att-value="state.filters.date_from" 
+                               t-on-change="(ev) => this.onFilterChange('date_from', ev)"/>
+                    </div>
+
+                    <!-- Date To -->
+                    <div class="o_crm_filter_item">
+                        <label class="o_crm_filter_label">
+                            <i class="fa fa-calendar"/> Đến ngày (Date To)
+                        </label>
+                        <input type="date" class="o_crm_filter_input" 
+                               t-att-value="state.filters.date_to" 
+                               t-on-change="(ev) => this.onFilterChange('date_to', ev)"/>
+                    </div>
+
+                    <!-- Salesperson -->
+                    <div class="o_crm_filter_item">
+                        <label class="o_crm_filter_label">
+                            <i class="fa fa-user"/> Nhân viên (Salesperson)
+                        </label>
+                        <select class="o_crm_filter_select" 
+                                t-att-value="state.filters.salesperson_id" 
+                                t-on-change="(ev) => this.onFilterChange('salesperson_id', ev)">
+                            <option value="all">Tất cả nhân viên</option>
+                            <t t-foreach="state.filterOptions.salespersons" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id" t-esc="sp.name"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Event -->
+                    <div class="o_crm_filter_item">
+                        <label class="o_crm_filter_label">
+                            <i class="fa fa-bullhorn"/> Sự kiện (Event)
+                        </label>
+                        <select class="o_crm_filter_select" 
+                                t-att-value="state.filters.event" 
+                                t-on-change="(ev) => this.onFilterChange('event', ev)">
+                            <option value="all">Tất cả sự kiện</option>
+                            <t t-foreach="state.filterOptions.events" t-as="ev" t-key="ev">
+                                <option t-att-value="ev" t-esc="ev"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="o_crm_filter_item">
+                        <label class="o_crm_filter_label">
+                            <i class="fa fa-globe"/> Quốc gia (Country)
+                        </label>
+                        <select class="o_crm_filter_select" 
+                                t-att-value="state.filters.country_id" 
+                                t-on-change="(ev) => this.onFilterChange('country_id', ev)">
+                            <option value="all">Tất cả quốc gia</option>
+                            <t t-foreach="state.filterOptions.countries" t-as="c" t-key="c.id">
+                                <option t-att-value="c.id" t-esc="c.name"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Source -->
+                    <div class="o_crm_filter_item">
+                        <label class="o_crm_filter_label">
+                            <i class="fa fa-filter"/> Nguồn (Source)
+                        </label>
+                        <select class="o_crm_filter_select" 
+                                t-att-value="state.filters.source_id" 
+                                t-on-change="(ev) => this.onFilterChange('source_id', ev)">
+                            <option value="all">Tất cả nguồn</option>
+                            <t t-foreach="state.filterOptions.sources" t-as="src" t-key="src.id">
+                                <option t-att-value="src.id" t-esc="src.name"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="o_crm_filter_buttons">
+                        <button class="btn btn-primary d-flex align-items-center gap-1" t-on-click="applyFilters">
+                            <i class="fa fa-check"/> Áp dụng
+                        </button>
+                        <button class="btn btn-outline-secondary d-flex align-items-center gap-1" t-on-click="resetFilters">
+                            <i class="fa fa-undo"/> Đặt lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. WARNING ALERT BANNER -->
+            <t t-if="state.warning">
+                <div class="o_crm_alert o_crm_alert_warning">
+                    <i class="fa fa-exclamation-triangle fa-lg"/>
+                    <span t-esc="state.warning"/>
+                </div>
+            </t>
+
+            <!-- 4. LOADING STATE -->
+            <t t-if="state.loading">
+                <div class="o_crm_loading_state">
+                    <div class="o_crm_state_icon">
+                        <i class="fa fa-spinner"/>
+                    </div>
+                    <div class="o_crm_state_title">Đang tải dữ liệu...</div>
+                    <div class="o_crm_state_desc">Hệ thống đang truy xuất và tổng hợp dữ liệu CRM thời gian thực.</div>
+                </div>
+            </t>
+
+            <!-- 5. ERROR STATE -->
+            <t t-elif="state.error">
+                <div class="o_crm_error_state">
+                    <div class="o_crm_state_icon text-danger">
+                        <i class="fa fa-exclamation-circle"/>
+                    </div>
+                    <div class="o_crm_state_title text-danger">Không thể tải dữ liệu CRM. Vui lòng thử lại.</div>
+                    <div class="o_crm_state_desc" t-esc="state.error"/>
+                    <button class="btn btn-danger" t-on-click="loadInitialData">
+                        <i class="fa fa-refresh me-1"/> Thử lại
+                    </button>
+                </div>
+            </t>
+
+            <!-- 6. EMPTY STATE -->
+            <t t-elif="state.is_empty">
+                <div class="o_crm_empty_state">
+                    <div class="o_crm_state_icon">
+                        <i class="fa fa-folder-open-o"/>
+                    </div>
+                    <div class="o_crm_state_title">Không có dữ liệu phù hợp với bộ lọc.</div>
+                    <div class="o_crm_state_desc">Hãy điều chỉnh lại khoảng ngày, nhân viên hoặc các điều kiện lọc để xem kết quả.</div>
+                    <button class="btn btn-outline-primary" t-on-click="resetFilters">
+                        <i class="fa fa-undo me-1"/> Đặt lại bộ lọc
+                    </button>
+                </div>
+            </t>
+
+            <!-- 7. MAIN DASHBOARD CONTENT -->
+            <t t-else="">
+                <!-- KPI CARDS ROW -->
+                <div class="o_crm_kpi_row">
+                    <!-- Total Leads -->
+                    <div class="o_crm_kpi_card kpi_leads">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-users"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Total Leads</span>
+                            <span class="o_crm_kpi_val" t-esc="state.kpis.total_leads"/>
+                            <span class="o_crm_kpi_sub">Tổng leads tiếp nhận</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Deals -->
+                    <div class="o_crm_kpi_card kpi_deals">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-briefcase"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Total Deals</span>
+                            <span class="o_crm_kpi_val" t-esc="state.kpis.total_deals"/>
+                            <span class="o_crm_kpi_sub">Cơ hội bán hàng</span>
+                        </div>
+                    </div>
+
+                    <!-- Won -->
+                    <div class="o_crm_kpi_card kpi_won">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-check-circle"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Won</span>
+                            <span class="o_crm_kpi_val" t-esc="state.kpis.won"/>
+                            <span class="o_crm_kpi_sub">Deals thành công</span>
+                        </div>
+                    </div>
+
+                    <!-- Lost -->
+                    <div class="o_crm_kpi_card kpi_lost">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-times-circle"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Lost</span>
+                            <span class="o_crm_kpi_val" t-esc="state.kpis.lost"/>
+                            <span class="o_crm_kpi_sub">Deals thất bại</span>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Rate -->
+                    <div class="o_crm_kpi_card kpi_conv">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-percent"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Conversion Rate</span>
+                            <span class="o_crm_kpi_val"><t t-esc="state.kpis.conversion_rate"/>%</span>
+                            <span class="o_crm_kpi_sub">Won / Total Leads</span>
+                        </div>
+                    </div>
+
+                    <!-- Revenue -->
+                    <div class="o_crm_kpi_card kpi_rev">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-dollar"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Revenue</span>
+                            <span class="o_crm_kpi_val" t-att-title="state.kpis.revenue_full" t-esc="state.kpis.revenue_formatted"/>
+                            <span class="o_crm_kpi_sub" t-esc="state.kpis.revenue_full"/>
+                        </div>
+                    </div>
+
+                    <!-- Avg Deal Value -->
+                    <div class="o_crm_kpi_card kpi_avg">
+                        <div class="o_crm_kpi_icon">
+                            <i class="fa fa-diamond"/>
+                        </div>
+                        <div class="o_crm_kpi_body">
+                            <span class="o_crm_kpi_title">Avg Deal Value</span>
+                            <span class="o_crm_kpi_val" t-att-title="state.kpis.avg_deal_value_full" t-esc="state.kpis.avg_deal_value_formatted"/>
+                            <span class="o_crm_kpi_sub" t-esc="state.kpis.avg_deal_value_full"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS ROW 1: PERFORMANCE OVER TIME & DEALS BY STAGE -->
+                <div class="o_crm_charts_row">
+                    <div class="o_crm_chart_col_8">
+                        <div class="o_crm_chart_card">
+                            <div class="o_crm_chart_header">
+                                <div class="o_crm_chart_title">
+                                    <i class="fa fa-area-chart text-info"/> CRM Performance Over Time (Xu hướng theo ngày)
+                                </div>
+                            </div>
+                            <div class="o_crm_chart_container">
+                                <canvas t-ref="dailyChart"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="o_crm_chart_col_4">
+                        <div class="o_crm_chart_card">
+                            <div class="o_crm_chart_header">
+                                <div class="o_crm_chart_title">
+                                    <i class="fa fa-pie-chart text-primary"/> Deals by Stage (Giai đoạn)
+                                </div>
+                            </div>
+                            <div class="o_crm_chart_container">
+                                <canvas t-ref="stageChart"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS ROW 2: SALESPERSON, EVENT, SOURCE, COUNTRY -->
+                <div class="o_crm_charts_row">
+                    <!-- Salesperson -->
+                    <div class="o_crm_chart_col_3">
+                        <div class="o_crm_chart_card">
+                            <div class="o_crm_chart_header">
+                                <div class="o_crm_chart_title">
+                                    <i class="fa fa-id-card-o text-primary"/> Sales Performance
+                                </div>
+                            </div>
+                            <div class="o_crm_chart_container">
+                                <canvas t-ref="salespersonChart"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event -->
+                    <div class="o_crm_chart_col_3">
+                        <div class="o_crm_chart_card">
+                            <div class="o_crm_chart_header">
+                                <div class="o_crm_chart_title">
+                                    <i class="fa fa-calendar-check-o text-warning"/> CRM by Event
+                                </div>
+                            </div>
+                            <div class="o_crm_chart_container">
+                                <canvas t-ref="eventChart"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Source -->
+                    <div class="o_crm_chart_col_3">
+                        <div class="o_crm_chart_card">
+                            <div class="o_crm_chart_header">
+                                <div class="o_crm_chart_title">
+                                    <i class="fa fa-share-alt text-success"/> Leads by Source
+                                </div>
+                            </div>
+                            <div class="o_crm_chart_container">
+                                <canvas t-ref="sourceChart"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="o_crm_chart_col_3">
+                        <div class="o_crm_chart_card">
+                            <div class="o_crm_chart_header">
+                                <div class="o_crm_chart_title">
+                                    <i class="fa fa-globe text-info"/> Country Analysis
+                                </div>
+                            </div>
+                            <div class="o_crm_chart_container">
+                                <canvas t-ref="countryChart"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETAILED SUMMARY TABLE -->
+                <div class="o_crm_table_card">
+                    <div class="o_crm_table_header">
+                        <div class="o_crm_table_title">
+                            <i class="fa fa-table text-primary"/> CRM Sales Summary (Bảng dữ liệu chi tiết)
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-sm btn-outline-success" t-on-click="exportCSV">
+                                <i class="fa fa-download me-1"/> Tải CSV
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" t-on-click="exportPDF">
+                                <i class="fa fa-file-pdf-o me-1"/> Tải PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="o_crm_table_container">
+                        <table class="o_crm_summary_table">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Nhân viên</th>
+                                    <th>Sự kiện</th>
+                                    <th>Quốc gia</th>
+                                    <th>Nguồn (Source)</th>
+                                    <th>Giai đoạn</th>
+                                    <th class="num_col">Leads</th>
+                                    <th class="num_col">Deals</th>
+                                    <th class="num_col">Won</th>
+                                    <th class="num_col">Lost</th>
+                                    <th class="num_col">Doanh thu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="paginatedSummary" t-as="row" t-key="row_index">
+                                    <tr>
+                                        <td t-esc="row.date"/>
+                                        <td t-esc="row.salesperson"/>
+                                        <td>
+                                            <span class="badge bg-light text-dark border" t-esc="row.event"/>
+                                        </td>
+                                        <td t-esc="row.country"/>
+                                        <td>
+                                            <span class="badge bg-secondary" t-esc="row.source"/>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info text-white" t-esc="row.stage"/>
+                                        </td>
+                                        <td class="num_col" t-esc="row.leads"/>
+                                        <td class="num_col" t-esc="row.deals"/>
+                                        <td class="num_col font-weight-bold text-success" t-esc="row.won"/>
+                                        <td class="num_col text-danger" t-esc="row.lost"/>
+                                        <td class="num_col font-weight-bold text-primary" t-esc="row.revenue_formatted"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- PAGINATION CONTROLS -->
+                    <div class="o_crm_pagination">
+                        <div>
+                            Hiển thị trang <strong t-esc="state.pagination.currentPage"/> / <strong t-esc="totalPages"/> 
+                            (Tổng cộng <t t-esc="state.summaryData.length"/> dòng dữ liệu)
+                        </div>
+                        <div class="o_crm_pagination_buttons">
+                            <button class="btn btn-sm btn-outline-secondary" 
+                                    t-att-disabled="state.pagination.currentPage &lt;= 1" 
+                                    t-on-click="prevPage">
+                                <i class="fa fa-chevron-left"/> Trước
+                            </button>
+                            <span class="px-2 font-weight-bold" t-esc="state.pagination.currentPage"/>
+                            <button class="btn btn-sm btn-outline-secondary" 
+                                    t-att-disabled="state.pagination.currentPage &gt;= totalPages" 
+                                    t-on-click="nextPage">
+                                Sau <i class="fa fa-chevron-right"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

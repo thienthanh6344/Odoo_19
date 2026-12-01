@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_project_heatmap_user,sgt.project.heatmap.user,model_sgt_project_heatmap,base.group_user,1,1,1,0
+access_sgt_project_heatmap_manager,sgt.project.heatmap.manager,model_sgt_project_heatmap,group_project_heatmap_manager,1,1,1,1
+access_sgt_project_attribute_user,sgt.project.attribute.user,model_sgt_project_attribute,base.group_user,1,1,1,0
+access_sgt_project_attribute_manager,sgt.project.attribute.manager,model_sgt_project_attribute,group_project_heatmap_manager,1,1,1,1
+access_sgt_project_attribute_value_user,sgt.project.attribute.value.user,model_sgt_project_attribute_value,base.group_user,1,1,1,1
+access_sgt_project_attribute_value_manager,sgt.project.attribute.value.manager,model_sgt_project_attribute_value,group_project_heatmap_manager,1,1,1,1
+access_sgt_project_heatmap_point_user,sgt.project.heatmap.point.user,model_sgt_project_heatmap_point,base.group_user,1,1,1,1
+access_sgt_project_heatmap_point_manager,sgt.project.heatmap.point.manager,model_sgt_project_heatmap_point,group_project_heatmap_manager,1,1,1,1

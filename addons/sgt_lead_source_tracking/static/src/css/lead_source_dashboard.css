@@ -1,0 +1,219 @@
+/* Lead Source Analytics Dashboard Styles */
+.o_lead_source_dashboard {
+    background-color: #f8fafc;
+    height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding: 1.5rem 1.5rem 6rem 1.5rem;
+    font-family: inherit;
+    color: #1e293b;
+    scroll-behavior: smooth;
+}
+
+/* Ensure Odoo Action Manager and wrapper allow vertical scroll */
+.o_action:has(.o_lead_source_dashboard),
+.o_action_manager:has(.o_lead_source_dashboard) {
+    overflow: hidden !important;
+    height: 100% !important;
+}
+
+.o_action .o_content.o_lead_source_dashboard {
+    overflow-y: auto !important;
+    height: 100% !important;
+    display: block !important;
+}
+
+/* Header & Filter Card */
+.o_lead_source_dashboard .filter-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.o_lead_source_dashboard .dashboard-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_lead_source_dashboard .quick-filter-btn {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.375rem;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+}
+
+.o_lead_source_dashboard .quick-filter-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.o_lead_source_dashboard .quick-filter-btn.active {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+
+/* Dashboard Tabs Navigation */
+.o_lead_source_dashboard .dashboard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.75rem;
+}
+
+.o_lead_source_dashboard .dash-tab-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #64748b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.o_lead_source_dashboard .dash-tab-btn:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.o_lead_source_dashboard .dash-tab-btn.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+    box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+}
+
+/* KPI Cards */
+.o_lead_source_dashboard .kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    height: 100%;
+}
+
+.o_lead_source_dashboard .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.o_lead_source_dashboard .kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.o_lead_source_dashboard .kpi-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.o_lead_source_dashboard .kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.o_lead_source_dashboard .kpi-subtitle {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+}
+
+/* Charts & Cards */
+.o_lead_source_dashboard .chart-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.o_lead_source_dashboard .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.o_lead_source_dashboard .chart-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.o_lead_source_dashboard .chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* Tables Card */
+.o_lead_source_dashboard .table-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Lead Funnel Styling */
+.o_lead_source_dashboard .funnel-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.o_lead_source_dashboard .funnel-step {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+/* Utility Badges */
+.bg-amber {
+    background-color: #fef3c7 !important;
+}
+
+.text-purple {
+    color: #7c3aed !important;
+}
+
+.text-emerald {
+    color: #059669 !important;
+}

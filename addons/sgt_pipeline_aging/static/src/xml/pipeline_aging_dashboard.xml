@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_pipeline_aging.PipelineAgingDashboard">
+        <div class="o_action o_view_controller">
+            <div class="o_content o_pipeline_aging_dashboard">
+                <!-- Header & Controls -->
+                <div class="pa-header-bar">
+                    <div class="pa-title">
+                        <i class="fa fa-clock-o text-danger"/>
+                        <span>Sales Pipeline Aging Dashboard</span>
+                    </div>
+
+                    <div class="pa-filter-bar">
+                        <!-- Stage Filter -->
+                        <select class="pa-select" t-on-change="onFilterStageChange">
+                            <option value="">All Stages</option>
+                            <t t-foreach="state.filter_options.stages" t-as="stg" t-key="stg.id">
+                                <option t-att-value="stg.id" t-esc="stg.name"/>
+                            </t>
+                        </select>
+
+                        <!-- Salesperson Filter -->
+                        <select class="pa-select" t-on-change="onFilterSalespersonChange">
+                            <option value="">All Sales Reps</option>
+                            <t t-foreach="state.filter_options.salespeople" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id" t-esc="sp.name"/>
+                            </t>
+                        </select>
+
+                        <!-- Team Filter -->
+                        <select class="pa-select" t-on-change="onFilterTeamChange">
+                            <option value="">All Teams</option>
+                            <t t-foreach="state.filter_options.teams" t-as="team" t-key="team.id">
+                                <option t-att-value="team.id" t-esc="team.name"/>
+                            </t>
+                        </select>
+
+                        <button class="btn btn-outline-secondary btn-sm" t-on-click="onRefreshClick" title="Refresh">
+                            <i class="fa fa-refresh me-1"/> Refresh
+                        </button>
+
+                        <button class="btn btn-outline-danger btn-sm" t-on-click="onRunEscalationCron" title="Trigger Daily Check and Alerts">
+                            <i class="fa fa-bell me-1"/> Check &amp; Dispatch Alerts
+                        </button>
+
+                        <button class="btn btn-primary btn-sm" t-on-click="onGenerateDemoClick" title="Generate Demo Deals with Aging Profiles">
+                            <i class="fa fa-magic me-1"/> Generate Demo Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <t t-if="state.isLoading">
+                    <div class="text-center py-5">
+                        <i class="fa fa-circle-o-notch fa-spin fa-3x text-muted mb-3"/>
+                        <p class="text-muted">Loading pipeline aging data &amp; SLA calculations...</p>
+                    </div>
+                </t>
+
+                <!-- Main Content -->
+                <t t-else="">
+                    <!-- 1. KPI Cards Grid -->
+                    <div class="pa-kpi-grid">
+                        <!-- Total Active Deals -->
+                        <div class="pa-kpi-card kpi-blue">
+                            <div class="pa-kpi-label">
+                                <span>Active Pipeline Deals</span>
+                                <i class="fa fa-suitcase text-primary"/>
+                            </div>
+                            <div class="pa-kpi-value" t-esc="state.kpi.total_deals || 0"/>
+                            <div class="pa-kpi-sub">Total open deals under management</div>
+                        </div>
+
+                        <!-- Overdue Deals Count -->
+                        <div class="pa-kpi-card kpi-rose">
+                            <div class="pa-kpi-label">
+                                <span>Overdue Deals (SLA Exceeded)</span>
+                                <i class="fa fa-exclamation-triangle text-danger"/>
+                            </div>
+                            <div class="pa-kpi-value text-danger" t-esc="state.kpi.overdue_count || 0"/>
+                            <div class="pa-kpi-sub">Deals exceeding stage time limit</div>
+                        </div>
+
+                        <!-- Revenue At Risk -->
+                        <div class="pa-kpi-card kpi-amber">
+                            <div class="pa-kpi-label">
+                                <span>Revenue at Stagnation Risk</span>
+                                <i class="fa fa-usd text-warning"/>
+                            </div>
+                            <div class="pa-kpi-value text-warning">
+                                <t t-esc="(state.kpi.overdue_revenue || 0).toLocaleString()"/> <t t-esc="state.kpi.currency_symbol || '₫'"/>
+                            </div>
+                            <div class="pa-kpi-sub">Value locked in overdue opportunities</div>
+                        </div>
+
+                        <!-- Average Pipeline Age -->
+                        <div class="pa-kpi-card kpi-indigo">
+                            <div class="pa-kpi-label">
+                                <span>Avg Time in Stage</span>
+                                <i class="fa fa-hourglass-half text-indigo"/>
+                            </div>
+                            <div class="pa-kpi-value">
+                                <t t-esc="state.kpi.avg_age || 0"/> <span style="font-size: 1rem; font-weight: normal;">days</span>
+                            </div>
+                            <div class="pa-kpi-sub">Across all active opportunities</div>
+                        </div>
+
+                        <!-- Stagnant Deal Rate -->
+                        <div class="pa-kpi-card kpi-purple">
+                            <div class="pa-kpi-label">
+                                <span>Pipeline Stagnation Rate</span>
+                                <i class="fa fa-percent text-purple"/>
+                            </div>
+                            <div class="pa-kpi-value">
+                                <t t-esc="state.kpi.stagnant_rate || 0"/>%
+                            </div>
+                            <div class="pa-kpi-sub">Proportion of overdue pipeline deals</div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Most Severe Stagnant Deal Alert Banner -->
+                    <div class="pa-alert-banner" t-if="state.kpi.longest_deal">
+                        <div class="pa-alert-info">
+                            <i class="fa fa-fire pa-alert-icon"/>
+                            <div>
+                                <h5 class="pa-alert-title">
+                                    Longest Stagnant Deal: <t t-esc="state.kpi.longest_deal.name"/> (<t t-esc="state.kpi.longest_deal.days"/> days in <t t-esc="state.kpi.longest_deal.stage"/>)
+                                </h5>
+                                <p class="pa-alert-desc">
+                                    Overdue by <strong><t t-esc="state.kpi.longest_deal.days_overdue"/> days</strong> beyond SLA (<t t-esc="state.kpi.longest_deal.max_days"/> days limit). Expected revenue: <strong><t t-esc="(state.kpi.longest_deal.revenue || 0).toLocaleString()"/> <t t-esc="state.kpi.currency_symbol"/></strong> | Owner: <strong><t t-esc="state.kpi.longest_deal.owner"/></strong>.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-danger btn-sm bg-white" t-on-click="() => this.openDeal(state.kpi.longest_deal.id)">
+                                <i class="fa fa-external-link me-1"/> Open Deal
+                            </button>
+                            <button class="btn btn-danger btn-sm" t-on-click="() => this.sendEscalationAlert(state.kpi.longest_deal.id)">
+                                <i class="fa fa-bell me-1"/> Dispatch Alert
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Charts Grid -->
+                    <div class="pa-charts-grid">
+                        <!-- Chart 1: Average Stage Aging & Overdue Count -->
+                        <div class="pa-chart-card">
+                            <div class="pa-section-title">
+                                <i class="fa fa-bar-chart text-primary"/>
+                                <span>Average Age &amp; Overdue Deals by Stage</span>
+                            </div>
+                            <div class="pa-chart-container">
+                                <canvas t-ref="chartStage"/>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Aging Bracket Distribution -->
+                        <div class="pa-chart-card">
+                            <div class="pa-section-title">
+                                <i class="fa fa-pie-chart text-danger"/>
+                                <span>Pipeline Aging Tiers (0-7d, 8-14d, 15-30d, 30+d)</span>
+                            </div>
+                            <div class="pa-chart-container">
+                                <canvas t-ref="chartBracket"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Salesperson Overdue Chart -->
+                    <div class="pa-chart-card mb-4" t-if="state.chartsData.salespeople and state.chartsData.salespeople.labels.length &gt; 0">
+                        <div class="pa-section-title">
+                            <i class="fa fa-users text-primary"/>
+                            <span>Overdue Deals by Salesperson</span>
+                        </div>
+                        <div class="pa-chart-container" style="height: 220px;">
+                            <canvas t-ref="chartSalesperson"/>
+                        </div>
+                    </div>
+
+                    <!-- 5. Urgent Stagnant Deals Action Table -->
+                    <div class="pa-table-card">
+                        <div class="pa-section-title d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fa fa-list-alt text-danger"/>
+                                <span>Deals Exceeding Stage SLA (Immediate Action Required)</span>
+                            </div>
+                            <span class="badge bg-danger">
+                                <t t-esc="state.overdue_table.length"/> Stagnant Opportunities
+                            </span>
+                        </div>
+                        <div class="pa-table-responsive">
+                            <table class="pa-table">
+                                <thead>
+                                    <tr>
+                                        <th>Opportunity / Deal</th>
+                                        <th>Customer</th>
+                                        <th>Current Stage</th>
+                                        <th>Days in Stage</th>
+                                        <th>SLA Limit</th>
+                                        <th>Days Overdue</th>
+                                        <th>Expected Revenue</th>
+                                        <th>Owner</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="!state.overdue_table.length">
+                                        <tr>
+                                            <td colspan="9" class="text-center py-4 text-success fw-bold">
+                                                <i class="fa fa-check-circle me-1"/> All pipeline deals are currently on track within stage SLA thresholds!
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="state.overdue_table" t-as="deal" t-key="deal.id">
+                                        <tr>
+                                            <td>
+                                                <a href="#" class="fw-bold text-decoration-none text-dark" t-on-click.prevent="() => this.openDeal(deal.id)">
+                                                    <t t-esc="deal.name"/>
+                                                </a>
+                                                <div class="text-muted small">Entered: <t t-esc="deal.entered_date"/></div>
+                                            </td>
+                                            <td>
+                                                <t t-esc="deal.customer"/>
+                                            </td>
+                                            <td>
+                                                <span class="badge text-bg-secondary"><t t-esc="deal.stage"/></span>
+                                            </td>
+                                            <td>
+                                                <span class="fw-bold text-danger"><t t-esc="deal.age_days"/> days</span>
+                                            </td>
+                                            <td>
+                                                <span class="text-muted"><t t-esc="deal.max_days"/> days</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold">
+                                                    +<t t-esc="deal.days_overdue"/> days
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="fw-bold text-success">
+                                                    <t t-esc="(deal.expected_revenue || 0).toLocaleString()"/> <t t-esc="deal.currency_symbol"/>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <t t-esc="deal.owner"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group btn-group-sm">
+                                                    <button class="btn btn-outline-secondary" t-on-click="() => this.openDeal(deal.id)" title="Open Deal">
+                                                        <i class="fa fa-external-link"/>
+                                                    </button>
+                                                    <button class="btn btn-outline-danger" t-on-click="() => this.sendEscalationAlert(deal.id)" title="Send Overdue Alert">
+                                                        <i class="fa fa-bell"/>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

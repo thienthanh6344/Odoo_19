@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.KpiCard">
+        <div class="sgt-kpi-card" t-att-class="props.card.bg_class" t-on-click="onCardClick" role="button" tabindex="0">
+            <div class="sgt-kpi-top">
+                <span class="sgt-kpi-label" t-esc="props.card.label"/>
+                <div class="sgt-kpi-icon-wrap">
+                    <i t-attf-class="fa {{props.card.icon}}"/>
+                </div>
+            </div>
+            <div class="sgt-kpi-val">
+                <t t-if="props.card.bg_class == 'kpi-teal'">
+                    <t t-esc="props.card.value"/>%
+                </t>
+                <t t-else="">
+                    <t t-esc="props.card.value"/>
+                </t>
+            </div>
+            <div class="sgt-kpi-footer">
+                <t t-if="props.card.change_percent !== undefined">
+                    <span t-attf-class="sgt-trend-pill sgt-trend-{{props.card.direction}}">
+                        <t t-if="props.card.direction == 'up'">
+                            <i class="fa fa-arrow-up"/> +<t t-esc="props.card.change_percent"/>%
+                        </t>
+                        <t t-elif="props.card.direction == 'down'">
+                            <i class="fa fa-arrow-down"/> -<t t-esc="props.card.change_percent"/>%
+                        </t>
+                        <t t-else="">
+                            <i class="fa fa-minus"/> 0%
+                        </t>
+                    </span>
+                    <span class="text-muted ms-1">vs prev period</span>
+                </t>
+                <t t-else="">
+                    <span class="sgt-trend-pill sgt-trend-neutral">
+                        <i class="fa fa-check"/> Active
+                    </span>
+                </t>
+
+                <t t-if="props.card.drill_model">
+                    <span class="sgt-drill-hint">
+                        View <i class="fa fa-angle-right"/>
+                    </span>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

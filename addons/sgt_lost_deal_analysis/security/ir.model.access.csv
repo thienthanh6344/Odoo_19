@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_competitor_user,access.crm.competitor.user,model_crm_competitor,group_lost_deal_user,1,0,0,0
+access_crm_competitor_mgr,access.crm.competitor.mgr,model_crm_competitor,group_lost_deal_manager,1,1,1,1
+access_sgt_lost_deal_report_user,access.sgt.lost.deal.report.user,model_sgt_lost_deal_report,group_lost_deal_user,1,0,0,0
+access_sgt_lost_deal_report_mgr,access.sgt.lost.deal.report.mgr,model_sgt_lost_deal_report,group_lost_deal_manager,1,0,0,0

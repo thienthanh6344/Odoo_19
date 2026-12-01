@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: SGT Social CRM Deal API
+  description: REST API for receiving Facebook and TikTok customer interactions and creating CRM Deals in Odoo.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8070
+    description: Odoo 1 Instance
+paths:
+  /social_deal/create:
+    options:
+      summary: CORS preflight check
+      responses:
+        "204":
+          description: Preflight headers accepted
+    post:
+      summary: Create CRM Deal from Social Platform (Facebook / TikTok)
+      security:
+        - ApiKeyAuth: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - platform
+              properties:
+                platform:
+                  type: string
+                  enum: [facebook, tiktok, other]
+                  description: Social network source
+                  example: facebook
+                profile_name:
+                  type: string
+                  description: Customer social profile name or handle
+                  example: "Nguyễn Văn An"
+                profile_url:
+                  type: string
+                  description: Direct link to user profile
+                  example: "https://facebook.com/nguyenvanan.profile"
+                post_url:
+                  type: string
+                  description: Direct link to post or ad where customer interacted
+                  example: "https://facebook.com/sgtedu/posts/100200300"
+                page_url:
+                  type: string
+                  description: URL of company Fanpage or TikTok channel
+                  example: "https://facebook.com/sgtedu"
+                post_text:
+                  type: string
+                  description: Content of comment or private message
+                  example: "Em muốn đăng ký khóa học Odoo nâng cao, tư vấn giúp em!"
+                name:
+                  type: string
+                  description: Deal Name (optional, defaults to '{Platform} Deal - {Profile Name}')
+                  example: "Deal Facebook - Khóa học Odoo 2026"
+                phone:
+                  type: string
+                  description: Customer phone number
+                  example: "0987654321"
+                email:
+                  type: string
+                  description: Customer email address
+                  example: "an.nguyen@example.com"
+                expected_revenue:
+                  type: number
+                  description: Expected deal revenue in currency
+                  example: 18000000.0
+                notes:
+                  type: string
+                  description: Internal notes or extra details
+                  example: "Khách hỏi qua tin nhắn Messenger tối qua"
+                event:
+                  type: string
+                  description: Associated Event name
+                  example: "Odoo Developer Summit"
+                event_location:
+                  type: string
+                  description: Associated Event Location
+                  example: "Hanoi"
+      responses:
+        "201":
+          description: Deal created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  lead_id:
+                    type: integer
+                    example: 52
+                  deal_name:
+                    type: string
+                    example: "Deal Facebook - Khóa học Odoo 2026"
+                  x_deal_id:
+                    type: string
+                    example: "NL52"
+                  partner_id:
+                    type: integer
+                    example: 18
+                  partner_name:
+                    type: string
+                    example: "Nguyễn Văn An"
+                  social_platform:
+                    type: string
+                    example: "facebook"
+                  remote_deal_id:
+                    type: integer
+                    example: 28
+                  deal_sync_state:
+                    type: string
+                    example: "success"
+                  message:
+                    type: string
+                    example: "Social CRM Deal created successfully"
+        "400":
+          description: Bad Request (Invalid JSON)
+        "401":
+          description: Unauthorized (Invalid or missing API Key)
+        "500":
+          description: Internal Server Error
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    BearerAuth:
+      type: http
+      scheme: bearer

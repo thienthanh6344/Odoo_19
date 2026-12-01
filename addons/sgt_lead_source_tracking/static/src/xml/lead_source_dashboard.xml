@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_lead_source_tracking.LeadSourceDashboard">
+        <div class="o_action o_view_controller">
+            <div class="o_content o_lead_source_dashboard">
+                <!-- HEADER & ACTIONS -->
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom flex-wrap gap-2">
+                <div>
+                    <h2 class="dashboard-title m-0">
+                        <i class="fa fa-bullseye text-primary"></i>
+                        <span>Lead Source Performance &amp; Attribution</span>
+                    </h2>
+                    <p class="text-muted small m-0 mt-1">
+                        Advanced Multi-Channel Attribution, Performance Scoring, Ranking, MoM Trends, Funnel, Budget &amp; Recommendations
+                    </p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-outline-success btn-sm d-flex align-items-center gap-1 shadow-sm" t-on-click="onExportCSV" title="Export Current Analytics to CSV">
+                        <i class="fa fa-download"></i>
+                        <span>Export CSV</span>
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1 shadow-sm" t-on-click="onGenerateDemoData" title="Load Standard Benchmark Data">
+                        <i class="fa fa-magic"></i>
+                        <span>Generate Demo Data</span>
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1 shadow-sm" t-on-click="onRefresh">
+                        <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 shadow-sm" t-on-click="onResetFilters">
+                        <i class="fa fa-undo"></i>
+                        <span>Reset Filters</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FILTER CARD -->
+            <div class="filter-card">
+                <!-- Quick Date Presets -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3 pb-2 border-bottom">
+                    <span class="text-muted small fw-bold me-2"><i class="fa fa-calendar me-1"></i>Presets:</span>
+                    <button class="quick-filter-btn" t-att-class="{'active': state.activePreset === 'this_month'}" t-on-click="() => this.setPreset('this_month')">This Month</button>
+                    <button class="quick-filter-btn" t-att-class="{'active': state.activePreset === 'last_month'}" t-on-click="() => this.setPreset('last_month')">Last Month</button>
+                    <button class="quick-filter-btn" t-att-class="{'active': state.activePreset === 'this_quarter'}" t-on-click="() => this.setPreset('this_quarter')">This Quarter</button>
+                    <button class="quick-filter-btn" t-att-class="{'active': state.activePreset === 'this_year'}" t-on-click="() => this.setPreset('this_year')">This Year</button>
+                    <button class="quick-filter-btn" t-att-class="{'active': state.activePreset === 'all_time'}" t-on-click="() => this.setPreset('all_time')">All Time</button>
+                </div>
+
+                <!-- Detailed Filter Row -->
+                <div class="row g-3">
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label small text-muted fw-semibold">Date From</label>
+                        <input type="date" class="form-control form-control-sm" t-model="state.filters.date_from" t-on-change="onFilterChange"/>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label small text-muted fw-semibold">Date To</label>
+                        <input type="date" class="form-control form-control-sm" t-model="state.filters.date_to" t-on-change="onFilterChange"/>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label small text-muted fw-semibold">Lead Source</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.source_id" t-on-change="onFilterChange">
+                            <option value="all">All Sources</option>
+                            <t t-foreach="state.filter_options.sources" t-as="src" t-key="src.id">
+                                <option t-att-value="src.id"><t t-esc="src.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label small text-muted fw-semibold">Campaign</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.campaign_id" t-on-change="onFilterChange">
+                            <option value="all">All Campaigns</option>
+                            <t t-foreach="state.filter_options.campaigns" t-as="cmp" t-key="cmp.id">
+                                <option t-att-value="cmp.id"><t t-esc="cmp.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label small text-muted fw-semibold">Salesperson</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.user_id" t-on-change="onFilterChange">
+                            <option value="all">All Salespeople</option>
+                            <t t-foreach="state.filter_options.salespeople" t-as="sp" t-key="sp.id">
+                                <option t-att-value="sp.id"><t t-esc="sp.name"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-md-2 col-sm-6">
+                        <label class="form-label small text-muted fw-semibold">Rank Dimension</label>
+                        <select class="form-select form-select-sm" t-model="state.filters.order_by" t-on-change="onFilterChange">
+                            <option value="performance_score">Performance Score</option>
+                            <option value="revenue">Revenue</option>
+                            <option value="won_deals">Won Deals</option>
+                            <option value="conversion_rate">Conversion Rate</option>
+                            <option value="roi">ROI (%)</option>
+                            <option value="cac">Lowest CAC</option>
+                            <option value="total_leads">Total Leads</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 KPI CARDS GRID -->
+            <div class="row g-3 mb-4">
+                <!-- 1. Total Leads -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4 border-primary">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Total Leads</div>
+                            <div class="kpi-icon bg-primary bg-opacity-10 text-primary">
+                                <i class="fa fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value text-primary"><t t-esc="formatNumber(state.kpi.total_leads)"/></div>
+                        <div class="kpi-subtitle">Across selected sources</div>
+                    </div>
+                </div>
+
+                <!-- 2. Won Deals -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4 border-success">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Won Deals</div>
+                            <div class="kpi-icon bg-success bg-opacity-10 text-success">
+                                <i class="fa fa-trophy"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value text-success"><t t-esc="formatNumber(state.kpi.won_deals)"/></div>
+                        <div class="kpi-subtitle">Successfully closed</div>
+                    </div>
+                </div>
+
+                <!-- 3. Conversion Rate -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4 border-info">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Conversion Rate</div>
+                            <div class="kpi-icon bg-info bg-opacity-10 text-info">
+                                <i class="fa fa-percent"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value text-info"><t t-esc="state.kpi.conversion_rate"/>%</div>
+                        <div class="kpi-subtitle">Won Deals / Total Leads</div>
+                    </div>
+                </div>
+
+                <!-- 4. Revenue -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4" style="border-left-color: #059669 !important;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Attributed Revenue</div>
+                            <div class="kpi-icon bg-opacity-10" style="background-color: #d1fae5; color: #059669;">
+                                <i class="fa fa-money"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value" style="color: #059669;"><t t-esc="formatCurrency(state.kpi.total_revenue)"/></div>
+                        <div class="kpi-subtitle">Closed won orders</div>
+                    </div>
+                </div>
+
+                <!-- 5. Campaign Cost -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4 border-warning">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Marketing Cost</div>
+                            <div class="kpi-icon bg-warning bg-opacity-10 text-warning">
+                                <i class="fa fa-credit-card"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value text-warning"><t t-esc="formatCurrency(state.kpi.total_cost)"/></div>
+                        <div class="kpi-subtitle">Counted once per campaign</div>
+                    </div>
+                </div>
+
+                <!-- 6. CAC -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4 border-danger">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Customer Acq. Cost (CAC)</div>
+                            <div class="kpi-icon bg-danger bg-opacity-10 text-danger">
+                                <i class="fa fa-user-plus"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value text-danger"><t t-esc="formatCurrency(state.kpi.cac)"/></div>
+                        <div class="kpi-subtitle">Cost per Won Deal</div>
+                    </div>
+                </div>
+
+                <!-- 7. ROI -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4" t-attf-style="border-left-color: #{state.kpi.roi >= 0 ? '#10b981' : '#ef4444'} !important;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Return on Investment (ROI)</div>
+                            <div class="kpi-icon bg-opacity-10" t-attf-style="background-color: #{state.kpi.roi >= 0 ? '#d1fae5' : '#fee2e2'}; color: #{state.kpi.roi >= 0 ? '#10b981' : '#ef4444'};">
+                                <i class="fa fa-line-chart"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value" t-attf-style="color: #{state.kpi.roi >= 0 ? '#10b981' : '#ef4444'};"><t t-esc="state.kpi.roi"/>%</div>
+                        <div class="kpi-subtitle">(Revenue - Cost) / Cost</div>
+                    </div>
+                </div>
+
+                <!-- 8. Performance Score (NEW) -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="kpi-card border-start border-4" style="border-left-color: #8b5cf6 !important;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="kpi-title">Performance Score</div>
+                            <div class="kpi-icon bg-opacity-10" style="background-color: #ede9fe; color: #8b5cf6;">
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <div class="kpi-value" style="color: #7c3aed;"><t t-esc="state.kpi.performance_score"/> / 100</div>
+                            <span t-attf-class="badge #{state.kpi.performance_rating === 'excellent' ? 'bg-success' : (state.kpi.performance_rating === 'good' ? 'bg-info' : (state.kpi.performance_rating === 'average' ? 'bg-warning text-dark' : 'bg-danger'))}">
+                                <t t-esc="state.kpi.performance_rating_label"/>
+                            </span>
+                        </div>
+                        <div class="kpi-subtitle">Weighted Conversion, Rev, ROI, CAC</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD TABS NAVIGATION -->
+            <div class="dashboard-tabs mb-4">
+                <button class="dash-tab-btn" t-att-class="{'active': state.activeTab === 'charts'}" t-on-click="() => this.setTab('charts')">
+                    <i class="fa fa-pie-chart me-1"></i>Visual Charts
+                </button>
+                <button class="dash-tab-btn" t-att-class="{'active': state.activeTab === 'ranking'}" t-on-click="() => this.setTab('ranking')">
+                    <i class="fa fa-list-ol me-1"></i>Source Ranking (#1 - #7)
+                </button>
+                <button class="dash-tab-btn" t-att-class="{'active': state.activeTab === 'funnel'}" t-on-click="() => this.setTab('funnel')">
+                    <i class="fa fa-filter me-1"></i>Lead Funnel
+                </button>
+                <button class="dash-tab-btn" t-att-class="{'active': state.activeTab === 'comparison'}" t-on-click="() => this.setTab('comparison')">
+                    <i class="fa fa-exchange me-1"></i>Month-to-Month
+                </button>
+                <button class="dash-tab-btn position-relative" t-att-class="{'active': state.activeTab === 'recommendations'}" t-on-click="() => this.setTab('recommendations')">
+                    <i class="fa fa-lightbulb-o me-1"></i>Insights &amp; Alerts
+                    <span t-if="state.alerts.length > 0" class="badge rounded-pill bg-danger ms-1"><t t-esc="state.alerts.length"/></span>
+                </button>
+                <button class="dash-tab-btn" t-att-class="{'active': state.activeTab === 'goals'}" t-on-click="() => this.setTab('goals')">
+                    <i class="fa fa-bullseye me-1"></i>Budgets &amp; Goals
+                </button>
+                <button class="dash-tab-btn" t-att-class="{'active': state.activeTab === 'drilldown'}" t-on-click="() => this.setTab('drilldown')">
+                    <i class="fa fa-sitemap me-1"></i>Interactive Drill-Down
+                </button>
+            </div>
+
+            <!-- TAB 1: VISUAL CHARTS -->
+            <div t-if="state.activeTab === 'charts'">
+                <div class="row">
+                    <!-- Chart 1: Leads by Source -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title"><i class="fa fa-bar-chart text-primary me-2"></i>Chart 1: Leads by Source</h5>
+                                <span class="badge bg-light text-dark border">Lead Volume</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="chart1Ref"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Won Deals by Source -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title"><i class="fa fa-trophy text-success me-2"></i>Chart 2: Won Deals by Source</h5>
+                                <span class="badge bg-light text-dark border">Success Count</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="chart2Ref"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Revenue by Source -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title"><i class="fa fa-money text-success me-2"></i>Chart 3: Revenue by Source</h5>
+                                <span class="badge bg-light text-dark border">Financial Impact</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="chart3Ref"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Conversion Rate by Source -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title"><i class="fa fa-percent text-info me-2"></i>Chart 4: Conversion Rate by Source</h5>
+                                <span class="badge bg-light text-dark border">Efficiency (%)</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="chart4Ref"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 5: Cost vs Revenue -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title"><i class="fa fa-balance-scale text-warning me-2"></i>Chart 5: Cost vs Revenue</h5>
+                                <span class="badge bg-light text-dark border">Financial Comparison</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="chart5Ref"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 6: ROI by Campaign -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h5 class="chart-title"><i class="fa fa-line-chart text-primary me-2"></i>Chart 6: ROI by Campaign</h5>
+                                <span class="badge bg-light text-dark border">Ranked ROI (%)</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="chart6Ref"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SOURCE RANKING & SCORING (Section 10, 11) -->
+            <div t-if="state.activeTab === 'ranking'" class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0 fw-bold"><i class="fa fa-trophy text-warning me-2"></i>Lead Source Performance Ranking &amp; Scorecard</h5>
+                    <div class="text-muted small">Score formula: 30% Conv + 30% Rev + 25% ROI + 15% CAC</div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr class="table-light">
+                                <th style="width: 80px;">Rank</th>
+                                <th>Source</th>
+                                <th class="text-center" style="width: 140px;">Score</th>
+                                <th class="text-center">Rating</th>
+                                <th class="text-end">Total Leads</th>
+                                <th class="text-end">Won Deals</th>
+                                <th class="text-end">Conv %</th>
+                                <th class="text-end">Attributed Revenue</th>
+                                <th class="text-end">Campaign Cost</th>
+                                <th class="text-end">CAC</th>
+                                <th class="text-end">ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.ranking" t-as="src" t-key="src.name">
+                                <tr>
+                                    <td>
+                                        <span t-attf-class="badge #{src.rank === 1 ? 'bg-warning text-dark fs-6' : (src.rank === 2 ? 'bg-secondary text-white' : (src.rank === 3 ? 'bg-amber text-dark border' : 'bg-light text-dark border'))}">
+                                            #<t t-esc="src.rank"/>
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold fs-6">
+                                        <button class="btn btn-link p-0 text-decoration-none fw-bold text-primary" t-on-click="() => this.onOpenSourceLeads(src.name)" title="Click to view all CRM Leads from this source">
+                                            <t t-esc="src.name"/> <i class="fa fa-external-link small ms-1"></i>
+                                        </button>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex align-items-center justify-content-center gap-2">
+                                            <div class="fw-bold fs-5 text-dark"><t t-esc="src.performance_score"/></div>
+                                            <div class="progress" style="width: 60px; height: 6px;">
+                                                <div class="progress-bar" t-attf-style="width: #{src.performance_score}%; background-color: #{src.performance_score >= 80 ? '#10b981' : (src.performance_score >= 60 ? '#0284c7' : (src.performance_score >= 40 ? '#f59e0b' : '#ef4444'))};"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-attf-class="badge #{src.performance_rating === 'excellent' ? 'bg-success' : (src.performance_rating === 'good' ? 'bg-info' : (src.performance_rating === 'average' ? 'bg-warning text-dark' : 'bg-danger'))}">
+                                            <t t-esc="src.performance_rating_label"/>
+                                        </span>
+                                    </td>
+                                    <td class="text-end fw-semibold"><t t-esc="formatNumber(src.total_leads)"/></td>
+                                    <td class="text-end fw-semibold text-success"><t t-esc="formatNumber(src.won_deals)"/></td>
+                                    <td class="text-end fw-bold text-info"><t t-esc="src.conversion_rate"/>%</td>
+                                    <td class="text-end fw-bold text-success"><t t-esc="formatCurrency(src.revenue)"/></td>
+                                    <td class="text-end text-warning"><t t-esc="formatCurrency(src.cost)"/></td>
+                                    <td class="text-end text-danger"><t t-esc="formatCurrency(src.cac)"/></td>
+                                    <td class="text-end fw-bold" t-attf-class="#{src.roi >= 0 ? 'text-success' : 'text-danger'}">
+                                        <t t-esc="src.roi"/>%
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: LEAD FUNNEL (Section 15) -->
+            <div t-if="state.activeTab === 'funnel'" class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="m-0 fw-bold"><i class="fa fa-filter text-primary me-2"></i>Multi-Channel Pipeline Funnel</h5>
+                    <span class="badge bg-primary">End-to-End Pipeline Conversion</span>
+                </div>
+                <div class="funnel-container py-3">
+                    <t t-foreach="state.funnel" t-as="stg" t-key="stg.stage_key">
+                        <div class="funnel-step mb-3 cursor-pointer shadow-sm" style="cursor: pointer; transition: transform 0.15s ease;"
+                             t-on-click="() => this.onOpenFunnelStage(stg.stage_key)"
+                             title="Click to view CRM Leads in this stage">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold fs-6 text-primary"><i class="fa fa-folder-open-o me-1"></i><t t-esc="stg.stage"/></span>
+                                <div>
+                                    <span class="badge bg-primary fs-6 me-2"><t t-esc="formatNumber(stg.count)"/> Leads</span>
+                                    <span class="text-muted small">(<t t-esc="stg.conversion_overall"/>% of Top)</span>
+                                </div>
+                            </div>
+                            <div class="progress" style="height: 28px; border-radius: 6px;">
+                                <div class="progress-bar d-flex justify-content-center align-items-center fw-bold"
+                                     t-attf-style="width: #{stg.conversion_overall > 5 ? stg.conversion_overall : 5}%; background-color: #{stg.stage_key === 'won' ? '#10b981' : (stg.stage_key === 'opportunity' ? '#0ea5e9' : (stg.stage_key === 'qualified' ? '#6366f1' : '#3b82f6'))};">
+                                    <t t-esc="stg.conversion_overall"/>%
+                                </div>
+                            </div>
+                            <div t-if="stg.stage_key !== 'total'" class="text-muted small mt-1 text-end">
+                                <i class="fa fa-arrow-down text-danger me-1"></i>Drop-off from previous step: <span class="text-danger fw-semibold"><t t-esc="stg.drop_rate"/>%</span>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <!-- TAB 4: MONTH-TO-MONTH COMPARISON (Section 13) -->
+            <div t-if="state.activeTab === 'comparison'" class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0 fw-bold">
+                        <i class="fa fa-exchange text-info me-2"></i>Month-to-Month Performance Comparison: 
+                        <span class="text-primary"><t t-esc="state.comparison.period_previous"/></span> VS 
+                        <span class="text-success"><t t-esc="state.comparison.period_current"/></span>
+                    </h5>
+                    <span class="badge bg-info">MoM % Variance</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Metric Indicator</th>
+                                <th class="text-end">Previous Month (<t t-esc="state.comparison.period_previous"/>)</th>
+                                <th class="text-end">Current Month (<t t-esc="state.comparison.period_current"/>)</th>
+                                <th class="text-end">Change (%)</th>
+                                <th class="text-center">Trend Indicator</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Leads -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-users text-primary me-2"></i>Total Leads</td>
+                                <td class="text-end"><t t-esc="formatNumber(state.comparison.leads.previous)"/></td>
+                                <td class="text-end fw-bold"><t t-esc="formatNumber(state.comparison.leads.current)"/></td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.leads.change_pct >= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.leads.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.leads.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <i t-if="state.comparison.leads.trend === 'up'" class="fa fa-arrow-up text-success fs-5"></i>
+                                    <i t-elif="state.comparison.leads.trend === 'down'" class="fa fa-arrow-down text-danger fs-5"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                            <!-- Won Deals -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-trophy text-success me-2"></i>Won Deals</td>
+                                <td class="text-end"><t t-esc="formatNumber(state.comparison.won.previous)"/></td>
+                                <td class="text-end fw-bold"><t t-esc="formatNumber(state.comparison.won.current)"/></td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.won.change_pct >= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.won.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.won.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <i t-if="state.comparison.won.trend === 'up'" class="fa fa-arrow-up text-success fs-5"></i>
+                                    <i t-elif="state.comparison.won.trend === 'down'" class="fa fa-arrow-down text-danger fs-5"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                            <!-- Revenue -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-money text-success me-2"></i>Revenue</td>
+                                <td class="text-end"><t t-esc="formatCurrency(state.comparison.revenue.previous)"/></td>
+                                <td class="text-end fw-bold text-success"><t t-esc="formatCurrency(state.comparison.revenue.current)"/></td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.revenue.change_pct >= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.revenue.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.revenue.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <i t-if="state.comparison.revenue.trend === 'up'" class="fa fa-arrow-up text-success fs-5"></i>
+                                    <i t-elif="state.comparison.revenue.trend === 'down'" class="fa fa-arrow-down text-danger fs-5"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                            <!-- Conversion Rate -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-percent text-info me-2"></i>Conversion Rate</td>
+                                <td class="text-end"><t t-esc="state.comparison.conversion_rate.previous"/>%</td>
+                                <td class="text-end fw-bold"><t t-esc="state.comparison.conversion_rate.current"/>%</td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.conversion_rate.change_pct >= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.conversion_rate.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.conversion_rate.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <i t-if="state.comparison.conversion_rate.trend === 'up'" class="fa fa-arrow-up text-success fs-5"></i>
+                                    <i t-elif="state.comparison.conversion_rate.trend === 'down'" class="fa fa-arrow-down text-danger fs-5"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                            <!-- CAC -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-user-plus text-danger me-2"></i>CAC</td>
+                                <td class="text-end"><t t-esc="formatCurrency(state.comparison.cac.previous)"/></td>
+                                <td class="text-end fw-bold"><t t-esc="formatCurrency(state.comparison.cac.current)"/></td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.cac.change_pct &lt;= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.cac.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.cac.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <!-- For CAC lower is better! -->
+                                    <i t-if="state.comparison.cac.trend === 'up'" class="fa fa-arrow-up text-danger fs-5" title="CAC surged (negative)"></i>
+                                    <i t-elif="state.comparison.cac.trend === 'down'" class="fa fa-arrow-down text-success fs-5" title="CAC reduced (positive)"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                            <!-- ROI -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-line-chart text-emerald me-2"></i>ROI</td>
+                                <td class="text-end"><t t-esc="state.comparison.roi.previous"/>%</td>
+                                <td class="text-end fw-bold"><t t-esc="state.comparison.roi.current"/>%</td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.roi.change_pct >= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.roi.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.roi.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <i t-if="state.comparison.roi.trend === 'up'" class="fa fa-arrow-up text-success fs-5"></i>
+                                    <i t-elif="state.comparison.roi.trend === 'down'" class="fa fa-arrow-down text-danger fs-5"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                            <!-- Performance Score -->
+                            <tr>
+                                <td class="fw-bold"><i class="fa fa-star text-purple me-2"></i>Performance Score</td>
+                                <td class="text-end"><t t-esc="state.comparison.score.previous"/></td>
+                                <td class="text-end fw-bold text-primary"><t t-esc="state.comparison.score.current"/></td>
+                                <td class="text-end fw-bold" t-attf-class="#{state.comparison.score.change_pct >= 0 ? 'text-success' : 'text-danger'}">
+                                    <t t-esc="state.comparison.score.change_pct > 0 ? '+' : ''"/><t t-esc="state.comparison.score.change_pct"/>%
+                                </td>
+                                <td class="text-center">
+                                    <i t-if="state.comparison.score.trend === 'up'" class="fa fa-arrow-up text-success fs-5"></i>
+                                    <i t-elif="state.comparison.score.trend === 'down'" class="fa fa-arrow-down text-danger fs-5"></i>
+                                    <i t-else="" class="fa fa-minus text-muted fs-5"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 5: RECOMMENDATIONS & ACTIVE ALERTS (Section 12, 16) -->
+            <div t-if="state.activeTab === 'recommendations'">
+                <!-- Live System Alerts -->
+                <div class="table-card mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="m-0 fw-bold"><i class="fa fa-bell text-danger me-2"></i>Automated System Performance Alerts</h5>
+                        <span class="badge bg-danger"><t t-esc="state.alerts.length"/> Active Alerts</span>
+                    </div>
+                    <t t-if="state.alerts.length === 0">
+                        <div class="alert alert-success d-flex align-items-center gap-2 mb-0">
+                            <i class="fa fa-check-circle fs-4"></i>
+                            <span>All monitored metrics are performing within normal parameters. No active critical anomalies.</span>
+                        </div>
+                    </t>
+                    <div class="row g-3">
+                        <t t-foreach="state.alerts" t-as="alt" t-key="alt.id">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded shadow-sm bg-white" t-attf-style="border-left: 5px solid #{alt.severity === 'critical' ? '#ef4444' : (alt.severity === 'warning' ? '#f59e0b' : '#3b82f6')} !important;">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold fs-6"><t t-esc="alt.name"/></span>
+                                        <span t-attf-class="badge #{alt.severity === 'critical' ? 'bg-danger' : (alt.severity === 'warning' ? 'bg-warning text-dark' : 'bg-info')}">
+                                            <t t-esc="alt.severity"/>
+                                        </span>
+                                    </div>
+                                    <p class="text-muted small m-0 mb-2"><t t-esc="alt.message"/></p>
+                                    <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                                        <span><i class="fa fa-clock-o me-1"></i><t t-esc="alt.date"/></span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-success py-0 px-2" t-on-click="() => this.onResolveAlert(alt.id)" title="Resolve this alert"><i class="fa fa-check me-1"></i>Resolve</button>
+                                            <button class="btn btn-sm btn-outline-primary py-0 px-2" t-on-click="() => this.onOpenAlert(alt.id)">View Alert</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Strategic Rule-Based Recommendations -->
+                <div class="table-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="m-0 fw-bold"><i class="fa fa-lightbulb-o text-warning me-2"></i>Strategic Management Recommendations</h5>
+                        <span class="badge bg-primary">Actionable Insights</span>
+                    </div>
+                    <div class="row g-3">
+                        <t t-foreach="state.recommendations" t-as="rec" t-key="rec.title">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded shadow-sm bg-white" t-attf-style="border-left: 5px solid #{rec.severity === 'success' ? '#10b981' : (rec.severity === 'warning' ? '#f59e0b' : (rec.severity === 'critical' ? '#ef4444' : '#0284c7'))} !important;">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="m-0 fw-bold text-dark"><t t-esc="rec.title"/></h6>
+                                        <span t-attf-class="badge #{rec.severity === 'success' ? 'bg-success' : (rec.severity === 'warning' ? 'bg-warning text-dark' : (rec.severity === 'critical' ? 'bg-danger' : 'bg-info'))}">
+                                            <t t-esc="rec.severity"/>
+                                        </span>
+                                    </div>
+                                    <p class="text-secondary small m-0 mt-2"><t t-esc="rec.message"/></p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: BUDGETS & CAMPAIGN GOALS (Section 17, 18) -->
+            <div t-if="state.activeTab === 'goals'" class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0 fw-bold"><i class="fa fa-money text-success me-2"></i>Marketing Campaign Budgets &amp; Target Goal Progress</h5>
+                    <span class="badge bg-success">Budget &amp; KPI Achievement</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Campaign</th>
+                                <th>Source</th>
+                                <th class="text-end">Budget</th>
+                                <th class="text-end">Actual Cost</th>
+                                <th style="width: 150px;">Budget Usage</th>
+                                <th class="text-center">Budget Status</th>
+                                <th class="text-end">Leads Goal</th>
+                                <th class="text-end">Won Goal</th>
+                                <th class="text-end">Revenue Goal</th>
+                                <th class="text-end">Actual ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.campaigns_table" t-as="cmp" t-key="cmp.id">
+                                <tr>
+                                    <td class="fw-bold">
+                                        <button class="btn btn-link p-0 text-decoration-none fw-bold text-primary" t-on-click="() => this.onOpenCampaign(cmp.id)" title="Click to view campaign and edit budget">
+                                            <t t-esc="cmp.name"/> <i class="fa fa-external-link small ms-1"></i>
+                                        </button>
+                                    </td>
+                                    <td><span class="badge bg-light text-dark border"><t t-esc="cmp.source_name"/></span></td>
+                                    <td class="text-end fw-semibold"><t t-esc="formatCurrency(cmp.budget)"/></td>
+                                    <td class="text-end fw-semibold text-warning"><t t-esc="formatCurrency(cmp.cost)"/></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress flex-grow-1" style="height: 8px;">
+                                                <div class="progress-bar" t-attf-style="width: #{cmp.budget_usage > 100 ? 100 : cmp.budget_usage}%; background-color: #{cmp.budget_usage > 100 ? '#ef4444' : (cmp.budget_usage >= 80 ? '#f59e0b' : '#10b981')};"></div>
+                                            </div>
+                                            <span class="small fw-semibold"><t t-esc="cmp.budget_usage"/>%</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-attf-class="badge #{cmp.budget_status === 'over' ? 'bg-danger' : (cmp.budget_status === 'near' ? 'bg-warning text-dark' : (cmp.budget_status === 'under' ? 'bg-success' : 'bg-secondary'))}">
+                                            <t t-esc="cmp.budget_status === 'over' ? 'Over Budget' : (cmp.budget_status === 'near' ? 'Near Limit (>=80%)' : (cmp.budget_status === 'under' ? 'Under Budget' : 'No Budget'))"/>
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="fw-bold"><t t-esc="cmp.leads"/></span> / <span class="text-muted"><t t-esc="cmp.target_leads"/></span>
+                                        <span class="badge bg-light text-dark ms-1"><t t-esc="cmp.lead_achievement"/>%</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="fw-bold text-success"><t t-esc="cmp.won"/></span> / <span class="text-muted"><t t-esc="cmp.target_won"/></span>
+                                        <span class="badge bg-light text-success ms-1"><t t-esc="cmp.won_achievement"/>%</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="fw-bold text-success"><t t-esc="formatCurrency(cmp.revenue)"/></span>
+                                        <div class="small text-muted">Target: <t t-esc="formatCurrency(cmp.target_revenue)"/> (<t t-esc="cmp.revenue_achievement"/>%)</div>
+                                    </td>
+                                    <td class="text-end fw-bold" t-attf-class="#{cmp.roi >= 0 ? 'text-success' : 'text-danger'}">
+                                        <t t-esc="cmp.roi"/>%
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 7: INTERACTIVE DRILL-DOWN (Section 14) -->
+            <div t-if="state.activeTab === 'drilldown'" class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0 fw-bold"><i class="fa fa-sitemap text-primary me-2"></i>Multi-Level Drill-Down: Source → Campaign → Sales Team → Salesperson → Lead</h5>
+                    <span class="badge bg-primary">Hierarchical Drill-Down</span>
+                </div>
+                <div class="accordion" id="drilldownAccordion">
+                    <t t-foreach="state.drilldown" t-as="src" t-key="src.name">
+                        <div class="accordion-item mb-2 border rounded shadow-sm bg-white overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold py-2 bg-light d-flex justify-content-between align-items-center w-100"
+                                        type="button"
+                                        t-on-click="() => this.toggleDrilldown(src.name)">
+                                    <div class="d-flex justify-content-between align-items-center w-100 me-2">
+                                        <span>
+                                            <i t-attf-class="fa #{state.expandedDrilldowns[src.name] ? 'fa-chevron-down text-primary' : 'fa-chevron-right text-muted'} me-2"></i>
+                                            <i class="fa fa-folder text-warning me-2"></i>
+                                            <t t-esc="src.name"/>
+                                        </span>
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <span class="badge bg-primary"><t t-esc="src.leads_count"/> Leads</span>
+                                            <span class="badge bg-success"><t t-esc="src.won_count"/> Won</span>
+                                            <span class="fw-bold text-success"><t t-esc="formatCurrency(src.revenue)"/></span>
+                                        </div>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div t-if="state.expandedDrilldowns[src.name]" class="accordion-body p-3 border-top">
+                                    <t t-foreach="src.campaigns" t-as="cmp" t-key="cmp.name">
+                                        <div class="ms-3 mb-3 p-2 border-start border-3 border-primary bg-white rounded shadow-sm">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="fw-bold text-primary"><i class="fa fa-bullhorn me-1"></i>Campaign: <t t-esc="cmp.name"/></span>
+                                                <div>
+                                                    <span class="badge bg-info me-2"><t t-esc="cmp.leads_count"/> Leads</span>
+                                                    <span class="fw-bold text-success"><t t-esc="formatCurrency(cmp.revenue)"/></span>
+                                                </div>
+                                            </div>
+                                            <t t-foreach="cmp.teams" t-as="tm" t-key="tm.name">
+                                                <div class="ms-3 mb-2 p-2 border-start border-2 border-info">
+                                                    <div class="d-flex justify-content-between text-muted small mb-1">
+                                                        <span><i class="fa fa-users me-1"></i>Team: <t t-esc="tm.name"/></span>
+                                                        <span><t t-esc="tm.leads_count"/> Leads (<t t-esc="tm.won_count"/> Won)</span>
+                                                    </div>
+                                                    <t t-foreach="tm.users" t-as="usr" t-key="usr.name">
+                                                        <div class="ms-3 mt-1">
+                                                            <div class="d-flex justify-content-between small fw-semibold text-secondary">
+                                                                <span><i class="fa fa-user me-1"></i>Salesperson: <t t-esc="usr.name"/></span>
+                                                                <span><t t-esc="formatCurrency(usr.revenue)"/></span>
+                                                            </div>
+                                                            <!-- Leads list with direct clickable links -->
+                                                            <div class="d-flex flex-wrap gap-1 mt-1">
+                                                                <t t-foreach="usr.leads" t-as="ld" t-key="ld.id">
+                                                                    <button class="btn btn-outline-secondary btn-sm py-0 px-2 text-start d-flex align-items-center gap-1"
+                                                                            t-on-click="() => this.onOpenLead(ld.id)"
+                                                                            t-att-title="'Click to view standard CRM Lead: ' + ld.name">
+                                                                        <i t-if="ld.is_won" class="fa fa-check-circle text-success"></i>
+                                                                        <i t-else="" class="fa fa-circle-o text-muted"></i>
+                                                                        <span><t t-esc="ld.name"/></span>
+                                                                        <span t-if="ld.source_revenue > 0" class="badge bg-success bg-opacity-25 text-success ms-1"><t t-esc="formatCurrency(ld.source_revenue)"/></span>
+                                                                    </button>
+                                                                </t>
+                                                            </div>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_lead_source_user,sgt.lead.source.user,model_sgt_lead_source,group_lead_source_user,1,0,0,0
+access_sgt_lead_source_manager,sgt.lead.source.manager,model_sgt_lead_source,group_lead_source_manager,1,1,1,1
+access_sgt_lead_source_admin,sgt.lead.source.admin,model_sgt_lead_source,base.group_system,1,1,1,1
+access_sgt_lead_source_report_user,sgt.lead.source.report.user,model_sgt_lead_source_report,group_lead_source_user,1,0,0,0
+access_sgt_lead_source_report_manager,sgt.lead.source.report.manager,model_sgt_lead_source_report,group_lead_source_manager,1,0,0,0
+access_sgt_lead_source_report_admin,sgt.lead.source.report.admin,model_sgt_lead_source_report,base.group_system,1,1,1,1
+access_sgt_campaign_goal_user,sgt.campaign.goal.user,model_sgt_campaign_goal,group_lead_source_user,1,0,0,0
+access_sgt_campaign_goal_manager,sgt.campaign.goal.manager,model_sgt_campaign_goal,group_lead_source_manager,1,1,1,1
+access_sgt_campaign_goal_admin,sgt.campaign.goal.admin,model_sgt_campaign_goal,base.group_system,1,1,1,1
+access_sgt_lead_source_alert_user,sgt.lead.source.alert.user,model_sgt_lead_source_alert,group_lead_source_user,1,0,0,0
+access_sgt_lead_source_alert_manager,sgt.lead.source.alert.manager,model_sgt_lead_source_alert,group_lead_source_manager,1,1,1,1
+access_sgt_lead_source_alert_admin,sgt.lead.source.alert.admin,model_sgt_lead_source_alert,base.group_system,1,1,1,1

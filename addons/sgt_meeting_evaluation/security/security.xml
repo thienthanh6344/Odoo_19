@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Group: Meeting Evaluation User -->
+    <record id="group_meeting_evaluation_user" model="res.groups">
+        <field name="name">Chấm Điểm Meeting: Người Dùng (User)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Group: Meeting Evaluation Manager -->
+    <record id="group_meeting_evaluation_manager" model="res.groups">
+        <field name="name">Chấm Điểm Meeting: Ban Giám Sát / Quản Lý (Manager)</field>
+        <field name="implied_ids" eval="[(4, ref('group_meeting_evaluation_user'))]"/>
+    </record>
+
+    <!-- Auto Assign to Internal Users & ERP Managers -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_meeting_evaluation_user'))]"/>
+    </record>
+
+    <record id="base.group_erp_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_meeting_evaluation_manager'))]"/>
+    </record>
+</odoo>

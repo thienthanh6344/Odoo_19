@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Attendance List View with Late, Early Leave & Status -->
+    <record id="view_attendance_tree_inherit_dashboard" model="ir.ui.view">
+        <field name="name">hr.attendance.list.inherit.dashboard</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="status" widget="badge" 
+                       decoration-success="status == 'present'" 
+                       decoration-info="status == 'working'" 
+                       decoration-warning="status == 'late'" 
+                       decoration-danger="status == 'late_and_early'"
+                       optional="show"/>
+                <field name="is_late" optional="hidden"/>
+                <field name="late_minutes" optional="show" widget="float" string="Late (min)"/>
+                <field name="is_early_leave" optional="hidden"/>
+                <field name="early_leave_minutes" optional="show" widget="float" string="Early Leave (min)"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Search View with Late and Early Leave Filters -->
+    <record id="hr_attendance_view_filter_inherit_dashboard" model="ir.ui.view">
+        <field name="name">hr.attendance.filter.inherit.dashboard</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='nocheckout']" position="after">
+                <filter string="Late Arrival" name="filter_late" domain="[('is_late', '=', True)]"/>
+                <filter string="Early Leave" name="filter_early_leave" domain="[('is_early_leave', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

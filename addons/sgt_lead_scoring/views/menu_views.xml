@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lead Scoring Main Submenu under CRM -->
+    <menuitem id="menu_sgt_lead_scoring_root"
+              name="Lead Scoring"
+              parent="crm.crm_menu_root"
+              sequence="7"/>
+
+    <!-- 1. Dashboard -->
+    <menuitem id="menu_sgt_lead_scoring_dashboard"
+              name="Dashboard"
+              parent="menu_sgt_lead_scoring_root"
+              action="action_sgt_lead_scoring_dashboard"
+              sequence="1"/>
+
+    <!-- 2. Scored Leads -->
+    <menuitem id="menu_sgt_lead_scoring_leads"
+              name="Leads"
+              parent="menu_sgt_lead_scoring_root"
+              action="action_sgt_lead_scoring_leads"
+              sequence="2"/>
+
+    <!-- 3. Scoring Rules -->
+    <menuitem id="menu_sgt_lead_scoring_rules"
+              name="Scoring Rules"
+              parent="menu_sgt_lead_scoring_root"
+              action="action_sgt_lead_scoring_rules"
+              sequence="3"/>
+
+    <!-- 4. Score History -->
+    <menuitem id="menu_sgt_lead_score_history"
+              name="Score History"
+              parent="menu_sgt_lead_scoring_root"
+              action="action_sgt_lead_score_history"
+              sequence="4"/>
+
+    <!-- 5. Export ML Dataset -->
+    <menuitem id="menu_sgt_lead_score_export"
+              name="Export ML Dataset"
+              parent="menu_sgt_lead_scoring_root"
+              action="action_sgt_lead_score_export_wizard"
+              sequence="5"/>
+
+    <!-- 6. Batch Recalculate -->
+    <menuitem id="menu_sgt_lead_recalculate"
+              name="Recalculate All Leads"
+              parent="menu_sgt_lead_scoring_root"
+              action="action_sgt_lead_recalculate_wizard"
+              groups="sgt_lead_scoring.group_lead_scoring_manager"
+              sequence="6"/>
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Root Submenu for Commissions -->
+    <menuitem id="menu_commission_root"
+              name="Commissions"
+              parent="sale.sale_menu_root"
+              sequence="15"/>
+
+    <menuitem id="menu_commission_records"
+              name="Commissions"
+              parent="menu_commission_root"
+              action="action_sgt_sales_commission"
+              sequence="10"/>
+
+    <menuitem id="menu_commission_rules"
+              name="Commission Rules"
+              parent="menu_commission_root"
+              action="action_sgt_sales_commission_rule"
+              groups="sgt_sales_commission.group_commission_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_commission_reports"
+              name="Reporting"
+              parent="menu_commission_root"
+              action="action_sgt_sales_commission_report"
+              groups="sgt_sales_commission.group_commission_manager,sgt_sales_commission.group_commission_accounting"
+              sequence="30"/>
+
+    <!-- Additional Access from CRM -->
+    <menuitem id="menu_crm_commission_records"
+              name="Commissions"
+              parent="crm.crm_menu_report"
+              action="action_sgt_sales_commission"
+              sequence="30"/>
+
+    <!-- Additional Access from Accounting -->
+    <menuitem id="menu_account_commission_records"
+              name="Sales Commissions"
+              parent="account.menu_finance_receivables"
+              action="action_sgt_sales_commission"
+              sequence="90"/>
+</odoo>

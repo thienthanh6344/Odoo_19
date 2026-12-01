@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reporting Menus -->
+    <menuitem id="menu_crm_lost_deal_dashboard"
+              name="Lost Reasons Dashboard"
+              parent="crm.crm_menu_report"
+              action="action_sgt_lost_deal_dashboard"
+              sequence="16"/>
+
+    <menuitem id="menu_crm_lost_deal_report"
+              name="Lost Deal Analysis"
+              parent="crm.crm_menu_report"
+              action="action_sgt_lost_deal_report"
+              sequence="17"/>
+
+    <!-- Configuration Menus -->
+    <menuitem id="menu_crm_competitors"
+              name="Đối Thủ Cạnh Tranh (Competitors)"
+              parent="crm.menu_crm_config_lead"
+              action="action_crm_competitor"
+              sequence="15"/>
+</odoo>

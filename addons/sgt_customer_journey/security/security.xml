@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Group: Customer Journey User -->
+    <record id="group_customer_journey_user" model="res.groups">
+        <field name="name">Customer Journey: User</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Group: Customer Journey Manager -->
+    <record id="group_customer_journey_manager" model="res.groups">
+        <field name="name">Customer Journey: Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_customer_journey_user'))]"/>
+    </record>
+
+    <!-- Automatically grant permissions from Sales groups -->
+    <record id="sales_team.group_sale_salesman" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_customer_journey_user'))]"/>
+    </record>
+
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_customer_journey_manager'))]"/>
+    </record>
+</odoo>

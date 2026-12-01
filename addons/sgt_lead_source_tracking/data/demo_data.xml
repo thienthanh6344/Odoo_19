@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- MASTER LEAD SOURCES -->
+    <record id="source_demo_facebook" model="sgt.lead.source">
+        <field name="name">Facebook</field>
+        <field name="code">FB</field>
+        <field name="color">1</field>
+        <field name="description">Paid ads, fanpage direct messages, and lead forms from Facebook.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="source_demo_tiktok" model="sgt.lead.source">
+        <field name="name">TikTok</field>
+        <field name="code">TT</field>
+        <field name="color">2</field>
+        <field name="description">Short video campaigns, TikTok Shop leads, and influencer promos.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="source_demo_website" model="sgt.lead.source">
+        <field name="name">Website</field>
+        <field name="code">WEB</field>
+        <field name="color">3</field>
+        <field name="description">Direct web form submissions, inbound SEO leads, and contact inquiries.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="source_demo_event" model="sgt.lead.source">
+        <field name="name">Event</field>
+        <field name="code">EVT</field>
+        <field name="color">4</field>
+        <field name="description">B2B exhibitions, trade expos, seminars, and networking conferences.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="source_demo_hubspot" model="sgt.lead.source">
+        <field name="name">HubSpot</field>
+        <field name="code">HS</field>
+        <field name="color">5</field>
+        <field name="description">Synchronized marketing leads and inbound workflows from HubSpot CRM.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="source_demo_referral" model="sgt.lead.source">
+        <field name="name">Referral</field>
+        <field name="code">REF</field>
+        <field name="color">6</field>
+        <field name="description">Word-of-mouth recommendations, customer referrals, and partner introductions.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="source_demo_other" model="sgt.lead.source">
+        <field name="name">Other</field>
+        <field name="code">OTH</field>
+        <field name="color">7</field>
+        <field name="description">Miscellaneous sources and walk-in prospects.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- DEMO MARKETING CAMPAIGNS -->
+    <record id="campaign_demo_fb_oct" model="utm.campaign">
+        <field name="name">Facebook Ads October</field>
+        <field name="source_id" ref="source_demo_facebook"/>
+        <field name="event">FB Fall Campaign 2026</field>
+        <field name="campaign_cost">50000000</field>
+        <field name="date_start">2026-10-01</field>
+        <field name="date_end">2026-10-31</field>
+        <field name="description">Targeted lead ads for SaigonTrade Enterprise ERP solutions.</field>
+    </record>
+
+    <record id="campaign_demo_web_oct" model="utm.campaign">
+        <field name="name">Website Lead October</field>
+        <field name="source_id" ref="source_demo_website"/>
+        <field name="event">SEO Inbound 2026</field>
+        <field name="campaign_cost">20000000</field>
+        <field name="date_start">2026-10-01</field>
+        <field name="date_end">2026-10-31</field>
+        <field name="description">Landing page optimization and Google search inbound leads.</field>
+    </record>
+
+    <record id="campaign_demo_event_expo" model="utm.campaign">
+        <field name="name">SGT Business Event</field>
+        <field name="source_id" ref="source_demo_event"/>
+        <field name="event">Vietnam Trade Expo 2026</field>
+        <field name="campaign_cost">30000000</field>
+        <field name="date_start">2026-10-15</field>
+        <field name="date_end">2026-10-25</field>
+        <field name="description">Exhibition booth at Vietnam Trade Expo 2026 in SECC.</field>
+    </record>
+</odoo>

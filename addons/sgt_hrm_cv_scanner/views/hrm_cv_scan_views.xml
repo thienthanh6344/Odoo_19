@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hrm_cv_scan_form" model="ir.ui.view">
+        <field name="name">hrm.cv.scan.form</field>
+        <field name="model">hrm.cv.scan</field>
+        <field name="arch" type="xml">
+            <form string="Thiên Scan CV - AI Extraction">
+                <header>
+                    <button name="action_scan_cv" string="Scan CV &amp; Extract Info (AI)" type="object" class="btn-primary" icon="fa-magic" invisible="state == 'imported'"/>
+                    <button name="action_import_to_hrm" string="Create Candidate in HRM" type="object" class="btn-success" icon="fa-user-plus" invisible="state != 'scanned'"/>
+                    <button name="action_scan_cv" string="Scan Again" type="object" class="btn-secondary" icon="fa-refresh" invisible="state != 'scanned'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scanned,imported"/>
+                </header>
+                <sheet>
+                    <!-- THIÊN SCAN CV BRAND HERO BANNER -->
+                    <div class="p-3 mb-4 bg-white rounded-3 border" style="border-left: 4px solid #C91D25 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="fw-bold mb-1" style="color: #202124;">
+                                    <i class="fa fa-file-text-o text-danger me-2" title="Thiên Scan CV"/>Thiên Scan CV
+                                </h3>
+                                <p class="text-muted small mb-0">AI-powered CV screening and candidate extraction (Gemini Multimodal Vision Engine)</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-light text-dark border">
+                                    <i class="fa fa-microchip text-danger me-1" title="Engine"/> Engine: <field name="scan_engine" readonly="1" class="fw-bold"/>
+                                </span>
+                                <field name="hrm_employee_id" invisible="not hrm_employee_id" widget="badge" decoration-success="hrm_employee_id"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 COLUMNS HERO SECTION: LEFT UPLOAD & PREVIEW / RIGHT AI EXTRACTED -->
+                    <div class="row g-4 mb-4">
+                        <!-- LEFT COLUMN: CV UPLOAD & SOURCE DOCUMENTS -->
+                        <div class="col-lg-5">
+                            <div class="p-3 bg-light rounded-3 border h-100">
+                                <h5 class="fw-bold text-dark mb-3">
+                                    <i class="fa fa-cloud-upload text-danger me-2" title="Source Documents"/>Source Documents
+                                </h5>
+                                <div class="p-3 bg-white rounded-3 border text-center mb-3">
+                                    <i class="fa fa-file-pdf-o fa-3x text-danger mb-2" title="PDF Document"/>
+                                    <div class="fw-bold text-dark">Primary CV Document</div>
+                                    <div class="text-muted small mb-2">Supports PDF, DOCX, JPG, PNG</div>
+                                    <field name="cv_file" filename="cv_filename" widget="binary"/>
+                                    <field name="cv_filename" invisible="1"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="attachment_ids" class="fw-bold small text-muted text-uppercase">Additional Documents / CCCD</label>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                </div>
+
+                                <div class="p-2 bg-white rounded border" invisible="not scan_summary">
+                                    <label for="scan_summary" class="o_form_label fw-bold small text-danger text-uppercase">
+                                        <i class="fa fa-check-circle me-1" title="Result"/>Scan Result
+                                    </label>
+                                    <field name="scan_summary" readonly="1" class="small text-muted"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: AI EXTRACTED CANDIDATE INFORMATION -->
+                        <div class="col-lg-7">
+                            <div class="p-3 bg-white rounded-3 border h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                                    <h5 class="fw-bold text-dark mb-0">
+                                        <i class="fa fa-id-card-o text-danger me-2" title="Candidate Profile"/>AI Extracted Candidate
+                                    </h5>
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Real-time Verified</span>
+                                </div>
+
+                                <div class="oe_title mb-3">
+                                    <label for="name" class="fw-bold small text-muted text-uppercase">Full Name</label>
+                                    <h2 class="mt-0"><field name="name" placeholder="Candidate Full Name..."/></h2>
+                                    <field name="employee_code" placeholder="Employee Code..."/>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label for="email" class="fw-bold small text-muted text-uppercase">Email</label>
+                                        <field name="email" widget="email"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="fw-bold small text-muted text-uppercase">Phone</label>
+                                        <field name="phone"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="job_position" class="fw-bold small text-muted text-uppercase">Position</label>
+                                        <field name="job_position"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="department" class="fw-bold small text-muted text-uppercase">Department</label>
+                                        <field name="department"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="birthday" class="fw-bold small text-muted text-uppercase">Date of Birth</label>
+                                        <field name="birthday"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="gender" class="fw-bold small text-muted text-uppercase">Gender</label>
+                                        <field name="gender"/>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="temporary_address" class="fw-bold small text-muted text-uppercase">Address</label>
+                                        <field name="temporary_address"/>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="school" class="fw-bold small text-muted text-uppercase">Education / University</label>
+                                        <field name="school"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MULTI-SOURCE DOCUMENT LIST -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold text-dark text-uppercase small mb-0">Multi-source Document Hierarchy (Priority Merging)</h6>
+                        </div>
+                        <field name="document_ids" nolabel="1" context="{'default_scan_id': id}">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="document_type"/>
+                                <field name="priority"/>
+                                <field name="filename"/>
+                                <field name="file_data" filename="filename" widget="binary"/>
+                                <field name="note"/>
+                                <field name="active"/>
+                            </list>
+                        </field>
+                    </div>
+
+                    <!-- NOTEBOOK TABS FOR FULL PROFILES -->
+                    <notebook>
+                        <page string="Skills &amp; Experience" name="page_skills_exp">
+                            <group>
+                                <field name="skills" placeholder="Skills extracted from CV..."/>
+                                <field name="experience" placeholder="Work experience history extracted from CV..."/>
+                            </group>
+                        </page>
+
+                        <page string="Legal &amp; Personal Info" name="core_information">
+                            <group>
+                                <group string="Citizen ID &amp; Passport">
+                                    <field name="identification_id"/>
+                                    <field name="id_issue_date"/>
+                                    <field name="id_issue_place"/>
+                                    <field name="permanent_address"/>
+                                </group>
+                                <group string="Job &amp; Dates">
+                                    <field name="job_title"/>
+                                    <field name="probation_date"/>
+                                    <field name="resignation_date"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Employee Standard" name="employee_standard">
+                            <group>
+                                <group string="Private / Legal">
+                                    <field name="legal_name"/>
+                                    <field name="private_email" widget="email"/>
+                                    <field name="private_phone" widget="phone"/>
+                                    <field name="place_of_birth"/>
+                                    <field name="country_of_birth"/>
+                                    <field name="country_id"/>
+                                    <field name="ssnid"/>
+                                    <field name="passport_id"/>
+                                </group>
+                                <group string="Family / Education">
+                                    <field name="marital"/>
+                                    <field name="spouse_complete_name"/>
+                                    <field name="spouse_birthdate"/>
+                                    <field name="children"/>
+                                    <field name="certificate"/>
+                                    <field name="study_field"/>
+                                    <field name="study_school"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="SGT Custom HR" name="sgt_custom">
+                            <group>
+                                <group string="Employment SGT">
+                                    <field name="x_emp_code"/>
+                                    <field name="x_join_date"/>
+                                    <field name="x_probation_pass_date"/>
+                                    <field name="x_current_status_list"/>
+                                    <field name="x_headcount_list"/>
+                                    <field name="x_leave_date"/>
+                                    <field name="x_ctv_lp_status"/>
+                                    <field name="x_hrd_responsible"/>
+                                </group>
+                                <group string="Personal SGT">
+                                    <field name="x_private_email" widget="email"/>
+                                    <field name="x_hometown"/>
+                                    <field name="x_id_issue_place"/>
+                                    <field name="x_permanent_address"/>
+                                    <field name="x_temporary_address"/>
+                                    <field name="x_tncn_tax_code"/>
+                                    <field name="x_disc"/>
+                                    <field name="x_eq"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="AI Evidence &amp; Conflicts" name="scan_audit">
+                            <group>
+                                <field name="scan_conflicts" readonly="1"/>
+                                <field name="scan_evidence" readonly="1"/>
+                                <field name="scan_raw_json" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hrm_cv_scan_list" model="ir.ui.view">
+        <field name="name">hrm.cv.scan.list</field>
+        <field name="model">hrm.cv.scan</field>
+        <field name="arch" type="xml">
+            <list string="Thiên Scan CV Records">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="job_position"/>
+                <field name="scan_engine" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'imported'" decoration-warning="state == 'scanned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hrm_cv_scan_search" model="ir.ui.view">
+        <field name="name">hrm.cv.scan.search</field>
+        <field name="model">hrm.cv.scan</field>
+        <field name="arch" type="xml">
+            <search string="Search Thiên Scan CV">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="job_position"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Scanned" name="scanned" domain="[('state','=','scanned')]"/>
+                <filter string="Imported" name="imported" domain="[('state','=','imported')]"/>
+                <group>
+                    <filter string="Stage" name="group_by_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hrm_cv_scan" model="ir.actions.act_window">
+        <field name="name">Thiên Scan CV</field>
+        <field name="res_model">hrm.cv.scan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Upload multiple HR source documents and merge them with Gemini.</p>
+            <p>CV, employee information form, personal history, CCCD, contracts and other documents can be combined into one candidate profile.</p>
+        </field>
+    </record>
+</odoo>

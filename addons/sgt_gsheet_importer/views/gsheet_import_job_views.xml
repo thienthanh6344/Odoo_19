@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Job List View -->
+    <record id="view_sgt_gsheet_import_job_list" model="ir.ui.view">
+        <field name="name">sgt.gsheet.import.job.list</field>
+        <field name="model">sgt.gsheet.import.job</field>
+        <field name="arch" type="xml">
+            <list string="Google Sheet Import Jobs" decoration-danger="state == 'failed'" decoration-success="state == 'done'" decoration-info="state == 'running'">
+                <field name="name"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'failed'"
+                       decoration-info="state == 'running'"/>
+                <field name="total_rows"/>
+                <field name="success_count"/>
+                <field name="error_count"/>
+                <field name="skipped_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Job Form View -->
+    <record id="view_sgt_gsheet_import_job_form" model="ir.ui.view">
+        <field name="name">sgt.gsheet.import.job.form</field>
+        <field name="model">sgt.gsheet.import.job</field>
+        <field name="arch" type="xml">
+            <form string="Google Sheet Import Job">
+                <header>
+                    <button name="action_run_import" string="Process Candidates Now" type="object" class="btn-primary" invisible="state == 'running'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Execution Timing">
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                        </group>
+                        <group string="Import Statistics">
+                            <field name="total_rows"/>
+                            <field name="success_count"/>
+                            <field name="error_count"/>
+                            <field name="skipped_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Row Ingestion Details" name="page_row_logs">
+                            <field name="log_ids" readonly="1">
+                                <list string="Row Details" decoration-danger="status == 'error'" decoration-success="status == 'success'" decoration-muted="status == 'skipped'">
+                                    <field name="row_index"/>
+                                    <field name="row_id"/>
+                                    <field name="deal_name"/>
+                                    <field name="contact_name"/>
+                                    <field name="phone"/>
+                                    <field name="email"/>
+                                    <field name="status" widget="badge"
+                                           decoration-success="status == 'success'"
+                                           decoration-danger="status == 'error'"
+                                           decoration-info="status == 'skipped'"/>
+                                    <field name="lead_deal_id"/>
+                                    <field name="retry_count"/>
+                                    <field name="error_details"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Job Search View (Odoo 19 compliant, NO group tag) -->
+    <record id="view_sgt_gsheet_import_job_search" model="ir.ui.view">
+        <field name="name">sgt.gsheet.import.job.search</field>
+        <field name="model">sgt.gsheet.import.job</field>
+        <field name="arch" type="xml">
+            <search string="Search Import Jobs">
+                <field name="name"/>
+                <filter string="Completed" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <filter string="Running" name="filter_running" domain="[('state', '=', 'running')]"/>
+                <filter string="Failed" name="filter_failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_sgt_gsheet_import_job" model="ir.actions.act_window">
+        <field name="name">Google Sheet Queue Importer</field>
+        <field name="res_model">sgt.gsheet.import.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Google Sheet Import Jobs executed yet.
+            </p>
+            <p>
+                Click 'Import Candidates Now' or let the scheduled background cron process rows with status NEW from Google Sheet.
+            </p>
+        </field>
+    </record>
+
+    <!-- Server Action to trigger an immediate Import from anywhere -->
+    <record id="action_server_trigger_gsheet_import" model="ir.actions.server">
+        <field name="name">Import Deals from Google Sheet Queue</field>
+        <field name="model_id" ref="model_sgt_gsheet_import_job"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.action_create_and_run()
+        </field>
+    </record>
+
+    <!-- Menuitem -->
+    <menuitem id="menu_crm_gsheet_importer"
+              name="Google Sheet Queue Importer"
+              parent="crm.crm_menu_config"
+              action="action_sgt_gsheet_import_job"
+              sequence="48"/>
+</odoo>

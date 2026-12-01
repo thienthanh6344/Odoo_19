@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_sales_kpi_user,sgt.sales.kpi.user,model_sgt_sales_kpi,group_sales_kpi_user,1,0,0,0
+access_sgt_sales_kpi_manager,sgt.sales.kpi.manager,model_sgt_sales_kpi,group_sales_kpi_manager,1,1,1,1
+access_sgt_sales_kpi_admin,sgt.sales.kpi.admin,model_sgt_sales_kpi,base.group_system,1,1,1,1

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu: Customer Journey -->
+    <menuitem id="menu_sgt_customer_journey_root"
+              name="Customer Journey"
+              sequence="15"
+              groups="group_customer_journey_user"
+              web_icon="sgt_customer_journey,static/description/icon.png"/>
+
+    <!-- Dashboard Submenu -->
+    <menuitem id="menu_sgt_customer_journey_dashboard"
+              name="Dashboard"
+              parent="menu_sgt_customer_journey_root"
+              action="action_sgt_customer_journey_dashboard"
+              sequence="10"/>
+
+    <!-- Journey Events Submenu -->
+    <menuitem id="menu_sgt_customer_journey_events"
+              name="Journey Timeline"
+              parent="menu_sgt_customer_journey_root"
+              action="action_sgt_customer_journey"
+              sequence="20"/>
+
+    <!-- Customers Submenu -->
+    <record id="action_sgt_customer_journey_partners" model="ir.actions.act_window">
+        <field name="name">Tracked Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('journey_count', '&gt;', 0)]</field>
+        <field name="context">{'search_default_customer': 1}</field>
+    </record>
+
+    <menuitem id="menu_sgt_customer_journey_partners_menu"
+              name="Customers"
+              parent="menu_sgt_customer_journey_root"
+              action="action_sgt_customer_journey_partners"
+              sequence="30"/>
+
+    <!-- Analytics Parent Menu -->
+    <menuitem id="menu_sgt_customer_journey_analytics"
+              name="Analytics"
+              parent="menu_sgt_customer_journey_root"
+              sequence="40"/>
+
+    <!-- Repeat Purchases Submenu -->
+    <record id="action_sgt_customer_journey_repeat_purchases" model="ir.actions.act_window">
+        <field name="name">Repeat Purchases</field>
+        <field name="res_model">sgt.customer.journey</field>
+        <field name="view_mode">list,kanban,pivot,graph,form</field>
+        <field name="domain">[('is_repeat_purchase', '=', True)]</field>
+        <field name="context">{'search_default_filter_repeat': 1}</field>
+    </record>
+
+    <menuitem id="menu_sgt_customer_journey_repeat_purchases_menu"
+              name="Repeat Purchases"
+              parent="menu_sgt_customer_journey_analytics"
+              action="action_sgt_customer_journey_repeat_purchases"
+              sequence="10"/>
+
+    <!-- CRM Integration Menu item -->
+    <menuitem id="menu_crm_customer_journey"
+              name="Customer Journey"
+              parent="crm.crm_menu_root"
+              action="action_sgt_customer_journey_dashboard"
+              sequence="25"/>
+</odoo>

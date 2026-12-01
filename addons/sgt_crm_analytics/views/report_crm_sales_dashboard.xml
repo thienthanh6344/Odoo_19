@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- IR.ACTIONS.REPORT DEFINITION -->
+    <record id="action_report_crm_sales_dashboard" model="ir.actions.report">
+        <field name="name">CRM Sales Dashboard Report</field>
+        <field name="model">crm.analytics.dashboard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_crm_analytics.report_crm_sales_dashboard_template</field>
+        <field name="report_file">crm_sales_dashboard</field>
+    </record>
+
+    <!-- QWEB PDF TEMPLATE -->
+    <template id="report_crm_sales_dashboard_template">
+        <t t-call="web.html_container">
+            <div class="article" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #212529; padding: 20px;">
+                <!-- HEADER -->
+                <div style="border-bottom: 2px solid #714B67; padding-bottom: 15px; margin-bottom: 20px;">
+                    <div style="float: right; text-align: right;">
+                        <h4 style="margin: 0; color: #714B67; font-weight: bold;">SAIGONTRADE</h4>
+                        <p style="margin: 3px 0 0; font-size: 11px; color: #6c757d;">Ngày in: <t t-esc="today_str"/></p>
+                    </div>
+                    <h2 style="margin: 0; color: #714B67; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">BÁO CÁO PHÂN TÍCH CRM SALES</h2>
+                    <p style="margin: 5px 0 0; font-size: 13px; color: #495057;">Báo cáo đo lường hiệu suất bán hàng &amp; chuyển đổi CRM theo thời gian thực</p>
+                    <div style="clear: both;"/>
+                </div>
+
+                <!-- APPLIED FILTERS BOX -->
+                <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; font-size: 12px; color: #495057; margin-bottom: 8px; text-transform: uppercase;">Bộ Lọc Dữ Liệu Áp Dụng</div>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 33%; padding: 4px 0;"><strong>Thời gian:</strong> <t t-esc="filters.get('date_from') or 'Toàn bộ'"/> - <t t-esc="filters.get('date_to') or 'Toàn bộ'"/></td>
+                            <td style="width: 33%; padding: 4px 0;"><strong>Nhân viên:</strong> <t t-esc="filter_labels.get('salesperson')"/></td>
+                            <td style="width: 33%; padding: 4px 0;"><strong>Sự kiện:</strong> <t t-esc="filter_labels.get('event')"/></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 0;"><strong>Quốc gia:</strong> <t t-esc="filter_labels.get('country')"/></td>
+                            <td style="padding: 4px 0;"><strong>Nguồn (Source):</strong> <t t-esc="filter_labels.get('source')"/></td>
+                            <td style="padding: 4px 0;"><strong>Tình trạng:</strong> Dữ liệu Odoo thực tế</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- KPI CARDS SUMMARY -->
+                <div style="margin-bottom: 25px;">
+                    <div style="font-weight: bold; font-size: 13px; color: #714B67; margin-bottom: 10px; text-transform: uppercase;">Chỉ Số Hiệu Suất Trọng Tâm (KPIs)</div>
+                    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+                        <tr>
+                            <td style="width: 25%; padding: 10px; background: #eef2f7; border: 1px solid #ced4da; border-radius: 4px;">
+                                <div style="font-size: 10px; color: #6c757d; font-weight: bold;">TOTAL LEADS</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #1b3a57; margin-top: 4px;"><t t-esc="kpis.get('total_leads', 0)"/></div>
+                            </td>
+                            <td style="width: 25%; padding: 10px; background: #eef2f7; border: 1px solid #ced4da; border-radius: 4px;">
+                                <div style="font-size: 10px; color: #6c757d; font-weight: bold;">TOTAL DEALS</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #1b3a57; margin-top: 4px;"><t t-esc="kpis.get('total_deals', 0)"/></div>
+                            </td>
+                            <td style="width: 25%; padding: 10px; background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 4px;">
+                                <div style="font-size: 10px; color: #2e7d32; font-weight: bold;">WON DEALS</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #1b5e20; margin-top: 4px;"><t t-esc="kpis.get('won', 0)"/></div>
+                            </td>
+                            <td style="width: 25%; padding: 10px; background: #ffebee; border: 1px solid #ef9a9a; border-radius: 4px;">
+                                <div style="font-size: 10px; color: #c62828; font-weight: bold;">LOST DEALS</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #b71c1c; margin-top: 4px;"><t t-esc="kpis.get('lost', 0)"/></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 33.3%; padding: 10px; background: #fff8e1; border: 1px solid #ffe082; border-radius: 4px; margin-top: 6px;">
+                                <div style="font-size: 10px; color: #f57f17; font-weight: bold;">TỶ LỆ CHUYỂN ĐỔI</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #e65100; margin-top: 4px;"><t t-esc="kpis.get('conversion_rate', 0)"/>%</div>
+                            </td>
+                            <td colspan="2" style="width: 33.3%; padding: 10px; background: #e0f2f1; border: 1px solid #80cbc4; border-radius: 4px; margin-top: 6px;">
+                                <div style="font-size: 10px; color: #00695c; font-weight: bold;">TỔNG DOANH THU WON</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #004d40; margin-top: 4px;"><t t-esc="kpis.get('revenue_full', '0 ₫')"/></div>
+                            </td>
+                            <td style="width: 33.3%; padding: 10px; background: #ede7f6; border: 1px solid #b39ddb; border-radius: 4px; margin-top: 6px;">
+                                <div style="font-size: 10px; color: #4527a0; font-weight: bold;">GIÁ TRỊ DEAL TRUNG BÌNH</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #311b92; margin-top: 4px;"><t t-esc="kpis.get('avg_deal_value_full', '0 ₫')"/></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- STAGE & SALESPERSON BREAKDOWN TABLES -->
+                <div style="margin-bottom: 25px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 48%; vertical-align: top; padding-right: 15px;">
+                                <div style="font-weight: bold; font-size: 12px; color: #714B67; margin-bottom: 6px; text-transform: uppercase;">Deals Theo Giai Đoạn (Stages)</div>
+                                <table style="width: 100%; font-size: 11px; border-collapse: collapse; border: 1px solid #dee2e6;">
+                                    <thead>
+                                        <tr style="background-color: #f1f3f5; color: #495057;">
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: left;">Giai đoạn</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Số Deals</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: right;">Doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="stages" t-as="st">
+                                            <tr>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6;"><t t-esc="st.get('name')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="st.get('count')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: right;"><t t-esc="st.get('revenue_formatted')"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </td>
+                            <td style="width: 48%; vertical-align: top; padding-left: 15px;">
+                                <div style="font-weight: bold; font-size: 12px; color: #714B67; margin-bottom: 6px; text-transform: uppercase;">Hiệu Suất Salesperson</div>
+                                <table style="width: 100%; font-size: 11px; border-collapse: collapse; border: 1px solid #dee2e6;">
+                                    <thead>
+                                        <tr style="background-color: #f1f3f5; color: #495057;">
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: left;">Nhân viên</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Leads</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Deals</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Won</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: right;">Doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="salespersons[:6]" t-as="sp">
+                                            <tr>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6;"><t t-esc="sp.get('name')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="sp.get('leads')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="sp.get('deals')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="sp.get('won')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: right;"><t t-esc="sp.get('revenue_formatted')"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- SOURCE & EVENT BREAKDOWN -->
+                <div style="margin-bottom: 25px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 48%; vertical-align: top; padding-right: 15px;">
+                                <div style="font-weight: bold; font-size: 12px; color: #714B67; margin-bottom: 6px; text-transform: uppercase;">Leads Theo Nguồn (Source)</div>
+                                <table style="width: 100%; font-size: 11px; border-collapse: collapse; border: 1px solid #dee2e6;">
+                                    <thead>
+                                        <tr style="background-color: #f1f3f5; color: #495057;">
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: left;">Nguồn</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Leads</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Deals</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: right;">Doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="sources[:6]" t-as="src">
+                                            <tr>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6;"><t t-esc="src.get('name')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="src.get('leads')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="src.get('deals')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: right;"><t t-esc="src.get('revenue_formatted')"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </td>
+                            <td style="width: 48%; vertical-align: top; padding-left: 15px;">
+                                <div style="font-weight: bold; font-size: 12px; color: #714B67; margin-bottom: 6px; text-transform: uppercase;">CRM Theo Sự Kiện (Events)</div>
+                                <table style="width: 100%; font-size: 11px; border-collapse: collapse; border: 1px solid #dee2e6;">
+                                    <thead>
+                                        <tr style="background-color: #f1f3f5; color: #495057;">
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: left;">Sự kiện</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Leads</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: center;">Deals</th>
+                                            <th style="padding: 6px 8px; border: 1px solid #dee2e6; text-align: right;">Doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="events[:6]" t-as="ev">
+                                            <tr>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6;"><t t-esc="ev.get('name')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="ev.get('leads')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="ev.get('deals')"/></td>
+                                                <td style="padding: 5px 8px; border: 1px solid #dee2e6; text-align: right;"><t t-esc="ev.get('revenue_formatted')"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- DETAILED SUMMARY TABLE -->
+                <div>
+                    <div style="font-weight: bold; font-size: 12px; color: #714B67; margin-bottom: 8px; text-transform: uppercase;">Bảng Tổng Hợp Chi Tiết (CRM Sales Summary)</div>
+                    <table style="width: 100%; font-size: 10px; border-collapse: collapse; border: 1px solid #dee2e6;">
+                        <thead>
+                            <tr style="background-color: #714B67; color: white;">
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: center;">Ngày</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: left;">Nhân viên</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: left;">Sự kiện</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: left;">Quốc gia</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: left;">Nguồn</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: left;">Giai đoạn</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: center;">Leads</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: center;">Deals</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: center;">Won</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: center;">Lost</th>
+                                <th style="padding: 6px; border: 1px solid #dee2e6; text-align: right;">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="summary[:35]" t-as="row">
+                                <tr t-att-style="'background-color: %s;' % ('#f9f9f9' if row_index % 2 == 1 else '#ffffff')">
+                                    <td style="padding: 5px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="row.get('date')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6;"><t t-esc="row.get('salesperson')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6;"><t t-esc="row.get('event')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6;"><t t-esc="row.get('country')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6;"><t t-esc="row.get('source')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6;"><t t-esc="row.get('stage')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="row.get('leads')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="row.get('deals')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="row.get('won')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6; text-align: center;"><t t-esc="row.get('lost')"/></td>
+                                    <td style="padding: 5px; border: 1px solid #dee2e6; text-align: right; font-weight: bold;"><t t-esc="row.get('revenue_formatted')"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

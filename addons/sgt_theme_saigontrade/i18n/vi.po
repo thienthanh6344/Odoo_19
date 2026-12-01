@@ -1,0 +1,72 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sgt_theme_saigontrade
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 07:00+0000\n"
+"PO-Revision-Date: 2026-10-27 07:00+0000\n"
+"Last-Translator: Saigon Trade\n"
+"Language-Team: Vietnamese (vi_VN)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi_VN\n"
+
+#. module: sgt_theme_saigontrade
+msgid "Select Language"
+msgstr "Chọn ngôn ngữ"
+
+#. module: sgt_theme_saigontrade
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#. module: sgt_theme_saigontrade
+msgid "Switch to English"
+msgstr "Chuyển sang Tiếng Anh"
+
+#. module: sgt_theme_saigontrade
+msgid "Chuyển sang Tiếng Việt"
+msgstr "Chuyển sang Tiếng Việt"
+
+#. module: sgt_theme_saigontrade
+msgid "Welcome back"
+msgstr "Chào mừng trở lại"
+
+#. module: sgt_theme_saigontrade
+msgid "Saigon Trade Enterprise Theme & Brand Identity"
+msgstr "Giao diện & Nhận diện Thương hiệu Doanh nghiệp Saigon Trade"
+
+#. module: sgt_theme_saigontrade
+msgid "Total Leads"
+msgstr "Tổng khách hàng tiềm năng"
+
+#. module: sgt_theme_saigontrade
+msgid "Total Contacts"
+msgstr "Tổng liên hệ"
+
+#. module: sgt_theme_saigontrade
+msgid "Total Deals"
+msgstr "Tổng cơ hội bán hàng"
+
+#. module: sgt_theme_saigontrade
+msgid "Won Deals"
+msgstr "Cơ hội thắng"
+
+#. module: sgt_theme_saigontrade
+msgid "Total Revenue"
+msgstr "Tổng doanh thu"
+
+#. module: sgt_theme_saigontrade
+msgid "Conversion Rate"
+msgstr "Tỷ lệ chuyển đổi"
+
+#. module: sgt_theme_saigontrade
+msgid "Recent Deals"
+msgstr "Cơ hội bán hàng gần đây"
+
+#. module: sgt_theme_saigontrade
+msgid "Recent CV Scans"
+msgstr "CV quét gần đây"

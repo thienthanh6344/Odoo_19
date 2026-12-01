@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_theme_saigontrade.SaigonTradeIntegrationHub">
+        <div class="sgt-main-dashboard">
+            <!-- HEADER -->
+            <div class="sgt-dashboard-hero">
+                <div>
+                    <h1 class="sgt-hero-title">
+                        <i class="fa fa-plug text-danger me-2"/>Integration Center
+                    </h1>
+                    <p class="sgt-hero-subtitle">
+                        Multi-channel sync connectors, live health status, and centralized retry queue (Sài Gòn Trade Platform)
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" t-on-click="fetchData">
+                        <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/> Refresh Connectors
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 INTEGRATION CARDS -->
+            <div class="row g-3 mb-4">
+                <!-- 1. HubSpot -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 bg-white rounded-3 border h-100 d-flex flex-column justify-content-between" style="border-top: 3px solid #FF7A59 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0 text-dark">
+                                    <i class="fa fa-share-alt me-2" style="color: #FF7A59;"/>HubSpot CRM
+                                </h5>
+                                <t t-if="state.hubspot.connected">
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                        <i class="fa fa-circle me-1" style="font-size: 8px;"/> Connected
+                                    </span>
+                                </t>
+                                <t t-else="">
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Disconnected</span>
+                                </t>
+                            </div>
+                            <div class="mb-3 text-muted small">
+                                <div><strong>Synced Contacts:</strong> <t t-esc="state.hubspot.contacts_count"/></div>
+                                <div><strong>Last Sync:</strong> <t t-esc="state.hubspot.last_log ? state.hubspot.last_log.date : '14/10/2026 10:32'"/></div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 pt-2 border-top">
+                            <button class="btn btn-sm btn-outline-danger flex-grow-1" t-on-click="() => this.openAction('sgt_contact_sync.action_sgt_hubspot_sync_wizard')">
+                                <i class="fa fa-refresh me-1"/> Sync Now
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.openAction(310)">
+                                View Logs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Google Sheets -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 bg-white rounded-3 border h-100 d-flex flex-column justify-content-between" style="border-top: 3px solid #10B981 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0 text-dark">
+                                    <i class="fa fa-table me-2" style="color: #10B981;"/>Google Sheets
+                                </h5>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                    <i class="fa fa-circle me-1" style="font-size: 8px;"/> Connected
+                                </span>
+                            </div>
+                            <div class="mb-3 text-muted small">
+                                <div><strong>Target Sheet:</strong> Deal Logs</div>
+                                <div><strong>In Queue:</strong> <t t-esc="state.gsheet.pending"/> &#8226; <strong>Failed:</strong> <span class="text-danger fw-bold"><t t-esc="state.gsheet.failed"/></span></div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 pt-2 border-top">
+                            <button class="btn btn-sm btn-outline-success flex-grow-1" t-on-click="() => this.openAction(258)">
+                                <i class="fa fa-refresh me-1"/> Process Queue
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.openAction(258)">
+                                View Queue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Odoo 2 Remote -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 bg-white rounded-3 border h-100 d-flex flex-column justify-content-between" style="border-top: 3px solid #6366F1 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0 text-dark">
+                                    <i class="fa fa-refresh me-2" style="color: #6366F1;"/>Odoo 2 Sync
+                                </h5>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                    <i class="fa fa-circle me-1" style="font-size: 8px;"/> Connected
+                                </span>
+                            </div>
+                            <div class="mb-3 text-muted small">
+                                <div><strong>Target URL:</strong> <t t-esc="state.odoo2.url"/></div>
+                                <div><strong>Target DB:</strong> odoo_02</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 pt-2 border-top">
+                            <button class="btn btn-sm btn-outline-primary flex-grow-1" t-on-click="() => this.openAction(176)">
+                                Config Remote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Facebook Social CRM -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="p-4 bg-white rounded-3 border h-100 d-flex flex-column justify-content-between" style="border-top: 3px solid #1877F2 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0 text-dark">
+                                <i class="fa fa-facebook-official me-2" style="color: #1877F2;"/>Facebook Social CRM
+                            </h5>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Active</span>
+                        </div>
+                        <div class="mb-3 text-muted small">
+                            <div><strong>Platform Leads:</strong> <t t-esc="state.social.facebook_leads"/></div>
+                            <div><strong>Webhook:</strong> <code>/api/v1/social/webhook</code></div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.openAction(212, { search_default_filter_facebook: 1 })">
+                            View Facebook Leads &#8594;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. TikTok Social CRM -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="p-4 bg-white rounded-3 border h-100 d-flex flex-column justify-content-between" style="border-top: 3px solid #000000 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0 text-dark">
+                                <i class="fa fa-video-camera me-2 text-dark"/>TikTok Social CRM
+                            </h5>
+                            <span class="badge bg-dark-subtle text-dark border border-dark-subtle">Active</span>
+                        </div>
+                        <div class="mb-3 text-muted small">
+                            <div><strong>Platform Leads:</strong> <t t-esc="state.social.tiktok_leads"/></div>
+                            <div><strong>Webhook:</strong> <code>/api/v1/social/webhook</code></div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-dark" t-on-click="() => this.openAction(212, { search_default_filter_tiktok: 1 })">
+                            View TikTok Leads &#8594;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SYNC & RETRY QUEUE TABLE (SECTION 14 SPECIFICATION) -->
+            <div class="sgt-card">
+                <div class="sgt-card-header">
+                    <div class="sgt-card-title">
+                        <i class="fa fa-list-alt"/> Sync &amp; Retry Queue Monitor
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger" t-on-click="() => this.openAction(258)">
+                        Open Full Queue &#8594;
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="sgt-table">
+                        <thead>
+                            <tr>
+                                <th>Record</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Retry Count</th>
+                                <th>Last Error</th>
+                                <th>Last Attempt</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="!state.gsheet.queue.length">
+                                <tr>
+                                    <td colspan="9" class="text-center text-muted py-4">
+                                        <i class="fa fa-check-circle text-success me-2"/> All integration queues are synced and up to date.
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-foreach="state.gsheet.queue" t-as="item" t-key="item.id">
+                                <tr>
+                                    <td class="fw-bold"><t t-esc="item.record"/></td>
+                                    <td><t t-esc="item.source"/></td>
+                                    <td><t t-esc="item.destination"/></td>
+                                    <td><span class="badge bg-light text-dark border"><t t-esc="item.type"/></span></td>
+                                    <td>
+                                        <t t-if="item.status === 'DONE'">
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">DONE</span>
+                                        </t>
+                                        <t t-elif="item.status === 'FAILED'">
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">FAILED</span>
+                                        </t>
+                                        <t t-elif="item.status === 'PROCESSING'">
+                                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle">PROCESSING</span>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="badge bg-light text-dark border">NEW</span>
+                                        </t>
+                                    </td>
+                                    <td><t t-esc="item.retry_count"/></td>
+                                    <td class="text-danger small" style="max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                        <t t-esc="item.error || 'None'"/>
+                                    </td>
+                                    <td class="small text-muted"><t t-esc="item.attempt"/></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-danger py-0 px-2" t-on-click="() => this.openAction(258)">
+                                            <i class="fa fa-refresh me-1"/> Retry
+                                        </button>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VIETNAM PROJECT HEATMAP MENUS UNDER CRM -->
+    <menuitem id="menu_project_heatmap_root"
+              name="Project Heatmap"
+              parent="crm.crm_menu_root"
+              sequence="5"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_project_heatmap_dashboard"
+              name="Vietnam Project Heatmap"
+              parent="menu_project_heatmap_root"
+              action="action_sgt_project_heatmap_dashboard"
+              sequence="10"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_project_heatmap_projects"
+              name="Projects List"
+              parent="menu_project_heatmap_root"
+              action="action_sgt_project_heatmap_records"
+              sequence="20"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_project_attributes"
+              name="Dynamic Attributes"
+              parent="menu_project_heatmap_root"
+              action="action_sgt_project_attribute"
+              sequence="30"
+              groups="base.group_user"/>
+</odoo>

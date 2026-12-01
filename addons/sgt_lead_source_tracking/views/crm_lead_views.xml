@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- EXTEND CRM LEAD FORM VIEW -->
+    <record id="view_crm_lead_form_inherit_sgt_source" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.sgt.source</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert Lead Source & Campaign Cost into Lead Tracking or Extra Info -->
+            <xpath expr="//field[@name='source_id']" position="before">
+                <field name="lead_source_id" options="{'no_create_edit': False}"/>
+            </xpath>
+            <xpath expr="//field[@name='campaign_id']" position="after">
+                <field name="campaign_cost" widget="monetary" readonly="1" invisible="not campaign_id"/>
+                <field name="campaign_event" readonly="1" invisible="not campaign_id"/>
+            </xpath>
+            <xpath expr="//field[@name='probability']" position="after">
+                <field name="is_won_deal" readonly="1" invisible="1"/>
+                <field name="source_revenue" widget="monetary" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- EXTEND CRM LEAD LIST VIEW -->
+    <record id="view_crm_lead_list_inherit_sgt_source" model="ir.ui.view">
+        <field name="name">crm.lead.list.inherit.sgt.source</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='source_id']" position="after">
+                <field name="lead_source_id" optional="show"/>
+                <field name="source_revenue" widget="monetary" optional="hide"/>
+                <field name="is_won_deal" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- EXTEND CRM LEAD SEARCH VIEW -->
+    <record id="view_crm_lead_search_inherit_sgt_source" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.sgt.source</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="source_id"/>
+                <field name="lead_source_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='source']" position="after">
+                <filter string="Lead Source Profile" name="group_lead_source_profile" context="{'group_by': 'lead_source_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ACTION: SOURCE ANALYSIS (Leads grouped by Source) -->
+    <record id="action_sgt_source_analysis" model="ir.actions.act_window">
+        <field name="name">Source Analysis</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,kanban,pivot,graph,form</field>
+        <field name="search_view_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="context">{
+            'search_default_group_lead_source_profile': 1,
+            'default_type': 'opportunity'
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Analyze CRM Leads and Deals segmented by their acquisition sources.
+            </p>
+        </field>
+    </record>
+</odoo>

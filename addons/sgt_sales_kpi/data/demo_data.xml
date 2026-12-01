@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- DEMO PARTNERS -->
+    <record id="partner_demo_customer_1" model="res.partner">
+        <field name="name">Tập đoàn Bán lẻ Saigon Retail</field>
+        <field name="customer_rank">1</field>
+        <field name="email">contact@saigonretail.demo</field>
+        <field name="phone">02838111222</field>
+        <field name="company_type">company</field>
+    </record>
+
+    <record id="partner_demo_customer_2" model="res.partner">
+        <field name="name">Công ty TNHH Logistics An Phú</field>
+        <field name="customer_rank">1</field>
+        <field name="email">info@anphulogistics.demo</field>
+        <field name="phone">02838333444</field>
+        <field name="company_type">company</field>
+    </record>
+
+    <record id="partner_demo_customer_3" model="res.partner">
+        <field name="name">Công ty Cổ phần Thăng Long Tech</field>
+        <field name="customer_rank">1</field>
+        <field name="email">sales@thanglongtech.demo</field>
+        <field name="phone">02838555666</field>
+        <field name="company_type">company</field>
+    </record>
+
+    <!-- DEMO PRODUCT -->
+    <record id="product_demo_kpi_service" model="product.product">
+        <field name="name">Gói Tư Vấn Chuyển Đổi Số Doanh Nghiệp SGT</field>
+        <field name="type">service</field>
+        <field name="list_price">10000000</field>
+        <field name="invoice_policy">order</field>
+    </record>
+
+    <!-- DEMO SALES USERS -->
+    <record id="user_sales_a_demo" model="res.users">
+        <field name="name">Nguyễn Văn A</field>
+        <field name="login">sales_a_demo@saigontrade.vn</field>
+        <field name="email">sales_a_demo@saigontrade.vn</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+
+    <record id="user_sales_b_demo" model="res.users">
+        <field name="name">Trần Văn B</field>
+        <field name="login">sales_b_demo@saigontrade.vn</field>
+        <field name="email">sales_b_demo@saigontrade.vn</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+
+    <record id="user_sales_c_demo" model="res.users">
+        <field name="name">Lê Văn C</field>
+        <field name="login">sales_c_demo@saigontrade.vn</field>
+        <field name="email">sales_c_demo@saigontrade.vn</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+
+    <!-- DEMO SALES ORDERS - OCTOBER 2026 -->
+    <!-- Nguyễn Văn A (Target: 500M, Orders: 200M + 220M = 420M) -->
+    <record id="demo_so_user_a_oct_1" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="date_order">2026-10-05 09:30:00</field>
+        <field name="state">sale</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Gói Tư Vấn Chuyển Đổi Số - Giai đoạn 1',
+            'product_uom_qty': 1,
+            'price_unit': 200000000,
+        })]"/>
+    </record>
+
+    <record id="demo_so_user_a_oct_2" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="date_order">2026-10-15 14:00:00</field>
+        <field name="state">sale</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Gói Tư Vấn Chuyển Đổi Số - Giai đoạn 2',
+            'product_uom_qty': 1,
+            'price_unit': 220000000,
+        })]"/>
+    </record>
+
+    <!-- Draft Quotation for A (Must NOT be counted in actual) -->
+    <record id="demo_so_user_a_draft" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="date_order">2026-10-18 10:00:00</field>
+        <field name="state">draft</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Báo giá dự thảo (Không tính vào Actual)',
+            'product_uom_qty': 1,
+            'price_unit': 80000000,
+        })]"/>
+    </record>
+
+    <!-- Cancelled Order for A (Must NOT be counted in actual) -->
+    <record id="demo_so_user_a_cancel" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="date_order">2026-10-19 11:00:00</field>
+        <field name="state">cancel</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Đơn hàng bị hủy (Không tính vào Actual)',
+            'product_uom_qty': 1,
+            'price_unit': 50000000,
+        })]"/>
+    </record>
+
+    <!-- Trần Văn B (Target: 500M, Orders: 300M + 250M = 550M) -->
+    <record id="demo_so_user_b_oct_1" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="date_order">2026-10-08 10:15:00</field>
+        <field name="state">sale</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Hợp đồng triển khai ERP Doanh nghiệp B',
+            'product_uom_qty': 1,
+            'price_unit': 300000000,
+        })]"/>
+    </record>
+
+    <record id="demo_so_user_b_oct_2" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="date_order">2026-10-20 16:30:00</field>
+        <field name="state">sale</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Bảo trì hệ thống ERP 2026-2027',
+            'product_uom_qty': 1,
+            'price_unit': 250000000,
+        })]"/>
+    </record>
+
+    <!-- Lê Văn C (Target: 400M, Order: 300M) -->
+    <record id="demo_so_user_c_oct_1" model="sale.order">
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="date_order">2026-10-12 15:45:00</field>
+        <field name="state">sale</field>
+        <field name="order_line" eval="[(0, 0, {
+            'product_id': ref('product_demo_kpi_service'),
+            'name': 'Hợp đồng Tích hợp Đa kênh Omnichannel',
+            'product_uom_qty': 1,
+            'price_unit': 300000000,
+        })]"/>
+    </record>
+
+    <!-- DEMO CRM LEADS - OCTOBER 2026 -->
+    <!-- User A: 4 Won, 6 Open = 10 total (40% conversion rate) -->
+    <record id="demo_lead_user_a_won_1" model="crm.lead">
+        <field name="name">Cơ hội Chuyển đổi Số Saigon Retail</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-05 10:00:00</field>
+        <field name="expected_revenue">200000000</field>
+    </record>
+    <record id="demo_lead_user_a_won_2" model="crm.lead">
+        <field name="name">Cơ hội Mở rộng Hệ thống Kho Bãi</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-15 15:00:00</field>
+        <field name="expected_revenue">220000000</field>
+    </record>
+    <record id="demo_lead_user_a_won_3" model="crm.lead">
+        <field name="name">Gói đào tạo nhân sự Sales</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-18 09:00:00</field>
+        <field name="expected_revenue">50000000</field>
+    </record>
+    <record id="demo_lead_user_a_won_4" model="crm.lead">
+        <field name="name">Gói tích hợp cổng thanh toán</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-22 14:00:00</field>
+        <field name="expected_revenue">30000000</field>
+    </record>
+
+    <!-- User A Open Leads (6 leads) -->
+    <record id="demo_lead_user_a_open_1" model="crm.lead">
+        <field name="name">Tư vấn bảo mật dữ liệu</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="create_date">2026-10-02 08:00:00</field>
+    </record>
+    <record id="demo_lead_user_a_open_2" model="crm.lead">
+        <field name="name">Nâng cấp cơ sở hạ tầng cloud</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="create_date">2026-10-06 09:00:00</field>
+    </record>
+    <record id="demo_lead_user_a_open_3" model="crm.lead">
+        <field name="name">Giải pháp quản lý nhân sự HRM</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="create_date">2026-10-10 11:00:00</field>
+    </record>
+    <record id="demo_lead_user_a_open_4" model="crm.lead">
+        <field name="name">Phần mềm chấm công thông minh</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="create_date">2026-10-14 13:00:00</field>
+    </record>
+    <record id="demo_lead_user_a_open_5" model="crm.lead">
+        <field name="name">Tích hợp Zalo Mini App</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="create_date">2026-10-17 15:00:00</field>
+    </record>
+    <record id="demo_lead_user_a_open_6" model="crm.lead">
+        <field name="name">Hệ thống báo cáo BI thông minh</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_a_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="create_date">2026-10-21 16:00:00</field>
+    </record>
+
+    <!-- User B: 6 Won, 4 Open = 10 total (60% conversion rate) -->
+    <record id="demo_lead_user_b_won_1" model="crm.lead">
+        <field name="name">Triển khai Odoo Enterprise</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-08 11:00:00</field>
+        <field name="expected_revenue">300000000</field>
+    </record>
+    <record id="demo_lead_user_b_won_2" model="crm.lead">
+        <field name="name">Bảo trì hệ thống ERP định kỳ</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-20 17:00:00</field>
+        <field name="expected_revenue">250000000</field>
+    </record>
+    <record id="demo_lead_user_b_won_3" model="crm.lead">
+        <field name="name">Tư vấn quản trị chuỗi cung ứng</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-11 10:00:00</field>
+        <field name="expected_revenue">80000000</field>
+    </record>
+    <record id="demo_lead_user_b_won_4" model="crm.lead">
+        <field name="name">Tích hợp POS Bán lẻ</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-16 14:00:00</field>
+        <field name="expected_revenue">60000000</field>
+    </record>
+    <record id="demo_lead_user_b_won_5" model="crm.lead">
+        <field name="name">Đồng bộ dữ liệu HubSpot CRM</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-23 15:00:00</field>
+        <field name="expected_revenue">50000000</field>
+    </record>
+    <record id="demo_lead_user_b_won_6" model="crm.lead">
+        <field name="name">Xây dựng báo cáo tài chính tự động</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-25 16:00:00</field>
+        <field name="expected_revenue">40000000</field>
+    </record>
+
+    <!-- User B Open Leads (4 leads) -->
+    <record id="demo_lead_user_b_open_1" model="crm.lead">
+        <field name="name">Hệ thống Quản lý Dự án Scrum</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="create_date">2026-10-04 09:00:00</field>
+    </record>
+    <record id="demo_lead_user_b_open_2" model="crm.lead">
+        <field name="name">Nâng cấp phiên bản Odoo 19</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="create_date">2026-10-09 10:00:00</field>
+    </record>
+    <record id="demo_lead_user_b_open_3" model="crm.lead">
+        <field name="name">Dịch vụ DevOps &amp; CI/CD</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="create_date">2026-10-13 11:00:00</field>
+    </record>
+    <record id="demo_lead_user_b_open_4" model="crm.lead">
+        <field name="name">Tối ưu hóa Database PostgreSQL</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_b_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="create_date">2026-10-18 14:00:00</field>
+    </record>
+
+    <!-- User C: 3 Won, 7 Open = 10 total (30% conversion rate) -->
+    <record id="demo_lead_user_c_won_1" model="crm.lead">
+        <field name="name">Tư vấn Chuyển đổi Số Thăng Long</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-12 16:00:00</field>
+        <field name="expected_revenue">300000000</field>
+    </record>
+    <record id="demo_lead_user_c_won_2" model="crm.lead">
+        <field name="name">Tích hợp Hóa đơn điện tử</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-14 11:00:00</field>
+        <field name="expected_revenue">30000000</field>
+    </record>
+    <record id="demo_lead_user_c_won_3" model="crm.lead">
+        <field name="name">Hệ thống quét CV tuyển dụng AI</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="date_closed">2026-10-24 15:00:00</field>
+        <field name="expected_revenue">40000000</field>
+    </record>
+
+    <!-- User C Open Leads (7 leads) -->
+    <record id="demo_lead_user_c_open_1" model="crm.lead">
+        <field name="name">Giải pháp quản lý kho mã vạch</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="create_date">2026-10-03 08:30:00</field>
+    </record>
+    <record id="demo_lead_user_c_open_2" model="crm.lead">
+        <field name="name">Tích hợp thanh toán QR VietQR</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="create_date">2026-10-07 10:00:00</field>
+    </record>
+    <record id="demo_lead_user_c_open_3" model="crm.lead">
+        <field name="name">Hệ thống bảo hành điện tử</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="create_date">2026-10-11 13:00:00</field>
+    </record>
+    <record id="demo_lead_user_c_open_4" model="crm.lead">
+        <field name="name">Giải pháp SMS Brandname</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="create_date">2026-10-15 14:00:00</field>
+    </record>
+    <record id="demo_lead_user_c_open_5" model="crm.lead">
+        <field name="name">Hệ thống ticket chăm sóc khách hàng</field>
+        <field name="partner_id" ref="partner_demo_customer_2"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="create_date">2026-10-19 16:00:00</field>
+    </record>
+    <record id="demo_lead_user_c_open_6" model="crm.lead">
+        <field name="name">Phần mềm quản trị tài sản cố định</field>
+        <field name="partner_id" ref="partner_demo_customer_3"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="create_date">2026-10-22 17:00:00</field>
+    </record>
+    <record id="demo_lead_user_c_open_7" model="crm.lead">
+        <field name="name">Cổng thông tin khách hàng B2B</field>
+        <field name="partner_id" ref="partner_demo_customer_1"/>
+        <field name="user_id" ref="user_sales_c_demo"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="create_date">2026-10-26 10:00:00</field>
+    </record>
+
+    <!-- DEMO KPI RECORDS - OCTOBER 2026 -->
+    <!-- User A: Target 500M, Target Deals: 5 -->
+    <record id="demo_kpi_user_a_oct_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_a_demo"/>
+        <field name="month">2026-10-01</field>
+        <field name="target_revenue">500000000</field>
+        <field name="target_deals">5</field>
+    </record>
+
+    <!-- User B: Target 500M, Target Deals: 5 -->
+    <record id="demo_kpi_user_b_oct_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_b_demo"/>
+        <field name="month">2026-10-01</field>
+        <field name="target_revenue">500000000</field>
+        <field name="target_deals">5</field>
+    </record>
+
+    <!-- User C: Target 400M, Target Deals: 4 -->
+    <record id="demo_kpi_user_c_oct_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_c_demo"/>
+        <field name="month">2026-10-01</field>
+        <field name="target_revenue">400000000</field>
+        <field name="target_deals">4</field>
+    </record>
+
+    <!-- DEMO PAST MONTH: SEPTEMBER 2026 -->
+    <record id="demo_kpi_user_a_sep_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_a_demo"/>
+        <field name="month">2026-09-01</field>
+        <field name="target_revenue">450000000</field>
+        <field name="target_deals">5</field>
+    </record>
+
+    <record id="demo_kpi_user_b_sep_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_b_demo"/>
+        <field name="month">2026-09-01</field>
+        <field name="target_revenue">450000000</field>
+        <field name="target_deals">5</field>
+    </record>
+
+    <record id="demo_kpi_user_c_sep_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_c_demo"/>
+        <field name="month">2026-09-01</field>
+        <field name="target_revenue">350000000</field>
+        <field name="target_deals">4</field>
+    </record>
+
+    <!-- DEMO PAST MONTH: AUGUST 2026 -->
+    <record id="demo_kpi_user_a_aug_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_a_demo"/>
+        <field name="month">2026-08-01</field>
+        <field name="target_revenue">400000000</field>
+        <field name="target_deals">4</field>
+    </record>
+
+    <record id="demo_kpi_user_b_aug_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_b_demo"/>
+        <field name="month">2026-08-01</field>
+        <field name="target_revenue">400000000</field>
+        <field name="target_deals">4</field>
+    </record>
+
+    <record id="demo_kpi_user_c_aug_2026" model="sgt.sales.kpi">
+        <field name="salesperson_id" ref="user_sales_c_demo"/>
+        <field name="month">2026-08-01</field>
+        <field name="target_revenue">300000000</field>
+        <field name="target_deals">3</field>
+    </record>
+</odoo>

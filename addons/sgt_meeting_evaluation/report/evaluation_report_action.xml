@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_meeting_evaluation" model="ir.actions.report">
+        <field name="name">Phiếu Đánh Giá Tác Phong Meeting (PDF)</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_meeting_evaluation.report_meeting_evaluation_document</field>
+        <field name="report_file">sgt_meeting_evaluation.report_meeting_evaluation_document</field>
+        <field name="print_report_name">'Phieu_Danh_Gia_Meeting_' + (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_meeting_evaluation"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_meeting_evaluation"/>
+    </record>
+</odoo>

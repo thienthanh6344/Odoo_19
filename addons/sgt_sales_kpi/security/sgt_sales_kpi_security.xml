@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Group: Sales KPI User -->
+    <record id="group_sales_kpi_user" model="res.groups">
+        <field name="name">Sales KPI: User (Own Documents)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Group: Sales KPI Manager -->
+    <record id="group_sales_kpi_manager" model="res.groups">
+        <field name="name">Sales KPI: Manager (All Documents)</field>
+        <field name="implied_ids" eval="[(4, ref('group_sales_kpi_user'))]"/>
+    </record>
+
+    <!-- Implicit assignment from standard sales groups -->
+    <record id="sales_team.group_sale_salesman" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_sales_kpi_user'))]"/>
+    </record>
+
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_sales_kpi_manager'))]"/>
+    </record>
+
+    <!-- Record Rules -->
+    <data noupdate="1">
+        <record id="rule_sales_kpi_user_own" model="ir.rule">
+            <field name="name">Sales KPI User: Read Own KPI Only</field>
+            <field name="model_id" ref="model_sgt_sales_kpi"/>
+            <field name="domain_force">[('salesperson_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_sales_kpi_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_sales_kpi_manager_all" model="ir.rule">
+            <field name="name">Sales KPI Manager: Full Access All KPIs</field>
+            <field name="model_id" ref="model_sgt_sales_kpi"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_sales_kpi_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

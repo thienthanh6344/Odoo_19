@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- FORM VIEW: SGT.EVENT -->
+    <record id="view_sgt_event_form" model="ir.ui.view">
+        <field name="name">sgt.event.form</field>
+        <field name="model">sgt.event</field>
+        <field name="arch" type="xml">
+            <form string="Sự kiện &amp; Hội chợ">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,planned,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="lead_count" widget="statinfo" string="Leads"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Tên Sự Kiện / Triển Lãm"/>
+                        <h1>
+                            <field name="name" placeholder="VD: Vietnam Expo 2026"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông Tin Tổ Chức">
+                            <field name="code" placeholder="VD: VNEXPO-26"/>
+                            <field name="location" placeholder="VD: SECC Quận 7, TP.HCM"/>
+                            <field name="country_id" options="{'no_create': True}"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Thời Gian &amp; Chi Phí Đầu Tư">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="budget" widget="monetary"/>
+                            <field name="cost" widget="monetary" string="Chi Phí Thực Tế (Cost)"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Hiệu Quả Kinh Doanh &amp; Chỉ Số ROI" name="roi_metrics">
+                            <group>
+                                <group string="Chỉ Số Chuyển Đổi (Funnel Metrics)">
+                                    <field name="lead_count"/>
+                                    <field name="contact_count"/>
+                                    <field name="won_count"/>
+                                    <field name="conversion_rate" widget="percentage"/>
+                                </group>
+                                <group string="Doanh Thu &amp; Hiệu Suất Đầu Tư (ROI)">
+                                    <field name="won_revenue" widget="monetary"/>
+                                    <field name="cost" widget="monetary" string="Tổng Chi Phí"/>
+                                    <field name="net_profit" widget="monetary" string="Lợi Nhuận Ròng (Net)"/>
+                                    <field name="roi" string="Tỷ Lệ ROI (%)"/>
+                                    <field name="cost_per_lead" widget="monetary" string="Chi Phí / Lead (CPL)"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Mô Tả &amp; Đánh Giá" name="description">
+                            <field name="description" placeholder="Nhập ghi chú, mục tiêu hoặc đánh giá chất lượng hội chợ..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- LIST / TREE VIEW: SGT.EVENT -->
+    <record id="view_sgt_event_list" model="ir.ui.view">
+        <field name="name">sgt.event.list</field>
+        <field name="model">sgt.event</field>
+        <field name="arch" type="xml">
+            <list string="Danh Mục Sự Kiện / Hội Chợ" decoration-success="roi &gt; 0" decoration-warning="roi &lt;= 0">
+                <field name="name" string="Tên Sự Kiện"/>
+                <field name="code" optional="show"/>
+                <field name="date_start" string="Bắt Đầu"/>
+                <field name="location" optional="show"/>
+                <field name="lead_count" string="Số Leads" sum="Tổng Leads"/>
+                <field name="won_count" string="Won Deals" sum="Tổng Won"/>
+                <field name="won_revenue" string="Doanh Thu Won" widget="monetary" sum="Tổng Doanh Thu"/>
+                <field name="cost" string="Chi Phí" widget="monetary" sum="Tổng Chi Phí"/>
+                <field name="net_profit" string="Lợi Nhuận" widget="monetary" sum="Tổng Lợi Nhuận"/>
+                <field name="roi" string="ROI (%)"/>
+                <field name="conversion_rate" string="Tỷ Lệ Chốt (%)"/>
+                <field name="state" widget="badge" decoration-info="state == 'planned'" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ACTION WINDOW: SGT.EVENT -->
+    <record id="action_sgt_event" model="ir.actions.act_window">
+        <field name="name">Danh Mục Sự Kiện &amp; Hội Chợ</field>
+        <field name="res_model">sgt.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo mới sự kiện hoặc hội chợ triển lãm đầu tiên của SaigonTrade!
+            </p>
+        </field>
+    </record>
+
+    <!-- MENU ITEM: CRM -> Cấu hình -> Danh Mục Sự Kiện -->
+    <menuitem
+        id="menu_sgt_event_crm_config"
+        name="Danh Mục Sự Kiện / Hội Chợ"
+        parent="crm.crm_menu_config"
+        action="action_sgt_event"
+        sequence="50"/>
+</odoo>

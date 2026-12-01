@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Overdue Deal Escalation Email Template -->
+        <record id="mail_template_deal_overdue" model="mail.template">
+            <field name="name">CRM: Stagnant Deal Overdue Escalation</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="subject">[CẢNH BÁO QUÁ HẠN GIAI ĐOẠN] Deal "{{ object.name }}" đã nằm {{ object.age_days }} ngày tại {{ object.stage_id.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+            <field name="email_to">{{ (object.stage_id.manager_id.email_formatted or object.team_id.user_id.email_formatted or object.user_id.email_formatted) }}</field>
+            <field name="email_cc">{{ object.user_id.email_formatted if object.user_id else '' }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #333333; max-width: 650px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
+    <div style="background-color: #dc3545; color: #ffffff; padding: 18px 24px;">
+        <h2 style="margin: 0; font-size: 18px;">⚠️ CẢNH BÁO QUÁ HẠN TIẾN TRÌNH BÁN HÀNG</h2>
+        <p style="margin: 4px 0 0 0; font-size: 13px; opacity: 0.9;">Phát hiện cơ hội kinh doanh nằm quá lâu tại một giai đoạn (SLA Exceeded)</p>
+    </div>
+    
+    <div style="padding: 24px;">
+        <p>Kính gửi <strong><t t-out="object.stage_id.manager_id.name or object.team_id.user_id.name or 'Quản lý Kinh Doanh'"/></strong>,</p>
+        
+        <p>Hệ thống ghi nhận cơ hội sau đây đã vượt quá thời gian lưu chuyển cho phép tại giai đoạn hiện tại:</p>
+        
+        <table style="width: 100%; border-collapse: collapse; margin: 18px 0; background-color: #f9fbfd;">
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold; width: 35%;">Tên Cơ Hội / Deal:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; color: #0d6efd; font-weight: bold;"><t t-out="object.name"/></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold;">Khách Hàng:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;"><t t-out="object.partner_id.name or 'Chưa xác định'"/></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold;">Giai Đoạn Hiện Tại:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;"><t t-out="object.stage_id.name"/></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold;">Thời Gian Nằm Tại Stage:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; color: #dc3545; font-weight: bold;">
+                    <t t-out="object.age_days"/> ngày (Vượt quy định <t t-out="object.days_overdue"/> ngày / Ngưỡng SLA: <t t-out="object.stage_id.max_days"/> ngày)
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold;">Doanh Thu Dự Kiến:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; color: #198754; font-weight: bold;">
+                    <t t-out="format_amount(object.expected_revenue, object.company_currency or object.company_id.currency_id)"/>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold;">Salesperson Phụ Trách:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;"><t t-out="object.user_id.name or 'Chưa phân công'"/></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: bold;">Ngày Vào Stage:</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;"><t t-out="format_datetime(object.entered_stage_date)"/></td>
+            </tr>
+        </table>
+        
+        <p style="margin-top: 20px;">Đề nghị Quản lý và Salesperson kiểm tra nguyên nhân nghẽn tiến trình, liên hệ hỗ trợ khách hàng hoặc cập nhật trạng thái mới nhất cho deal này.</p>
+        
+        <div style="text-align: center; margin: 28px 0 10px 0;">
+            <a t-attf-href="/web#id={{ object.id }}&amp;model=crm.lead&amp;view_type=form"
+               style="background-color: #0d6efd; color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
+                Xem Chi Tiết Deal Trên Odoo
+            </a>
+        </div>
+    </div>
+    
+    <div style="background-color: #f1f5f9; padding: 12px 24px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
+        Hệ thống Tự động Cảnh báo Sales Pipeline Aging &amp; Bottleneck Detection - Smart Green Tech
+    </div>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

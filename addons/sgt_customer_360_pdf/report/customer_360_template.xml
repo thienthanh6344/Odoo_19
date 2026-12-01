@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Template chính Báo cáo Hồ Sơ Customer 360 PDF -->
+        <template id="report_customer_360_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="data" t-value="doc.get_customer_360_data()"/>
+                    <div class="article" style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 11px; line-height: 1.4; color: #1e293b; background: #ffffff; padding: 0;">
+                        
+                        <!-- HEADER CÔNG TY & TIÊU ĐỀ BÁO CÁO -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; border-bottom: 2px solid #1e3a8a; padding-bottom: 8px;">
+                            <tr>
+                                <td style="width: 55%; vertical-align: top;">
+                                    <div style="display: flex; align-items: center;">
+                                        <t t-if="data.get('saigon_trade_logo')">
+                                            <img t-att-src="'data:image/png;base64,' + data['saigon_trade_logo']" style="max-height: 48px; max-width: 170px; margin-right: 12px; vertical-align: middle;" alt="SaigonTrade Logo"/>
+                                        </t>
+                                        <div style="display: inline-block; vertical-align: middle;">
+                                            <div style="font-size: 14px; font-weight: bold; color: #1e3a8a; letter-spacing: 0.5px;">CÔNG TY CP THƯƠNG MẠI DỊCH VỤ SAIGONTRADE</div>
+                                            <div style="font-size: 9px; color: #64748b;">Hệ thống Quản Trị Khách Hàng CRM Toàn Diện | Báo Cáo Chiến Lược</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="width: 45%; vertical-align: top; text-align: right;">
+                                    <div style="display: inline-block; background: #1e3a8a; color: #ffffff; font-weight: bold; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">
+                                        HỒ SƠ KHÁCH HÀNG 360°
+                                    </div>
+                                    <div style="font-size: 9px; color: #475569;">
+                                        <strong>Mã hồ sơ:</strong> SGT-C360-<t t-esc="data['profile']['id']"/> | 
+                                        <strong>Thời gian:</strong> <t t-esc="data['report_date']"/>
+                                    </div>
+                                    <div style="font-size: 9px; color: #64748b;">
+                                        <strong>Người xuất:</strong> <t t-esc="user.name"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- SECTION 1: HỒ SƠ ĐỊNH DANH KHÁCH HÀNG (CUSTOMER PROFILE) -->
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; border-radius: 4px; padding: 10px 14px; margin-bottom: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px; margin-bottom: 8px;">
+                                <div>
+                                    <span style="font-size: 14px; font-weight: bold; color: #1e3a8a;"><t t-esc="data['profile']['name']"/></span>
+                                    <t t-if="data['profile']['company_name'] and data['profile']['company_name'] != data['profile']['name']">
+                                        <span style="font-size: 11px; color: #475569; margin-left: 6px;">(<t t-esc="data['profile']['company_name']"/>)</span>
+                                    </t>
+                                </div>
+                                <div>
+                                    <span style="background: #e0e7ff; color: #3730a3; font-weight: bold; font-size: 9.5px; padding: 3px 8px; border-radius: 12px; border: 1px solid #c7d2fe;">
+                                        <t t-esc="data['profile']['segment']"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                                <tr>
+                                    <td style="width: 50%; vertical-align: top; padding-right: 10px;">
+                                        <div style="margin-bottom: 4px;"><strong>Mã khách hàng:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['ref']"/></span></div>
+                                        <div style="margin-bottom: 4px;"><strong>Mã số thuế:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['vat']"/></span></div>
+                                        <div style="margin-bottom: 4px;"><strong>Phụ trách kinh doanh:</strong> <span style="color: #1e3a8a; font-weight: bold;"><t t-esc="data['profile']['salesperson']"/></span></div>
+                                        <div><strong>Chức vụ / Bộ phận:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['job_title']"/></span></div>
+                                    </td>
+                                    <td style="width: 50%; vertical-align: top;">
+                                        <div style="margin-bottom: 4px;"><strong>Điện thoại:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['phone']"/></span> <t t-if="data['profile']['mobile'] and data['profile']['mobile'] != '---'"> / <t t-esc="data['profile']['mobile']"/></t></div>
+                                        <div style="margin-bottom: 4px;"><strong>Email:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['email']"/></span></div>
+                                        <div style="margin-bottom: 4px;"><strong>Website:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['website']"/></span></div>
+                                        <div><strong>Địa chỉ:</strong> <span style="color: #0f172a;"><t t-esc="data['profile']['address']"/></span></div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- SECTION 2: CHỈ SỐ HOẠT ĐỘNG CỐT LÕI (KPI SUMMARY CARDS) -->
+                        <table style="width: 100%; border-collapse: separate; border-spacing: 6px; margin-bottom: 12px;">
+                            <tr>
+                                <!-- KPI 1: Doanh thu -->
+                                <td style="width: 25%; background: #eff6ff; border: 1px solid #bfdbfe; border-top: 3px solid #2563eb; border-radius: 4px; padding: 8px 10px; vertical-align: top;">
+                                    <div style="font-size: 8.5px; font-weight: bold; color: #1e40af; text-transform: uppercase;">Tổng Doanh Thu</div>
+                                    <div style="font-size: 14px; font-weight: bold; color: #1e3a8a; margin: 3px 0;"><t t-esc="data['kpis']['total_revenue']"/></div>
+                                    <div style="font-size: 8px; color: #64748b;"><t t-esc="data['kpis']['total_orders']"/> đơn hàng đã chốt</div>
+                                </td>
+                                <!-- KPI 2: Dư nợ & Quá hạn -->
+                                <td style="width: 25%; background: #fef2f2; border: 1px solid #fecaca; border-top: 3px solid #dc2626; border-radius: 4px; padding: 8px 10px; vertical-align: top;">
+                                    <div style="font-size: 8.5px; font-weight: bold; color: #991b1b; text-transform: uppercase;">Dư Nợ Phải Thu</div>
+                                    <div style="font-size: 14px; font-weight: bold; color: #b91c1c; margin: 3px 0;"><t t-esc="data['kpis']['total_receivable']"/></div>
+                                    <div style="font-size: 8px; color: #dc2626; font-weight: bold;">Quá hạn: <t t-esc="data['kpis']['total_overdue']"/></div>
+                                </td>
+                                <!-- KPI 3: Pipeline & Win rate -->
+                                <td style="width: 25%; background: #f0fdf4; border: 1px solid #bbf7d0; border-top: 3px solid #16a34a; border-radius: 4px; padding: 8px 10px; vertical-align: top;">
+                                    <div style="font-size: 8.5px; font-weight: bold; color: #166534; text-transform: uppercase;">Tỷ Lệ Thắng Deal</div>
+                                    <div style="font-size: 14px; font-weight: bold; color: #15803d; margin: 3px 0;"><t t-esc="data['kpis']['win_rate']"/></div>
+                                    <div style="font-size: 8px; color: #64748b;">Đang mở: <t t-esc="data['kpis']['pipeline_value']"/></div>
+                                </td>
+                                <!-- KPI 4: Chăm sóc & Tương tác -->
+                                <td style="width: 25%; background: #fffbeb; border: 1px solid #fde68a; border-top: 3px solid #d97706; border-radius: 4px; padding: 8px 10px; vertical-align: top;">
+                                    <div style="font-size: 8.5px; font-weight: bold; color: #92400e; text-transform: uppercase;">Tương Tác Gần Nhất</div>
+                                    <div style="font-size: 13px; font-weight: bold; color: #b45309; margin: 3px 0;"><t t-esc="data['kpis']['last_contact']"/></div>
+                                    <div style="font-size: 8px; color: #64748b;"><t t-esc="data['kpis']['open_activities']"/> hoạt động cần xử lý</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- SECTION 3: BIỂU ĐỒ DOANH SỐ 12 THÁNG (12-MONTH REVENUE TREND VECTOR SVG) -->
+                        <div style="border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 10px; margin-bottom: 12px; background: #ffffff;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <div style="font-size: 10.5px; font-weight: bold; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px;">
+                                    ★ Biểu Đồ Xu Hướng Doanh Số 12 Tháng Gần Nhất
+                                </div>
+                                <div style="font-size: 8.5px; color: #64748b;">
+                                    <span style="display: inline-block; width: 10px; height: 8px; background: #2563eb; border-radius: 2px; margin-right: 3px; vertical-align: middle;"></span> Doanh số (VND)
+                                    <span style="display: inline-block; width: 12px; height: 2px; background: #f59e0b; margin: 0 3px 0 8px; vertical-align: middle;"></span> Xu hướng
+                                </div>
+                            </div>
+                            <div style="width: 100%; text-align: center;">
+                                <img t-att-src="data['revenue_trend_svg']" style="width: 100%; height: auto; max-height: 185px; display: block; margin: 0 auto;" alt="12-Month Revenue Trend"/>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 4: CRM DEALS & CƠ HỘI BÁN HÀNG -->
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-size: 10.5px; font-weight: bold; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; border-bottom: 1.5px solid #1e3a8a; padding-bottom: 3px;">
+                                1. Cơ Hội Bán Hàng CRM &amp; Pipeline (<t t-esc="len(data['deals'])"/>/<t t-esc="data['kpis']['total_deals']"/>)
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; color: #334155; border-bottom: 1px solid #cbd5e1;">
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold;">Tên Cơ Hội / Deal</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 75px;">Ngày Tạo</th>
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold; width: 105px;">Giai Đoạn</th>
+                                        <th style="padding: 5px 6px; text-align: right; font-weight: bold; width: 95px;">Doanh Thu Kỳ Vọng</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 45px;">XS</th>
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold; width: 95px;">Phụ Trách</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 80px;">Trạng Thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="not data['deals']">
+                                        <tr>
+                                            <td colspan="7" style="padding: 8px; text-align: center; color: #94a3b8; font-style: italic;">Chưa ghi nhận cơ hội bán hàng CRM nào cho khách hàng này.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="data['deals']" t-as="deal">
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                            <td style="padding: 4px 6px; color: #0f172a; font-weight: 500;"><t t-esc="deal['name']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center; color: #475569;"><t t-esc="deal['date']"/></td>
+                                            <td style="padding: 4px 6px; color: #334155;"><t t-esc="deal['stage']"/></td>
+                                            <td style="padding: 4px 6px; text-align: right; font-weight: bold; color: #1e3a8a;"><t t-esc="deal['expected_revenue']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center; color: #475569;"><t t-esc="deal['probability']"/></td>
+                                            <td style="padding: 4px 6px; color: #334155;"><t t-esc="deal['salesperson']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center;">
+                                                <span t-attf-style="display: inline-block; padding: 2px 6px; border-radius: 8px; font-size: 8.5px; font-weight: bold; background: #{deal['badge_bg']}; color: #{deal['badge_color']};">
+                                                    <t t-esc="deal['badge']"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- SECTION 5: ĐƠN HÀNG BÁN GẦN NHẤT (SALE ORDERS) -->
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-size: 10.5px; font-weight: bold; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; border-bottom: 1.5px solid #1e3a8a; padding-bottom: 3px;">
+                                2. Lịch Sử Đơn Hàng Bán Gần Nhất (<t t-esc="len(data['orders'])"/> đơn hàng)
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; color: #334155; border-bottom: 1px solid #cbd5e1;">
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold; width: 110px;">Mã Đơn Hàng</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 85px;">Ngày Đặt</th>
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold;">Nhân Viên Phụ Trách</th>
+                                        <th style="padding: 5px 6px; text-align: right; font-weight: bold; width: 120px;">Tổng Giá Trị (VND)</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 95px;">Tình Trạng</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="not data['orders']">
+                                        <tr>
+                                            <td colspan="5" style="padding: 8px; text-align: center; color: #94a3b8; font-style: italic;">Chưa ghi nhận đơn hàng bán nào.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="data['orders']" t-as="order_item">
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                            <td style="padding: 4px 6px; font-weight: bold; color: #0f172a;"><t t-esc="order_item['name']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center; color: #475569;"><t t-esc="order_item['date']"/></td>
+                                            <td style="padding: 4px 6px; color: #334155;"><t t-esc="order_item['salesperson']"/></td>
+                                            <td style="padding: 4px 6px; text-align: right; font-weight: bold; color: #1e3a8a;"><t t-esc="order_item['amount_total']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center;">
+                                                <span t-attf-style="display: inline-block; padding: 2px 6px; border-radius: 8px; font-size: 8.5px; font-weight: bold; background: #{order_item['state_bg']}; color: #{order_item['state_color']};">
+                                                    <t t-esc="order_item['state_label']"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- SECTION 6: HÓA ĐƠN & CÔNG NỢ (INVOICES & RECEIVABLES) -->
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-size: 10.5px; font-weight: bold; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; border-bottom: 1.5px solid #1e3a8a; padding-bottom: 3px;">
+                                3. Hóa Đơn Bán &amp; Tình Trạng Công Nợ (<t t-esc="len(data['invoices'])"/> hóa đơn)
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; color: #334155; border-bottom: 1px solid #cbd5e1;">
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold; width: 110px;">Số Hóa Đơn</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 80px;">Ngày Lập</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 80px;">Hạn TT</th>
+                                        <th style="padding: 5px 6px; text-align: right; font-weight: bold; width: 105px;">Tổng Tiền</th>
+                                        <th style="padding: 5px 6px; text-align: right; font-weight: bold; width: 105px;">Còn Cần Thu</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 105px;">Thanh Toán</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="not data['invoices']">
+                                        <tr>
+                                            <td colspan="6" style="padding: 8px; text-align: center; color: #94a3b8; font-style: italic;">Chưa ghi nhận hóa đơn bán nào.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="data['invoices']" t-as="inv">
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                            <td style="padding: 4px 6px; font-weight: bold; color: #0f172a;"><t t-esc="inv['name']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center; color: #475569;"><t t-esc="inv['invoice_date']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center;">
+                                                <t t-if="inv['is_overdue']">
+                                                    <span style="color: #dc2626; font-weight: bold;"><t t-esc="inv['invoice_date_due']"/> (!)</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span style="color: #475569;"><t t-esc="inv['invoice_date_due']"/></span>
+                                                </t>
+                                            </td>
+                                            <td style="padding: 4px 6px; text-align: right; font-weight: 500; color: #0f172a;"><t t-esc="inv['amount_total']"/></td>
+                                            <td style="padding: 4px 6px; text-align: right; font-weight: bold; color: #b91c1c;"><t t-esc="inv['amount_residual']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center;">
+                                                <span t-attf-style="display: inline-block; padding: 2px 6px; border-radius: 8px; font-size: 8.5px; font-weight: bold; background: #{inv['payment_bg']}; color: #{inv['payment_color']};">
+                                                    <t t-esc="inv['payment_label']"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- SECTION 7: HOẠT ĐỘNG CHĂM SÓC (ACTIVITIES & LAST CONTACT) -->
+                        <div style="margin-bottom: 14px;">
+                            <div style="font-size: 10.5px; font-weight: bold; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; border-bottom: 1.5px solid #1e3a8a; padding-bottom: 3px;">
+                                4. Kế Hoạch Hoạt Động &amp; Chăm Sóc Khách Hàng
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; color: #334155; border-bottom: 1px solid #cbd5e1;">
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold; width: 100px;">Loại Hoạt Động</th>
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold;">Tóm Tắt Nội Dung / Ghi Chú</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 85px;">Hạn Xử Lý</th>
+                                        <th style="padding: 5px 6px; text-align: left; font-weight: bold; width: 105px;">Phụ Trách</th>
+                                        <th style="padding: 5px 6px; text-align: center; font-weight: bold; width: 80px;">Tình Trạng</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="not data['activities']">
+                                        <tr>
+                                            <td colspan="5" style="padding: 8px; text-align: center; color: #94a3b8; font-style: italic;">Không có hoạt động chăm sóc nào đang chờ xử lý.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="data['activities']" t-as="act">
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                            <td style="padding: 4px 6px; font-weight: 500; color: #0f172a;"><t t-esc="act['type']"/></td>
+                                            <td style="padding: 4px 6px; color: #334155;"><t t-esc="act['summary']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center; color: #475569;"><t t-esc="act['deadline']"/></td>
+                                            <td style="padding: 4px 6px; color: #334155;"><t t-esc="act['user']"/></td>
+                                            <td style="padding: 4px 6px; text-align: center;">
+                                                <span t-attf-style="display: inline-block; padding: 2px 6px; border-radius: 8px; font-size: 8.5px; font-weight: bold; background: #{act['state_bg']}; color: #{act['state_color']};">
+                                                    <t t-esc="act['state']"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- SECTION 8: ĐÁNH GIÁ SỨC KHỎE TÀI KHOẢN & KÝ DUYỆT -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 9.5px; page-break-inside: avoid;">
+                            <tr>
+                                <td style="width: 40%; vertical-align: top; padding-right: 15px;">
+                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 10px;">
+                                        <div style="font-weight: bold; color: #1e3a8a; margin-bottom: 4px; text-transform: uppercase;">Đánh Giá Sức Khỏe Khách Hàng</div>
+                                        <div style="margin-bottom: 2px;">• <strong>Mức độ gắn kết:</strong> <span style="color: #15803d; font-weight: bold;">Tích Cực (Tier 1)</span></div>
+                                        <div style="margin-bottom: 2px;">• <strong>Rủi ro công nợ:</strong> 
+                                            <t t-if="data['kpis']['total_overdue'] != '0 ₫'">
+                                                <span style="color: #dc2626; font-weight: bold;">Cần Theo Dõi Kỹ (Có nợ quá hạn)</span>
+                                            </t>
+                                            <t t-else="">
+                                                <span style="color: #15803d; font-weight: bold;">An Toàn (Không có nợ quá hạn)</span>
+                                            </t>
+                                        </div>
+                                        <div>• <strong>Chiến lược tiếp theo:</strong> Đẩy mạnh Upsell / Cross-sell dịch vụ mới.</div>
+                                    </div>
+                                </td>
+                                <td style="width: 30%; vertical-align: top; text-align: center;">
+                                    <div style="font-weight: bold; color: #334155; margin-bottom: 40px;">NGƯỜI LẬP HỒ SƠ</div>
+                                    <div style="font-weight: bold; color: #1e3a8a;"><t t-esc="user.name"/></div>
+                                    <div style="font-size: 8.5px; color: #64748b;">Chuyên viên Quản trị Khách hàng</div>
+                                </td>
+                                <td style="width: 30%; vertical-align: top; text-align: center;">
+                                    <div style="font-weight: bold; color: #334155; margin-bottom: 40px;">GIÁM ĐỐC KINH DOANH</div>
+                                    <div style="font-weight: bold; color: #1e3a8a;">Lê Quốc Tuấn</div>
+                                    <div style="font-size: 8.5px; color: #64748b;">Phó Giám Đốc Phụ Trách Kinh Doanh</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- FOOTER BÁO CÁO -->
+                        <div style="margin-top: 20px; pt-2; border-top: 1px solid #e2e8f0; font-size: 8px; color: #94a3b8; text-align: center;">
+                            Hồ sơ tổng hợp Customer 360 được trích xuất tự động từ Hệ thống SaigonTrade ERP. Thông tin mang tính chất bảo mật nội bộ doanh nghiệp.
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

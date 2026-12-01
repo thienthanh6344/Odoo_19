@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TOP-LEVEL ROOT MENU: Sales KPI -->
+    <menuitem id="menu_sgt_sales_kpi_root"
+              name="Sales KPI"
+              web_icon="fa fa-line-chart,#10b981,#ffffff"
+              sequence="25"
+              groups="sgt_sales_kpi.group_sales_kpi_user"/>
+
+    <!-- 1. DASHBOARD -->
+    <menuitem id="menu_sgt_sales_kpi_dashboard"
+              name="Dashboard"
+              parent="menu_sgt_sales_kpi_root"
+              action="action_sgt_sales_kpi_dashboard"
+              sequence="5"
+              groups="sgt_sales_kpi.group_sales_kpi_user"/>
+
+    <!-- 2. KPI SUBMENU -->
+    <menuitem id="menu_sgt_sales_kpi_management"
+              name="KPI"
+              parent="menu_sgt_sales_kpi_root"
+              sequence="10"
+              groups="sgt_sales_kpi.group_sales_kpi_user"/>
+
+    <menuitem id="menu_sgt_sales_kpi_list_view"
+              name="KPI List"
+              parent="menu_sgt_sales_kpi_management"
+              action="action_sgt_sales_kpi"
+              sequence="10"
+              groups="sgt_sales_kpi.group_sales_kpi_user"/>
+
+    <menuitem id="menu_sgt_sales_kpi_pivot_view"
+              name="KPI Pivot"
+              parent="menu_sgt_sales_kpi_management"
+              action="action_sgt_sales_kpi_pivot"
+              sequence="20"
+              groups="sgt_sales_kpi.group_sales_kpi_user"/>
+
+    <!-- 3. CONFIGURATION -->
+    <menuitem id="menu_sgt_sales_kpi_config_menu"
+              name="Configuration"
+              parent="menu_sgt_sales_kpi_root"
+              sequence="90"
+              groups="sgt_sales_kpi.group_sales_kpi_manager"/>
+
+    <menuitem id="menu_sgt_sales_kpi_monthly_targets"
+              name="Monthly Targets"
+              parent="menu_sgt_sales_kpi_config_menu"
+              action="action_sgt_sales_kpi_config"
+              sequence="10"
+              groups="sgt_sales_kpi.group_sales_kpi_manager"/>
+
+    <!-- INTEGRATION INTO CORE SALES MENU (Reporting -> Sales KPI) -->
+    <menuitem id="menu_sale_report_sales_kpi"
+              name="Sales KPI Dashboard"
+              parent="sale.menu_sale_report"
+              action="action_sgt_sales_kpi_dashboard"
+              sequence="15"
+              groups="sgt_sales_kpi.group_sales_kpi_user"/>
+</odoo>

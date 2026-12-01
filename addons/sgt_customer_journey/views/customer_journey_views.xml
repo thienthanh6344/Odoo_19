@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_sgt_customer_journey_tree" model="ir.ui.view">
+        <field name="name">sgt.customer.journey.list</field>
+        <field name="model">sgt.customer.journey</field>
+        <field name="arch" type="xml">
+            <list string="Customer Journey Events" decoration-success="stage == 'repeat_purchase' or event_type == 'won'" decoration-info="stage == 'sale'" decoration-warning="event_type == 'lost'" decoration-primary="stage == 'lead'" default_order="datetime desc, id desc">
+                <field name="datetime"/>
+                <field name="customer_id"/>
+                <field name="stage" widget="badge" decoration-info="stage == 'sale'" decoration-success="stage == 'repeat_purchase'" decoration-primary="stage == 'lead'" decoration-muted="stage == 'contact'"/>
+                <field name="event_type" widget="badge" decoration-success="event_type in ('won', 'invoice_paid')" decoration-danger="event_type == 'lost'"/>
+                <field name="name"/>
+                <field name="record_name"/>
+                <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="duration_display"/>
+                <field name="salesperson_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="source_id" optional="hide"/>
+                <field name="campaign_id" optional="hide"/>
+                <field name="is_repeat_purchase" widget="boolean_toggle" optional="show"/>
+                <field name="purchase_number" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <button name="action_open_record" type="object" string="View Source" icon="fa-external-link" class="btn btn-sm btn-outline-secondary"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_sgt_customer_journey_form" model="ir.ui.view">
+        <field name="name">sgt.customer.journey.form</field>
+        <field name="model">sgt.customer.journey</field>
+        <field name="arch" type="xml">
+            <form string="Customer Journey Event">
+                <header>
+                    <button name="action_open_record" type="object" string="Open Source Document" class="btn-primary" icon="fa-external-link" invisible="not record_model or not record_id"/>
+                    <field name="stage" widget="statusbar" statusbar_visible="lead,contact,deal,sale,invoice,repeat_purchase"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="text-muted">Journey Event</span>
+                        <h1>
+                            <field name="name" placeholder="Event Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Customer &amp; Timing">
+                            <field name="customer_id" required="1"/>
+                            <field name="event_type"/>
+                            <field name="datetime"/>
+                            <field name="user_id"/>
+                            <field name="salesperson_id"/>
+                            <field name="team_id"/>
+                        </group>
+                        <group string="Origin Document">
+                            <field name="record_model"/>
+                            <field name="record_id"/>
+                            <field name="record_name"/>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="is_repeat_purchase"/>
+                            <field name="purchase_number" invisible="not is_repeat_purchase"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Timeline Transition">
+                            <field name="previous_event_id"/>
+                            <field name="duration_from_previous"/>
+                            <field name="duration_display"/>
+                        </group>
+                        <group string="Attribution &amp; Source">
+                            <field name="source_id"/>
+                            <field name="campaign_id"/>
+                            <field name="duplicate_key" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Event Details" name="details">
+                            <field name="description" placeholder="Additional details or notes about this milestone..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_sgt_customer_journey_kanban" model="ir.ui.view">
+        <field name="name">sgt.customer.journey.kanban</field>
+        <field name="model">sgt.customer.journey</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage" class="o_kanban_small_column" records_draggable="0">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="customer_name"/>
+                <field name="stage"/>
+                <field name="event_type"/>
+                <field name="datetime"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+                <field name="duration_display"/>
+                <field name="is_repeat_purchase"/>
+                <field name="purchase_number"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge text-bg-primary" t-if="record.stage.raw_value == 'lead'"><t t-esc="record.stage.value"/></span>
+                            <span class="badge text-bg-secondary" t-elif="record.stage.raw_value == 'contact'"><t t-esc="record.stage.value"/></span>
+                            <span class="badge text-bg-info" t-elif="record.stage.raw_value == 'deal'"><t t-esc="record.stage.value"/></span>
+                            <span class="badge text-bg-warning" t-elif="record.stage.raw_value == 'sale'"><t t-esc="record.stage.value"/></span>
+                            <span class="badge text-bg-dark" t-elif="record.stage.raw_value == 'invoice'"><t t-esc="record.stage.value"/></span>
+                            <span class="badge text-bg-success" t-elif="record.stage.raw_value == 'repeat_purchase'"><t t-esc="record.stage.value"/></span>
+                            <span class="text-muted small"><field name="datetime" widget="date"/></span>
+                        </div>
+                        <strong class="d-block text-truncate mb-1"><field name="customer_name"/></strong>
+                        <div class="text-muted small mb-1"><field name="name"/></div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 border-top pt-2">
+                            <div>
+                                <span t-if="record.amount.raw_value" class="fw-bold text-success">
+                                    <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </span>
+                            </div>
+                            <div>
+                                <span class="badge text-bg-light border text-muted" t-if="record.duration_display.raw_value">
+                                    <i class="fa fa-clock-o me-1" title="Elapsed Time"/> <field name="duration_display"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_sgt_customer_journey_pivot" model="ir.ui.view">
+        <field name="name">sgt.customer.journey.pivot</field>
+        <field name="model">sgt.customer.journey</field>
+        <field name="arch" type="xml">
+            <pivot string="Journey Analytics">
+                <field name="stage" type="row"/>
+                <field name="event_type" type="col"/>
+                <field name="duration_from_previous" type="measure"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_sgt_customer_journey_graph" model="ir.ui.view">
+        <field name="name">sgt.customer.journey.graph</field>
+        <field name="model">sgt.customer.journey</field>
+        <field name="arch" type="xml">
+            <graph string="Customer Journey Stages" type="bar">
+                <field name="stage"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_sgt_customer_journey_search" model="ir.ui.view">
+        <field name="name">sgt.customer.journey.search</field>
+        <field name="model">sgt.customer.journey</field>
+        <field name="arch" type="xml">
+            <search string="Search Journey Events">
+                <field name="customer_id"/>
+                <field name="name"/>
+                <field name="record_name"/>
+                <field name="salesperson_id"/>
+                <field name="source_id"/>
+                <field name="campaign_id"/>
+                <separator/>
+                <filter string="Repeat Purchases" name="filter_repeat" domain="[('is_repeat_purchase', '=', True)]"/>
+                <filter string="Lead Events" name="filter_leads" domain="[('stage', '=', 'lead')]"/>
+                <filter string="Deals Won" name="filter_won" domain="[('event_type', '=', 'won')]"/>
+                <filter string="Sales Confirmed" name="filter_sale" domain="[('stage', '=', 'sale')]"/>
+                <filter string="Invoices Paid" name="filter_paid" domain="[('event_type', '=', 'invoice_paid')]"/>
+                <group>
+                    <filter string="Customer" name="group_customer" context="{'group_by': 'customer_id'}"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage'}"/>
+                    <filter string="Event Type" name="group_event_type" context="{'group_by': 'event_type'}"/>
+                    <filter string="Salesperson" name="group_salesperson" context="{'group_by': 'salesperson_id'}"/>
+                    <filter string="Event Date" name="group_date" context="{'group_by': 'datetime:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_sgt_customer_journey" model="ir.actions.act_window">
+        <field name="name">Customer Journey Events</field>
+        <field name="res_model">sgt.customer.journey</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_sgt_customer_journey_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No customer journey events recorded yet!
+            </p>
+            <p>
+                Milestone events are automatically captured when Leads, Opportunities, Sales Orders, and Invoices progress through their lifecycles.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bulk_deal_wizard_form" model="ir.ui.view">
+        <field name="name">sgt.bulk.deal.wizard.form</field>
+        <field name="model">sgt.bulk.deal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Deals from Contacts">
+                <group>
+                    <field name="partner_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="deal_name"/>
+                    <field name="amount"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="notes"/>
+                    <field name="event"/>
+                    <field name="event_location"/>
+                    <field name="source_id"/>
+                </group>
+                <footer>
+                    <button name="action_create_deals" type="object" string="Create Deals" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bulk_deals_from_contacts" model="ir.actions.server">
+        <field name="name">Create CRM Deals</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = env['sgt.bulk.deal.wizard'].action_open_from_contacts()</field>
+    </record>
+</odoo>

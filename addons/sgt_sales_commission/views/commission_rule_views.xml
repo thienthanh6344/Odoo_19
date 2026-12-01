@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Commission Rule List View -->
+    <record id="view_sgt_sales_commission_rule_list" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.rule.list</field>
+        <field name="model">sgt.sales.commission.rule</field>
+        <field name="arch" type="xml">
+            <list string="Commission Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="basis"/>
+                <field name="product_id" optional="show"/>
+                <field name="team_id" optional="show"/>
+                <field name="min_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="max_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="commission_rate" string="Rate (%)"/>
+                <field name="date_from" optional="hide"/>
+                <field name="date_to" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Commission Rule Form View -->
+    <record id="view_sgt_sales_commission_rule_form" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.rule.form</field>
+        <field name="model">sgt.sales.commission.rule</field>
+        <field name="arch" type="xml">
+            <form string="Commission Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Rule Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Tier 2: 100M - 500M (5%)"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Scope &amp; Trigger">
+                            <field name="basis"/>
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="team_id" options="{'no_create': True}"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Tier &amp; Commission Rate">
+                            <field name="min_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="max_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="commission_rate"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Commission Rule Search View -->
+    <record id="view_sgt_sales_commission_rule_search" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.rule.search</field>
+        <field name="model">sgt.sales.commission.rule</field>
+        <field name="arch" type="xml">
+            <search string="Search Commission Rules">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="team_id"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="CRM Deal Won Basis" name="filter_deal_won" domain="[('basis', 'in', ('deal_won', 'all'))]"/>
+                <filter string="Paid Invoice Basis" name="filter_paid_invoice" domain="[('basis', 'in', ('paid_invoice', 'all'))]"/>
+                <group>
+                    <filter string="Basis" name="group_basis" context="{'group_by': 'basis'}"/>
+                    <filter string="Sales Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for Commission Rules -->
+    <record id="action_sgt_sales_commission_rule" model="ir.actions.act_window">
+        <field name="name">Commission Rules</field>
+        <field name="res_model">sgt.sales.commission.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sgt_sales_commission_rule_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first sales commission rule!
+            </p>
+            <p>
+                Configure commission rates by revenue tiers, sales team, or specific products.
+            </p>
+        </field>
+    </record>
+</odoo>

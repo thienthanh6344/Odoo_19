@@ -1,0 +1,644 @@
+/* ==========================================================================
+   SAIGON TRADE ENTERPRISE DESIGN SYSTEM
+   Brand Colors: Primary Red (#C91D25), Dark Red (#A9141B), Light Red (#FDEBEC)
+   Applies to all backend pages: Shell, CRM, HRM, Contacts, Sales, Settings, etc.
+   File: sgt_contact_sync/static/src/css/crm_modern_ui.css
+   ========================================================================== */
+
+/* --- 1. DESIGN TOKENS (CSS VARIABLES) --- */
+:root {
+    --sgt-primary: #C91D25;
+    --sgt-primary-hover: #A9141B;
+    --sgt-primary-dark: #8C0E14;
+    --sgt-primary-light: #FDEBEC;
+    --sgt-primary-border: #FCA5A5;
+    
+    --sgt-canvas: #F7F7F8;
+    --sgt-surface: #FFFFFF;
+    --sgt-surface-subtle: #F9FAFB;
+    
+    --sgt-text-main: #202124;
+    --sgt-text-muted: #6B7280;
+    --sgt-text-light: #9CA3AF;
+    
+    --sgt-border: #E5E7EB;
+    --sgt-border-subtle: #F3F4F6;
+    
+    --sgt-success: #16A34A;
+    --sgt-success-light: #DCFCE7;
+    --sgt-warning: #F59E0B;
+    --sgt-warning-light: #FEF3C7;
+    --sgt-danger: #DC2626;
+    --sgt-danger-light: #FEE2E2;
+    --sgt-info: #2563EB;
+    --sgt-info-light: #DBEAFE;
+    
+    --sgt-radius-sm: 6px;
+    --sgt-radius-md: 10px;
+    --sgt-radius-lg: 14px;
+    --sgt-radius-xl: 18px;
+    
+    --sgt-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --sgt-shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -1px rgba(15, 23, 42, 0.03);
+    --sgt-shadow-lg: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* Base Body & Client */
+body, .o_web_client {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    background-color: var(--sgt-canvas) !important;
+    color: var(--sgt-text-main) !important;
+}
+
+/* Custom Smooth Scrollbar */
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+::-webkit-scrollbar-thumb {
+    background: #D1D5DB !important;
+    border-radius: 99px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #9CA3AF !important;
+}
+
+/* --- 2. TOP HEADER (SAIGON TRADE RED NAVBAR) --- */
+.o_main_navbar {
+    background: linear-gradient(90deg, #C91D25 0%, #B3141B 100%) !important;
+    border-top: none !important;
+    border-bottom: 1px solid #9E1017 !important;
+    box-shadow: 0 2px 10px rgba(169, 20, 27, 0.25) !important;
+    height: 52px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 1000 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* Brand Logo Container in Top Navbar */
+.o_main_navbar .o_navbar_apps_menu {
+    display: flex !important;
+    align-items: center !important;
+    margin-right: 8px !important;
+}
+
+.o_main_navbar .o_navbar_apps_menu button {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.15s ease !important;
+}
+
+.o_main_navbar .o_navbar_apps_menu button:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Brand Name / Logo display */
+.o_main_navbar .o_menu_brand {
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    letter-spacing: -0.01em !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+    text-transform: uppercase !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.o_main_navbar .o_menu_brand::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 26px !important;
+    height: 20px !important;
+    background: url('/sgt_theme_saigontrade/static/src/img/saigon_trade_brand_symbol.svg?v=1.0.2') no-repeat center / contain !important;
+    margin-right: 9px !important;
+    vertical-align: middle !important;
+}
+
+/* Navbar Navigation Entries */
+.o_main_navbar .o_nav_entry,
+.o_main_navbar .dropdown-toggle,
+.o_main_navbar .o_menu_sections .o_nav_entry,
+.o_main_navbar .o_menu_sections .dropdown-toggle,
+.o_main_navbar .o_menu_sections button {
+    background-color: transparent !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    letter-spacing: -0.01em !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 8px !important;
+    transition: all 0.15s ease !important;
+    padding: 6px 12px !important;
+    border: none !important;
+}
+
+.o_main_navbar .o_nav_entry:hover,
+.o_main_navbar .dropdown-toggle:hover,
+.o_main_navbar .o_menu_sections .o_nav_entry:hover,
+.o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+.o_main_navbar .o_menu_sections button:hover {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #FFFFFF !important;
+}
+
+.o_main_navbar .o_nav_entry.active,
+.o_main_navbar .dropdown-toggle.active,
+.o_main_navbar .o_menu_sections .o_nav_entry.active,
+.o_main_navbar .o_menu_sections .dropdown-toggle.active {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Systray (Search, Activities, Notifications, User) */
+.o_main_navbar .o_menu_systray {
+    gap: 6px !important;
+    align-items: center !important;
+}
+
+.o_main_navbar .o_menu_systray .dropdown-toggle,
+.o_main_navbar .o_menu_systray button {
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+}
+
+.o_main_navbar .o_menu_systray .dropdown-toggle:hover,
+.o_main_navbar .o_menu_systray button:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #FFFFFF !important;
+}
+
+.o_main_navbar .o_switch_company_menu span,
+.o_main_navbar .o_user_menu span,
+.o_main_navbar .o_user_menu small {
+    color: #FFFFFF !important;
+}
+
+.o_main_navbar .o_user_menu mark {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Badge count indicator in Systray (Pops brightly on Red) */
+.o_main_navbar .o_notification_counter,
+.o_main_navbar .badge {
+    background-color: #FFFFFF !important;
+    color: #C91D25 !important;
+    font-weight: 800 !important;
+    border-radius: 99px !important;
+    padding: 2px 6px !important;
+    font-size: 0.72rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* User Avatar in Systray */
+.o_main_navbar .o_user_avatar {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 99px !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+/* --- 3. CONTROL PANEL & BREADCRUMBS --- */
+.o_control_panel {
+    background: var(--sgt-surface) !important;
+    border-bottom: 1px solid var(--sgt-border) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+    padding: 10px 24px !important;
+}
+
+.o_breadcrumb {
+    font-weight: 700 !important;
+    font-size: 1.15rem !important;
+    color: var(--sgt-text-main) !important;
+    letter-spacing: -0.02em !important;
+}
+
+.o_breadcrumb .o_last_breadcrumb_item {
+    color: var(--sgt-text-main) !important;
+}
+
+/* Modern Pill Search View */
+.o_searchview {
+    background: var(--sgt-canvas) !important;
+    border: 1px solid var(--sgt-border) !important;
+    border-radius: 99px !important;
+    padding: 4px 14px !important;
+    box-shadow: var(--sgt-shadow-sm) !important;
+    transition: all 0.2s ease !important;
+}
+
+.o_searchview:focus-within {
+    background: var(--sgt-surface) !important;
+    border-color: var(--sgt-primary) !important;
+    box-shadow: 0 0 0 3px rgba(201, 29, 37, 0.15) !important;
+}
+
+/* View Switcher Segmented Control */
+.o_cp_switch_buttons .btn {
+    border-radius: 8px !important;
+    background: #F3F4F6 !important;
+    border: none !important;
+    color: var(--sgt-text-muted) !important;
+    margin: 0 2px !important;
+    padding: 6px 10px !important;
+    transition: all 0.15s ease !important;
+}
+
+.o_cp_switch_buttons .btn:hover {
+    background: #E5E7EB !important;
+    color: var(--sgt-text-main) !important;
+}
+
+.o_cp_switch_buttons .btn.active {
+    background: var(--sgt-surface) !important;
+    color: var(--sgt-primary) !important;
+    box-shadow: var(--sgt-shadow-sm) !important;
+    font-weight: 700 !important;
+}
+
+/* --- 4. FORM VIEW & WHITE DOCUMENT SHEET --- */
+.o_form_view {
+    background-color: var(--sgt-canvas) !important;
+}
+
+.o_form_view .o_form_sheet {
+    border-radius: var(--sgt-radius-card) !important;
+    border: 1px solid var(--sgt-border) !important;
+    box-shadow: var(--sgt-shadow-md) !important;
+    background: var(--sgt-surface) !important;
+    margin: 18px auto 32px !important;
+    padding: 28px 36px !important;
+    max-width: 1240px !important;
+}
+
+/* Form Title Header */
+.o_form_view .oe_title h1 input,
+.o_form_view .oe_title h1 span {
+    font-weight: 800 !important;
+    color: var(--sgt-text-main) !important;
+    letter-spacing: -0.02em !important;
+    font-size: 1.85rem !important;
+}
+
+.o_form_view .oe_title h3,
+.o_form_view .oe_title h2 {
+    color: var(--sgt-text-muted) !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+}
+
+/* --- 5. MODERN FORM INPUTS & LABELS --- */
+.o_field_widget input,
+.o_field_widget textarea,
+.o_field_widget select,
+.o_input {
+    border: 1px solid var(--sgt-border) !important;
+    border-radius: var(--sgt-radius-sm) !important;
+    padding: 6px 12px !important;
+    background-color: var(--sgt-surface) !important;
+    color: var(--sgt-text-main) !important;
+    font-size: 0.92rem !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+.o_field_widget input:focus,
+.o_field_widget textarea:focus,
+.o_field_widget select:focus,
+.o_input:focus {
+    border-color: var(--sgt-primary) !important;
+    box-shadow: 0 0 0 3px rgba(201, 29, 37, 0.15) !important;
+    outline: none !important;
+    background-color: var(--sgt-surface) !important;
+}
+
+.o_form_view .o_form_label {
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    color: var(--sgt-text-muted) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    margin-bottom: 4px !important;
+}
+
+/* --- 6. STAT BUTTONS --- */
+.o_form_view .oe_button_box {
+    margin-bottom: 16px !important;
+    gap: 8px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+.o_form_view .oe_button_box .oe_stat_button {
+    background: var(--sgt-surface) !important;
+    border: 1px solid var(--sgt-border) !important;
+    border-radius: var(--sgt-radius-md) !important;
+    padding: 8px 14px !important;
+    box-shadow: var(--sgt-shadow-sm) !important;
+    transition: all 0.18s ease !important;
+}
+
+.o_form_view .oe_button_box .oe_stat_button:hover {
+    border-color: var(--sgt-primary-border) !important;
+    background: var(--sgt-primary-light) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--sgt-shadow-md) !important;
+}
+
+.o_form_view .oe_button_box .oe_stat_button .o_stat_info .o_stat_text {
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    color: var(--sgt-text-muted) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+}
+
+.o_form_view .oe_button_box .oe_stat_button .o_stat_info .o_stat_value {
+    font-size: 1.1rem !important;
+    font-weight: 800 !important;
+    color: var(--sgt-text-main) !important;
+}
+
+/* --- 7. BUTTONS & STATUSBAR --- */
+.o_form_view .o_form_statusbar {
+    background: var(--sgt-surface) !important;
+    border-bottom: 1px solid var(--sgt-border-subtle) !important;
+    border-radius: var(--sgt-radius-card) var(--sgt-radius-card) 0 0 !important;
+    padding: 10px 18px !important;
+}
+
+.btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    letter-spacing: -0.01em !important;
+    padding: 6px 14px !important;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* SAIGON TRADE PRIMARY BUTTON (BRAND RED) */
+.btn-primary, .oe_highlight {
+    background: var(--sgt-primary) !important;
+    border: 1px solid var(--sgt-primary) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(201, 29, 37, 0.28) !important;
+}
+
+.btn-primary:hover, .oe_highlight:hover {
+    background: var(--sgt-primary-hover) !important;
+    border-color: var(--sgt-primary-hover) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(201, 29, 37, 0.38) !important;
+}
+
+/* SECONDARY BUTTON (WHITE + BORDER) */
+.btn-secondary {
+    background: var(--sgt-surface) !important;
+    border: 1px solid var(--sgt-border) !important;
+    color: var(--sgt-text-main) !important;
+}
+
+.btn-secondary:hover {
+    background: var(--sgt-primary-light) !important;
+    border-color: var(--sgt-primary-border) !important;
+    color: var(--sgt-primary) !important;
+}
+
+/* DANGER BUTTON (RED FOR DELETE / CRITICAL) */
+.btn-danger {
+    background: var(--sgt-danger) !important;
+    border: 1px solid var(--sgt-danger) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25) !important;
+}
+
+.btn-danger:hover {
+    background: #B91C1C !important;
+    border-color: #B91C1C !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35) !important;
+}
+
+/* Statusbar Stages Pipeline */
+.o_statusbar_status .o_arrow_button {
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 4px 12px !important;
+}
+
+.o_statusbar_status .o_arrow_button.btn-primary.disabled,
+.o_statusbar_status .o_arrow_button.btn-primary {
+    background: var(--sgt-primary) !important;
+    border-color: var(--sgt-primary) !important;
+    color: #FFFFFF !important;
+}
+
+/* --- 8. NOTEBOOK & TABS --- */
+.o_form_view .o_notebook .nav-tabs {
+    border-bottom: 2px solid var(--sgt-border) !important;
+    gap: 6px !important;
+    margin-bottom: 18px !important;
+}
+
+.o_form_view .o_notebook .nav-tabs .nav-link {
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    color: var(--sgt-text-muted) !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    padding: 9px 18px !important;
+    border-radius: 8px 8px 0 0 !important;
+    transition: all 0.15s ease !important;
+}
+
+.o_form_view .o_notebook .nav-tabs .nav-link:hover {
+    color: var(--sgt-text-main) !important;
+    background: rgba(241, 245, 249, 0.7) !important;
+}
+
+.o_form_view .o_notebook .nav-tabs .nav-link.active {
+    color: var(--sgt-primary) !important;
+    border-bottom: 3px solid var(--sgt-primary) !important;
+    background: transparent !important;
+    font-weight: 700 !important;
+}
+
+/* --- 9. LIST / TREE VIEW TABLES --- */
+.o_list_view .o_list_table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background: var(--sgt-surface) !important;
+    border-radius: var(--sgt-radius-card) !important;
+    overflow: hidden !important;
+    box-shadow: var(--sgt-shadow-sm) !important;
+    border: 1px solid var(--sgt-border) !important;
+}
+
+.o_list_view .o_list_table thead th {
+    background: #F9FAFB !important;
+    color: #4B5563 !important;
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    border-bottom: 2px solid var(--sgt-border) !important;
+    padding: 11px 14px !important;
+}
+
+.o_list_view .o_list_table tbody tr {
+    transition: background-color 0.12s ease !important;
+}
+
+.o_list_view .o_list_table tbody tr:hover {
+    background-color: var(--sgt-surface-subtle) !important;
+}
+
+.o_list_view .o_list_table tbody td {
+    padding: 11px 14px !important;
+    border-top: 1px solid var(--sgt-border-subtle) !important;
+    color: var(--sgt-text-main) !important;
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+}
+
+/* Checkbox accent */
+input[type="checkbox"] {
+    accent-color: var(--sgt-primary) !important;
+}
+
+/* --- 10. KANBAN VIEWS (CRM, HRM, RECRUITMENT) --- */
+.o_kanban_view .o_kanban_group {
+    background: var(--sgt-canvas) !important;
+    border-radius: var(--sgt-radius-lg) !important;
+    padding: 10px !important;
+    margin-right: 14px !important;
+    border: 1px solid #EDF2F7 !important;
+}
+
+.o_kanban_view .o_kanban_header {
+    padding: 8px 12px 12px !important;
+    font-weight: 700 !important;
+    color: var(--sgt-text-main) !important;
+    letter-spacing: -0.01em !important;
+}
+
+.o_kanban_view .o_kanban_record {
+    background: var(--sgt-surface) !important;
+    border: 1px solid var(--sgt-border) !important;
+    border-radius: var(--sgt-radius-card) !important;
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    box-shadow: var(--sgt-shadow-sm) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.o_kanban_view .o_kanban_record:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--sgt-primary-border) !important;
+    box-shadow: var(--sgt-shadow-md) !important;
+}
+
+.o_kanban_view .o_kanban_record_title {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: var(--sgt-text-main) !important;
+    line-height: 1.35 !important;
+}
+
+/* --- 11. PILL STATUS BADGES & ALERTS --- */
+.badge {
+    border-radius: 99px !important;
+    font-weight: 700 !important;
+    padding: 4px 11px !important;
+    font-size: 0.74rem !important;
+    letter-spacing: 0.03em !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    text-transform: uppercase !important;
+}
+
+.text-bg-primary, .badge.bg-primary {
+    background: var(--sgt-primary-light) !important;
+    color: var(--sgt-primary) !important;
+    border: 1px solid var(--sgt-primary-border) !important;
+}
+
+.text-bg-success, .badge.bg-success, .badge.decoration-success {
+    background: var(--sgt-success-light) !important;
+    color: var(--sgt-success) !important;
+    border: 1px solid #BBF7D0 !important;
+}
+
+.text-bg-warning, .badge.bg-warning, .badge.decoration-warning {
+    background: var(--sgt-warning-light) !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
+}
+
+.text-bg-danger, .badge.bg-danger, .badge.decoration-danger {
+    background: var(--sgt-danger-light) !important;
+    color: var(--sgt-danger) !important;
+    border: 1px solid #FECACA !important;
+}
+
+.text-bg-info, .badge.bg-info, .badge.decoration-info {
+    background: var(--sgt-info-light) !important;
+    color: var(--sgt-info) !important;
+    border: 1px solid #BFDBFE !important;
+}
+
+.alert {
+    border-radius: var(--sgt-radius-card) !important;
+    border-width: 1px !important;
+    box-shadow: var(--sgt-shadow-sm) !important;
+    padding: 14px 18px !important;
+}
+
+/* --- 12. DROPDOWN MENUS --- */
+.dropdown-menu {
+    border-radius: var(--sgt-radius-md) !important;
+    border: 1px solid var(--sgt-border) !important;
+    box-shadow: var(--sgt-shadow-lg) !important;
+    padding: 8px !important;
+}
+
+.dropdown-item {
+    border-radius: var(--sgt-radius-sm) !important;
+    padding: 8px 12px !important;
+    font-weight: 500 !important;
+    color: var(--sgt-text-main) !important;
+    transition: all 0.15s ease !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background: var(--sgt-primary-light) !important;
+    color: var(--sgt-primary) !important;
+}
+
+.dropdown-item.active, .dropdown-item.focus {
+    background: var(--sgt-primary-light) !important;
+    color: var(--sgt-primary) !important;
+    font-weight: 700 !important;
+}

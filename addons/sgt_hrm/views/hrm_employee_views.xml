@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action for HRM Employee -->
+    <record id="action_hrm_employee" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">hrm.employee</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first employee/candidate!
+            </p>
+            <p>
+                Manage the employee lifecycle from interview to onboard through stages.
+            </p>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_hrm_employee_tree" model="ir.ui.view">
+        <field name="name">hrm.employee.tree</field>
+        <field name="model">hrm.employee</field>
+        <field name="arch" type="xml">
+            <list string="Employees">
+                <field name="name"/>
+                <field name="legal_name" optional="hide"/>
+                <field name="job_position"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="identification_id" optional="hide"/>
+                <field name="stage_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hrm_employee_form" model="ir.ui.view">
+        <field name="name">hrm.employee.form</field>
+        <field name="model">hrm.employee</field>
+        <field name="arch" type="xml">
+            <form string="Employee">
+                <header>
+                    <button name="action_create_hr_employee" string="Create ID" type="object" class="oe_highlight" invisible="not show_create_employee_btn"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Full Name..."/>
+                        </h1>
+                        <h3>
+                            <field name="employee_code" placeholder="Employee Code..."/>
+                        </h3>
+                    </div>
+
+                    <!-- TOP AREA: Personal, Contact, Job, Pipeline -->
+                    <group>
+                        <group string="Personal Information">
+                            <field name="birthday" string="Date of Birth"/>
+                            <field name="gender" string="Gender"/>
+                            <field name="school" string="School / University"/>
+                            <field name="identification_id" string="Citizen ID"/>
+                            <field name="id_issue_date" string="ID Issue Date"/>
+                            <field name="id_issue_place" string="ID Issue Place"/>
+                        </group>
+                        <group string="Contact Details">
+                            <field name="phone" string="Phone"/>
+                            <field name="email" string="Email" widget="email"/>
+                            <field name="temporary_address" string="Temporary Address"/>
+                            <field name="permanent_address" string="Permanent Address"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Job Details">
+                            <field name="department" string="Department"/>
+                            <field name="job_position" string="Job Position"/>
+                            <field name="job_title" string="Job Title"/>
+                            <field name="probation_date" string="Probation Date"/>
+                            <field name="resignation_date" string="Resignation Date"/>
+                        </group>
+                        <group string="Pipeline Tracking">
+                            <field name="applied_date" string="Applied Date"/>
+                            <field name="stage_change_date" string="Stage Change Date" readonly="1"/>
+                            <field name="days_elapsed" string="Days Elapsed" readonly="1"/>
+                            <field name="active" string="Active"/>
+                            <field name="hr_employee_id" invisible="not hr_employee_id"/>
+                            <field name="employee_id_num" invisible="not employee_id_num"/>
+                            <field name="is_loss" invisible="1"/>
+                            <field name="show_create_employee_btn" invisible="1"/>
+                        </group>
+                    </group>
+                    <group invisible="not is_loss">
+                        <field name="loss_reason" placeholder="Enter loss reason..."/>
+                    </group>
+
+                    <!-- NOTEBOOK TABS -->
+                    <notebook>
+                        <!-- Tab 1: Employee Standard -->
+                        <page string="Employee Standard" name="employee_standard">
+                            <group>
+                                <group string="PRIVATE / LEGAL">
+                                    <field name="legal_name" string="Legal Name"/>
+                                    <field name="private_email" string="Private Email" widget="email"/>
+                                    <field name="private_phone" string="Private Phone"/>
+                                    <field name="place_of_birth" string="Place of Birth"/>
+                                    <field name="country_of_birth" string="Country of Birth"/>
+                                    <field name="country_id" string="Nationality (Country)"/>
+                                    <field name="ssnid" string="SSN No"/>
+                                    <field name="passport_id" string="Passport No"/>
+                                </group>
+                                <group string="FAMILY / EDUCATION">
+                                    <field name="marital" string="Marital Status"/>
+                                    <field name="spouse_complete_name" string="Spouse Complete Name"/>
+                                    <field name="spouse_birthdate" string="Spouse Birthdate"/>
+                                    <field name="children" string="Dependent Children"/>
+                                    <field name="certificate" string="Certificate Level"/>
+                                    <field name="field_of_study" string="Field of Study"/>
+                                    <field name="school" string="School"/>
+                                    <field name="skills" string="Skills"/>
+                                    <field name="experience" string="Work Experience"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="EMERGENCY / PERMIT">
+                                    <field name="emergency_contact" string="Emergency Contact"/>
+                                    <field name="emergency_phone" string="Emergency Phone"/>
+                                    <field name="visa_no" string="Visa No"/>
+                                    <field name="permit_no" string="Work Permit No"/>
+                                    <field name="visa_expire" string="Visa Expiration Date"/>
+                                    <field name="work_permit_expiration_date" string="Work Permit Expiration Date"/>
+                                </group>
+                                <group string="PRIVATE ADDRESS">
+                                    <field name="private_street" string="Private Street"/>
+                                    <field name="private_street2" string="Private Street 2"/>
+                                    <field name="private_city" string="Private City"/>
+                                    <field name="private_state_id" string="Private State"/>
+                                    <field name="private_zip" string="Private ZIP"/>
+                                    <field name="private_country_id" string="Private Country"/>
+                                    <field name="km_home_work" string="Home-Work Distance"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: SGT HR -->
+                        <page string="SGT HR" name="sgt_hr">
+                            <group>
+                                <group string="Employment SGT">
+                                    <field name="x_emp_code" string="Mã NV"/>
+                                    <field name="x_join_date" string="Ngày vào"/>
+                                    <field name="x_probation_pass_date" string="Ngày pass thử việc"/>
+                                    <field name="x_current_status_list" string="Trạng thái hiện tại"/>
+                                    <field name="x_headcount_list" string="Headcount"/>
+                                    <field name="x_leave_date" string="Ngày thôi việc (SGT)"/>
+                                    <field name="x_ctv_lp_status" string="Trạng thái CTV LP"/>
+                                    <field name="x_hrd_responsible" string="HR phụ trách"/>
+                                </group>
+                                <group string="Personal SGT">
+                                    <field name="x_private_email" string="Email cá nhân (SGT)" widget="email"/>
+                                    <field name="x_hometown" string="Quê quán (SGT)"/>
+                                    <field name="x_id_issue_place" string="Nơi cấp CMND/CCCD (SGT)"/>
+                                    <field name="x_permanent_address" string="Địa chỉ thường trú (SGT)"/>
+                                    <field name="x_temporary_address" string="Địa chỉ tạm trú (SGT)"/>
+                                    <field name="x_tncn_tax_code" string="Mã số thuế TNCN (SGT)"/>
+                                    <field name="x_disc" string="DISC (SGT)"/>
+                                    <field name="x_eq" string="EQ (SGT)"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 3: Family / TTS -->
+                        <page string="Family / TTS" name="family_tts">
+                            <group>
+                                <group string="Household">
+                                    <field name="x_household_book_no" string="Sổ hộ khẩu (SGT)"/>
+                                    <field name="x_household_head_name" string="Chủ hộ (SGT)"/>
+                                    <field name="x_household_head_birthday" string="Sinh nhật chủ hộ (SGT)"/>
+                                    <field name="x_tts_contact_status" string="TTS trạng thái liên hệ phụ huynh"/>
+                                </group>
+                                <group string="Emergency Contacts">
+                                    <field name="x_tts_contact1_name" string="Người liên hệ 1"/>
+                                    <field name="x_tts_contact1_relationship" string="Mối quan hệ 1"/>
+                                    <field name="x_tts_contact1_sdt" string="SĐT 1" widget="phone"/>
+                                    <field name="x_tts_contact2_name" string="Người liên hệ 2"/>
+                                    <field name="x_tts_contact2_relationship" string="Mối quan hệ 2"/>
+                                    <field name="x_tts_contact2_sdt" string="SĐT 2" widget="phone"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 4: HR Documents -->
+                        <page string="HR Documents" name="hr_documents">
+                            <group>
+                                <group string="Portrait">
+                                    <field name="portrait_image" widget="image" class="oe_avatar" filename="portrait_image_name"/>
+                                    <field name="portrait_image_name" invisible="1"/>
+                                    <field name="portrait_photos" widget="many2many_binary" string="Hình chân dung (nhiều ảnh)"/>
+                                </group>
+                                <group string="Documents">
+                                    <field name="doc_employee_info_files" widget="many2many_binary" string="Phiếu thông tin nhân viên (2 mặt)"/>
+                                    <field name="doc_cv_files" widget="many2many_binary" string="CV"/>
+                                    <field name="doc_cccd_files" widget="many2many_binary" string="CCCD (2 mặt)"/>
+                                    <field name="doc_student_card_files" widget="many2many_binary" string="Thẻ sinh viên"/>
+                                    <field name="doc_syll_files" widget="many2many_binary" string="Sơ yếu lý lịch (2 mặt)"/>
+                                    <field name="doc_handover_minutes_files" widget="many2many_binary" string="Biên Bản bàn giao hồ sơ"/>
+                                    <field name="doc_intern_contract_files" widget="many2many_binary" string="Hợp đồng học việc (2 mặt)"/>
+                                    <field name="doc_asset_request_files" widget="many2many_binary" string="Phiếu yêu cầu tài sản"/>
+                                    <field name="doc_asset_grant_files" widget="many2many_binary" string="Phiếu cấp tài sản"/>
+                                    <field name="doc_nda_files" widget="many2many_binary" string="Thỏa thuận bảo mật thông tin (2 mặt)"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_hrm_employee_kanban" model="ir.ui.view">
+        <field name="name">hrm.employee.kanban</field>
+        <field name="model">hrm.employee</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_kanban_small_column" quick_create="false" records_draggable="true">
+                <field name="name"/>
+                <field name="job_position"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="stage_id"/>
+                <field name="is_loss"/>
+                <field name="urgency_color"/>
+                <field name="days_elapsed"/>
+                <field name="applied_date"/>
+                <field name="stage_change_date"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill hrm-kanban-card"
+                             t-attf-style="--urgency-color: {{ record.urgency_color.raw_value || '#22c55e' }};">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title hrm-card-title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="hrm-card-info">
+                                    <span t-if="record.job_position.raw_value">
+                                        <i class="fa fa-briefcase" title="Job Position"/>
+                                        <field name="job_position"/>
+                                    </span>
+                                </div>
+                                <div class="hrm-card-info">
+                                    <span t-if="record.phone.raw_value">
+                                        <i class="fa fa-phone" title="Phone"/>
+                                        <field name="phone"/>
+                                    </span>
+                                </div>
+                                <div class="hrm-card-info">
+                                    <span t-if="record.email.raw_value">
+                                        <i class="fa fa-envelope" title="Email"/>
+                                        <field name="email"/>
+                                    </span>
+                                </div>
+                                <div class="hrm-card-badge-row">
+                                    <span t-if="record.applied_date.raw_value" class="hrm-urgency-badge">
+                                        <i class="fa fa-calendar" title="Applied Date"/>
+                                        <field name="applied_date"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_hrm_employee_search" model="ir.ui.view">
+        <field name="name">hrm.employee.search</field>
+        <field name="model">hrm.employee</field>
+        <field name="arch" type="xml">
+            <search string="Search Employees">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="job_position"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Loss" name="loss" domain="[('is_loss', '=', True)]"/>
+                <group>
+                    <filter string="Stage" name="group_by_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Job Position" name="group_by_job" context="{'group_by': 'job_position'}"/>
+                </group>
+                <searchpanel>
+                    <field name="stage_id" string="Stage" expand="0" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+</odoo>

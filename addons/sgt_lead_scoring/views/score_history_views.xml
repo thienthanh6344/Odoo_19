@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Score History List View -->
+    <record id="view_sgt_lead_score_history_list" model="ir.ui.view">
+        <field name="name">sgt.lead.score.history.list</field>
+        <field name="model">sgt.lead.score.history</field>
+        <field name="arch" type="xml">
+            <list string="Score History" create="0" edit="0" delete="0" sample="1">
+                <field name="changed_at"/>
+                <field name="lead_id" decoration-bf="1"/>
+                <field name="old_score"/>
+                <field name="new_score" decoration-bf="1"/>
+                <field name="change_amount" decoration-success="change_amount &gt; 0" decoration-danger="change_amount &lt; 0" widget="badge"/>
+                <field name="old_level" widget="badge"
+                       decoration-danger="old_level == 'hot'"
+                       decoration-warning="old_level == 'warm'"
+                       decoration-info="old_level == 'cold'"/>
+                <field name="new_level" widget="badge"
+                       decoration-danger="new_level == 'hot'"
+                       decoration-warning="new_level == 'warm'"
+                       decoration-info="new_level == 'cold'"/>
+                <field name="change_reason"/>
+                <field name="changed_by" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Score History Form View -->
+    <record id="view_sgt_lead_score_history_form" model="ir.ui.view">
+        <field name="name">sgt.lead.score.history.form</field>
+        <field name="model">sgt.lead.score.history</field>
+        <field name="arch" type="xml">
+            <form string="Score History Record" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group string="Target Lead &amp; Timestamp">
+                            <field name="lead_id"/>
+                            <field name="changed_at"/>
+                            <field name="changed_by"/>
+                        </group>
+                        <group string="Score Transition">
+                            <field name="old_score"/>
+                            <field name="new_score"/>
+                            <field name="change_amount"/>
+                            <field name="old_level"/>
+                            <field name="new_level"/>
+                        </group>
+                    </group>
+                    <group string="Change Rationale / Breakdown">
+                        <field name="change_reason"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Score History Search View -->
+    <record id="view_sgt_lead_score_history_search" model="ir.ui.view">
+        <field name="name">sgt.lead.score.history.search</field>
+        <field name="model">sgt.lead.score.history</field>
+        <field name="arch" type="xml">
+            <search string="Search Score History">
+                <field name="lead_id" string="Lead"/>
+                <field name="changed_by" string="Changed By"/>
+                <field name="change_reason" string="Reason"/>
+                <separator/>
+                <filter string="Positive Change (+)" name="positive_change" domain="[('change_amount', '&gt;', 0)]"/>
+                <filter string="Negative Change (-)" name="negative_change" domain="[('change_amount', '&lt;', 0)]"/>
+                <filter string="Became HOT" name="became_hot" domain="[('new_level', '=', 'hot')]"/>
+                <group>
+                    <filter string="Lead" name="group_lead" domain="[]" context="{'group_by': 'lead_id'}"/>
+                    <filter string="New Level" name="group_level" domain="[]" context="{'group_by': 'new_level'}"/>
+                    <filter string="Changed By" name="group_user" domain="[]" context="{'group_by': 'changed_by'}"/>
+                    <filter string="Date" name="group_date" domain="[]" context="{'group_by': 'changed_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Score History Action -->
+    <record id="action_sgt_lead_score_history" model="ir.actions.act_window">
+        <field name="name">Score History</field>
+        <field name="res_model">sgt.lead.score.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No score history entries yet.
+            </p>
+            <p>
+                Every time a lead score is calculated or updated, an explainable history record is logged here.
+            </p>
+        </field>
+    </record>
+</odoo>

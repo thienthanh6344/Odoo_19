@@ -1,0 +1,192 @@
+/* ==============================================================
+   SAIGONTRADE EXECUTIVE SALES DASHBOARD STYLING
+   ============================================================== */
+
+.sgt-sales-dashboard-container {
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* Header */
+.sgt-dash-header {
+    background: #ffffff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sgt-dash-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    letter-spacing: -0.02em;
+}
+
+.sgt-dash-subtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+/* Filter Card */
+.sgt-filter-card {
+    background: #ffffff;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* KPI Cards */
+.sgt-kpi-card {
+    background: #ffffff;
+    padding: 1.15rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.sgt-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sgt-kpi-card.kpi-navy { border-top: 4px solid #1e3a8a; }
+.sgt-kpi-card.kpi-blue { border-top: 4px solid #2563eb; }
+.sgt-kpi-card.kpi-emerald { border-top: 4px solid #10b981; }
+.sgt-kpi-card.kpi-rose { border-top: 4px solid #ef4444; }
+.sgt-kpi-card.kpi-amber { border-top: 4px solid #f59e0b; }
+.sgt-kpi-card.kpi-teal { border-top: 4px solid #0d9488; }
+
+.sgt-kpi-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.03em;
+}
+
+.sgt-kpi-icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e3a8a;
+    font-size: 0.875rem;
+}
+
+.sgt-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0.4rem 0 0.2rem 0;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sgt-kpi-subtext {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.sgt-kpi-drill-hint {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2563eb;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.sgt-kpi-card:hover .sgt-kpi-drill-hint {
+    opacity: 1;
+}
+
+/* Panels */
+.sgt-panel-card {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.sgt-panel-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.sgt-panel-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.sgt-panel-body {
+    padding: 1.25rem;
+}
+
+/* Funnel Stages */
+.sgt-stage-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.sgt-stage-row:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    transform: translateX(4px);
+}
+
+.sgt-stage-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Rank Badges */
+.sgt-rank-badge {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #64748b;
+}
+
+.sgt-rank-badge.rank-1 { background: #f59e0b; box-shadow: 0 2px 4px rgba(245, 158, 11, 0.4); }
+.sgt-rank-badge.rank-2 { background: #94a3b8; }
+.sgt-rank-badge.rank-3 { background: #d97706; }
+
+/* Table Row Hover */
+.sgt-table-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.sgt-table-row:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Font Size Helpers */
+.fs-7 { font-size: 0.8125rem !important; }
+.fs-8 { font-size: 0.75rem !important; }

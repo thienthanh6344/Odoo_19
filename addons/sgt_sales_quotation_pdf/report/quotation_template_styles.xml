@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="quotation_styles">
+        <style type="text/css">
+            <![CDATA[
+            @charset "UTF-8";
+            * {
+                box-sizing: border-box;
+                -webkit-box-sizing: border-box;
+            }
+            body {
+                font-family: Roboto, "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+                font-size: 11px;
+                line-height: 1.45;
+                color: #212529;
+                background: #ffffff;
+                margin: 0;
+                padding: 0;
+            }
+            .sgt-quote-container {
+                width: 100%;
+                padding: 0;
+                margin: 0 auto;
+            }
+            .page-break-avoid {
+                page-break-inside: avoid !important;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* HEADER BRANDING & METADATA                                    */
+            /* ------------------------------------------------------------- */
+            .quote-header-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+            }
+            .quote-header-left {
+                width: 60%;
+                vertical-align: top;
+                padding-right: 15px;
+            }
+            .quote-header-right {
+                width: 40%;
+                vertical-align: top;
+            }
+            .company-logo {
+                max-height: 52px;
+                max-width: 190px;
+                display: block;
+                margin-bottom: 6px;
+            }
+            .company-name {
+                font-size: 13px;
+                font-weight: 700;
+                margin-bottom: 3px;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+            .company-details {
+                font-size: 9.5px;
+                color: #4b5563;
+                line-height: 1.4;
+            }
+            .quote-badge-box {
+                border-radius: 6px;
+                padding: 10px 12px;
+                text-align: left;
+            }
+            .quote-number {
+                font-size: 15px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+            }
+            .quote-meta-row {
+                font-size: 9.5px;
+                margin-top: 2px;
+                line-height: 1.35;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* TITLE BAR                                                     */
+            /* ------------------------------------------------------------- */
+            .quote-title-section {
+                text-align: center;
+                margin: 10px 0 14px 0;
+                padding-bottom: 6px;
+            }
+            .quote-main-title {
+                font-size: 17px;
+                font-weight: 800;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+                margin: 0 0 3px 0;
+            }
+            .quote-subtitle {
+                font-size: 10px;
+                font-style: italic;
+                color: #4b5563;
+                margin: 0;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* CUSTOMER INFORMATION CARD                                     */
+            /* ------------------------------------------------------------- */
+            .customer-card {
+                border-radius: 6px;
+                padding: 10px 14px;
+                margin-bottom: 14px;
+            }
+            .customer-card-title {
+                font-size: 10.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 6px;
+                border-bottom: 1px dashed;
+                padding-bottom: 4px;
+            }
+            .customer-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 10px;
+            }
+            .customer-table td {
+                padding: 2px 4px;
+                vertical-align: top;
+            }
+            .customer-label {
+                width: 18%;
+                font-weight: 600;
+                color: #4b5563;
+            }
+            .customer-value {
+                width: 32%;
+                color: #111827;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* ORDER LINES TABLE                                             */
+            /* ------------------------------------------------------------- */
+            .quote-lines-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+                font-size: 10px;
+            }
+            .quote-lines-table th {
+                padding: 7px 6px;
+                text-align: center;
+                font-weight: 700;
+                font-size: 9.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+                border: 1px solid;
+            }
+            .quote-lines-table td {
+                padding: 6px 6px;
+                vertical-align: middle;
+                border: 1px solid #d1d5db;
+                line-height: 1.35;
+            }
+            .text-center { text-align: center; }
+            .text-right { text-align: right; }
+            .text-left { text-align: left; }
+            .font-bold { font-weight: 700; }
+
+            /* ------------------------------------------------------------- */
+            /* TOTALS & VIETNAMESE WORDS                                     */
+            /* ------------------------------------------------------------- */
+            .totals-container-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 14px;
+            }
+            .totals-words-cell {
+                width: 55%;
+                vertical-align: top;
+                padding-right: 15px;
+            }
+            .totals-amount-cell {
+                width: 45%;
+                vertical-align: top;
+            }
+            .words-highlight-box {
+                border-radius: 6px;
+                padding: 8px 12px;
+                font-size: 10px;
+                line-height: 1.45;
+                border: 1px solid;
+            }
+            .words-title {
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 9px;
+                letter-spacing: 0.4px;
+                margin-bottom: 3px;
+            }
+            .words-content {
+                font-style: italic;
+                font-weight: 600;
+            }
+            .totals-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 10.5px;
+            }
+            .totals-table td {
+                padding: 4px 6px;
+            }
+            .grand-total-row {
+                font-size: 13px;
+                font-weight: 800;
+                border-top: 2px solid;
+                border-bottom: 2px solid;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* QR CODE VERIFICATION & PORTAL                                 */
+            /* ------------------------------------------------------------- */
+            .qr-verify-box {
+                border-radius: 6px;
+                padding: 8px 12px;
+                margin-bottom: 14px;
+                border: 1px solid;
+            }
+            .qr-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .qr-img-cell {
+                width: 75px;
+                vertical-align: middle;
+                text-align: center;
+            }
+            .qr-img {
+                width: 65px;
+                height: 65px;
+                display: block;
+            }
+            .qr-desc-cell {
+                vertical-align: middle;
+                padding-left: 12px;
+                font-size: 9.5px;
+                line-height: 1.4;
+            }
+            .qr-title {
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-bottom: 2px;
+                font-size: 10px;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* COMMERCIAL TERMS (FOOTER)                                     */
+            /* ------------------------------------------------------------- */
+            .terms-box {
+                border-radius: 6px;
+                padding: 10px 12px;
+                margin-bottom: 16px;
+                border: 1px solid;
+                font-size: 9.5px;
+                line-height: 1.45;
+            }
+            .terms-main-title {
+                font-weight: 700;
+                font-size: 10.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 6px;
+                border-bottom: 1px dashed;
+                padding-bottom: 3px;
+            }
+            .terms-section {
+                margin-bottom: 5px;
+            }
+            .terms-heading {
+                font-weight: 700;
+            }
+
+            /* ------------------------------------------------------------- */
+            /* SIGNATURES BLOCK                                              */
+            /* ------------------------------------------------------------- */
+            .signature-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 10px;
+                text-align: center;
+                page-break-inside: avoid !important;
+            }
+            .signature-cell {
+                width: 50%;
+                vertical-align: top;
+                padding: 0 20px;
+            }
+            .sign-title {
+                font-weight: 700;
+                font-size: 11px;
+                text-transform: uppercase;
+                margin-bottom: 2px;
+            }
+            .sign-sub {
+                font-size: 9px;
+                font-style: italic;
+                color: #6b7280;
+                margin-bottom: 65px;
+            }
+            .sign-name {
+                font-weight: 700;
+                font-size: 11px;
+                border-top: 1px dotted #9ca3af;
+                padding-top: 6px;
+                display: inline-block;
+                min-width: 160px;
+            }
+
+            /* ============================================================= */
+            /* THEME STYLES (ADVANCED REQUIREMENT: TEMPLATE SEGMENTATION)    */
+            /* ============================================================= */
+
+            /* 1. STANDARD BLUE THEME */
+            .theme-standard .company-name { color: #1e3a8a; }
+            .theme-standard .quote-badge-box { background: #eff6ff; border: 1px solid #bfdbfe; }
+            .theme-standard .quote-number { color: #1d4ed8; }
+            .theme-standard .quote-main-title { color: #1e3a8a; }
+            .theme-standard .title-bar-line { height: 2px; background: #2563eb; width: 80px; margin: 4px auto 0 auto; }
+            .theme-standard .customer-card { background: #f8fafc; border: 1px solid #e2e8f0; }
+            .theme-standard .customer-card-title { color: #1e40af; border-color: #cbd5e1; }
+            .theme-standard .quote-lines-table th { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+            .theme-standard .quote-lines-table tr:nth-child(even) { background: #f8fafc; }
+            .theme-standard .words-highlight-box { background: #eff6ff; border-color: #bfdbfe; }
+            .theme-standard .words-title { color: #1d4ed8; }
+            .theme-standard .words-content { color: #1e3a8a; }
+            .theme-standard .grand-total-row { color: #1e3a8a; border-color: #2563eb; }
+            .theme-standard .qr-verify-box { background: #f0fdf4; border-color: #bbf7d0; }
+            .theme-standard .qr-title { color: #15803d; }
+            .theme-standard .terms-box { background: #f8fafc; border-color: #e2e8f0; }
+            .theme-standard .terms-main-title { color: #1e3a8a; border-color: #cbd5e1; }
+            .theme-standard .terms-heading { color: #1d4ed8; }
+            .theme-standard .sign-title { color: #1e3a8a; }
+
+            /* 2. VIP LUXURY GOLD THEME */
+            .theme-vip { border: 2px solid #ca8a04; padding: 12px; border-radius: 8px; }
+            .theme-vip .company-name { color: #854d0e; }
+            .theme-vip .quote-badge-box { background: #fefce8; border: 1px solid #fef08a; }
+            .theme-vip .quote-number { color: #b45309; }
+            .theme-vip .quote-main-title { color: #78350f; }
+            .theme-vip .title-bar-line { height: 2px; background: #d97706; width: 100px; margin: 4px auto 0 auto; }
+            .theme-vip .customer-card { background: #fffbeb; border: 1px solid #fef3c7; }
+            .theme-vip .customer-card-title { color: #92400e; border-color: #fde68a; }
+            .theme-vip .quote-lines-table th { background: #854d0e; color: #ffffff; border-color: #854d0e; }
+            .theme-vip .quote-lines-table tr:nth-child(even) { background: #fffdf5; }
+            .theme-vip .words-highlight-box { background: #fefce8; border-color: #fde68a; }
+            .theme-vip .words-title { color: #b45309; }
+            .theme-vip .words-content { color: #78350f; }
+            .theme-vip .grand-total-row { color: #92400e; border-color: #d97706; }
+            .theme-vip .qr-verify-box { background: #fffbeb; border-color: #fde68a; }
+            .theme-vip .qr-title { color: #b45309; }
+            .theme-vip .terms-box { background: #fffdf5; border-color: #fef3c7; }
+            .theme-vip .terms-main-title { color: #854d0e; border-color: #fde68a; }
+            .theme-vip .terms-heading { color: #b45309; }
+            .theme-vip .sign-title { color: #854d0e; }
+
+            /* 3. MODERN MINIMAL TECH THEME */
+            .theme-tech .company-name { color: #0f172a; }
+            .theme-tech .quote-badge-box { background: #f8fafc; border: 1px solid #cbd5e1; }
+            .theme-tech .quote-number { color: #0891b2; font-family: monospace; }
+            .theme-tech .quote-main-title { color: #0f172a; }
+            .theme-tech .title-bar-line { height: 2px; background: #0891b2; width: 80px; margin: 4px auto 0 auto; }
+            .theme-tech .customer-card { background: #f8fafc; border: 1px solid #e2e8f0; }
+            .theme-tech .customer-card-title { color: #0f172a; border-color: #cbd5e1; }
+            .theme-tech .quote-lines-table th { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+            .theme-tech .quote-lines-table tr:nth-child(even) { background: #f8fafc; }
+            .theme-tech .words-highlight-box { background: #ecfeff; border-color: #a5f3fc; }
+            .theme-tech .words-title { color: #0891b2; }
+            .theme-tech .words-content { color: #0e7490; }
+            .theme-tech .grand-total-row { color: #0891b2; border-color: #0891b2; }
+            .theme-tech .qr-verify-box { background: #f8fafc; border-color: #e2e8f0; }
+            .theme-tech .qr-title { color: #0891b2; }
+            .theme-tech .terms-box { background: #f8fafc; border-color: #e2e8f0; }
+            .theme-tech .terms-main-title { color: #0f172a; border-color: #cbd5e1; }
+            .theme-tech .terms-heading { color: #0891b2; }
+            .theme-tech .sign-title { color: #0f172a; }
+            ]]>
+        </style>
+    </template>
+</odoo>

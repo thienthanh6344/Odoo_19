@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_gsheet" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.gsheet</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="Google Sheet Deal Sync (Task 13)" id="gsheet_deal_sync_settings">
+                    <setting title="Sync Mode" help="Choose between Local Mock Simulator, Google Apps Script Webhook, or Google Sheets API v4">
+                        <field name="gsheet_mode"/>
+                    </setting>
+                    <setting title="Automatic Queue Sync" help="Automatically send deals to Google Sheet when enqueued">
+                        <field name="gsheet_auto_sync"/>
+                    </setting>
+                    <setting title="Spreadsheet ID" help="Google Sheets ID from your browser URL">
+                        <field name="gsheet_spreadsheet_id" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"/>
+                    </setting>
+                    <setting title="Sheet Tab Name" help="Tab name in your Google Sheet">
+                        <field name="gsheet_sheet_name" placeholder="Deal Logs"/>
+                    </setting>
+                    <setting title="Webhook URL" help="Google Apps Script Web App URL for receiving row data" invisible="gsheet_mode != 'webhook'">
+                        <field name="gsheet_webhook_url" placeholder="https://script.google.com/macros/s/.../exec"/>
+                    </setting>
+                    <setting title="Service Account Credentials" help="Paste Google Cloud Service Account JSON credentials" invisible="gsheet_mode != 'api'">
+                        <field name="gsheet_service_account_json" placeholder="{'type': 'service_account', ...}"/>
+                    </setting>
+                    <setting title="Max Retries" help="Maximum attempts before marking as failed">
+                        <field name="gsheet_max_retries"/>
+                    </setting>
+                    <setting title="Simulate Failure (Test Mode)" help="Simulate Google API network error to test failure isolation &amp; queue retries" invisible="gsheet_mode != 'mock'">
+                        <field name="gsheet_mock_simulate_error"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

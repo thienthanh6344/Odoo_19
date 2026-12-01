@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_sgt_contact_sync" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.sgt.contact.sync</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Header buttons -->
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button
+                        name="action_sync_to_hubspot"
+                        type="object"
+                        string="Sync to HubSpot"
+                        class="btn-primary"
+                        icon="fa-cloud-upload"
+                    />
+                    <button
+                        name="action_retry_hubspot_sync"
+                        type="object"
+                        string="Retry HubSpot Sync"
+                        class="btn-danger"
+                        icon="fa-refresh"
+                        invisible="x_hubspot_sync_status != 'failed'"
+                    />
+                </header>
+            </xpath>
+
+            <!-- Stat button for Conflicts -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_conflicts"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-balance-scale"
+                    invisible="conflict_count == 0"
+                >
+                    <field name="conflict_count" widget="statinfo" string="Conflicts"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="mobile" placeholder="Mobile Phone"/>
+            </xpath>
+
+            <xpath expr="//field[@name='function']" position="before">
+                <field name="x_firstname" placeholder="First Name"/>
+                <field name="x_lastname" placeholder="Last Name"/>
+            </xpath>
+
+            <!-- Notebook Tab for HubSpot Contact Sync -->
+            <xpath expr="//notebook" position="inside">
+                <page string="HubSpot Contact Sync" name="page_hubspot_contact_sync">
+                    <!-- Alert for Conflict -->
+                    <div class="alert alert-warning d-flex align-items-center justify-content-between p-3 mb-3"
+                         role="alert"
+                         invisible="conflict_count == 0">
+                        <div>
+                            <i class="fa fa-exclamation-triangle fa-2x me-3 text-warning"/>
+                            <span><strong>Phát hiện xung đột dữ liệu giữa Odoo và HubSpot!</strong> Có <strong><field name="conflict_count" readonly="1"/></strong> trường cần duyệt.</span>
+                        </div>
+                        <button name="action_view_conflicts" type="object" class="btn btn-sm btn-warning">
+                            <i class="fa fa-balance-scale me-1"/> Xem &amp; Xử lý Xung đột
+                        </button>
+                    </div>
+
+                    <!-- Alert for Success -->
+                    <div class="alert alert-success d-flex align-items-center p-3 mb-3"
+                         role="alert"
+                         invisible="x_hubspot_sync_status != 'success'">
+                        <i class="fa fa-check-circle fa-2x me-3 text-success"/>
+                        <span><strong>Đã đồng bộ hai chiều với HubSpot CRM!</strong> Dữ liệu đã cập nhật nhất quán.</span>
+                    </div>
+
+                    <!-- Alert for Failed -->
+                    <div class="alert alert-danger p-3 mb-3"
+                         role="alert"
+                         invisible="x_hubspot_sync_status != 'failed'">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <i class="fa fa-times-circle fa-2x me-3 text-danger"/>
+                                <span><strong>Đồng bộ sang HubSpot thất bại.</strong> Vui lòng xem chi tiết lỗi bên dưới.</span>
+                            </div>
+                            <button name="action_retry_hubspot_sync" type="object" class="btn btn-sm btn-danger">
+                                <i class="fa fa-refresh me-1"/> Thử lại ngay
+                            </button>
+                        </div>
+                        <div class="mt-2 pt-2 border-top border-danger-subtle">
+                            <field name="x_hubspot_sync_error" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+
+                    <group string="HubSpot Metadata">
+                        <group>
+                            <field name="x_hubspot_contact_id" readonly="1"/>
+                            <field name="x_hubspot_sync_status" widget="badge"
+                                   decoration-success="x_hubspot_sync_status == 'success'"
+                                   decoration-danger="x_hubspot_sync_status == 'failed'"
+                                   decoration-warning="x_hubspot_sync_status == 'pending'"
+                                   decoration-info="x_hubspot_sync_status == 'conflict'"/>
+                        </group>
+                        <group>
+                            <field name="x_hubspot_sync_date" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Partner Tree View with HubSpot Badge -->
+    <record id="view_partner_tree_inherit_hubspot_sync" model="ir.ui.view">
+        <field name="name">res.partner.list.inherit.hubspot.sync</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field
+                    name="x_hubspot_sync_status"
+                    string="HubSpot"
+                    widget="badge"
+                    decoration-success="x_hubspot_sync_status == 'success'"
+                    decoration-danger="x_hubspot_sync_status == 'failed'"
+                    decoration-warning="x_hubspot_sync_status == 'pending'"
+                    decoration-info="x_hubspot_sync_status == 'conflict'"
+                    optional="show"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

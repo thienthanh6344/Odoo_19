@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIST VIEW -->
+    <record id="view_sgt_lead_source_list" model="ir.ui.view">
+        <field name="name">sgt.lead.source.list</field>
+        <field name="model">sgt.lead.source</field>
+        <field name="arch" type="xml">
+            <list string="Lead Sources" decoration-muted="not active">
+                <field name="name" string="Source Name"/>
+                <field name="code" string="Code"/>
+                <field name="performance_score" string="Score" widget="badge"
+                       decoration-success="performance_score >= 80"
+                       decoration-info="performance_score >= 60 and performance_score &lt; 80"
+                       decoration-warning="performance_score >= 40 and performance_score &lt; 60"
+                       decoration-danger="performance_score &lt; 40"/>
+                <field name="performance_rating" widget="badge"
+                       decoration-success="performance_rating == 'excellent'"
+                       decoration-info="performance_rating == 'good'"
+                       decoration-warning="performance_rating == 'average'"
+                       decoration-danger="performance_rating == 'poor'"/>
+                <field name="lead_count" string="Total Leads" sum="Total Leads"/>
+                <field name="won_count" string="Won Deals" sum="Total Won"/>
+                <field name="conversion_rate" string="Conversion Rate (%)"/>
+                <field name="total_revenue" string="Revenue" widget="monetary" sum="Total Revenue"/>
+                <field name="attributed_cost" string="Cost" widget="monetary" sum="Total Cost"/>
+                <field name="cac" string="CAC" widget="monetary"/>
+                <field name="roi" string="ROI (%)"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW -->
+    <record id="view_sgt_lead_source_kanban" model="ir.ui.view">
+        <field name="name">sgt.lead.source.kanban</field>
+        <field name="model">sgt.lead.source</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" sample="1">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="lead_count"/>
+                <field name="won_count"/>
+                <field name="total_revenue"/>
+                <field name="conversion_rate"/>
+                <field name="performance_score"/>
+                <field name="performance_rating"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h4 class="m-0 fw-bold text-primary"><field name="name"/></h4>
+                                <div class="d-flex gap-1">
+                                    <span t-if="record.code.raw_value" class="badge bg-secondary">
+                                        <field name="code"/>
+                                    </span>
+                                    <span t-attf-class="badge #{record.performance_score.raw_value >= 80 ? 'bg-success' : (record.performance_score.raw_value >= 60 ? 'bg-info' : (record.performance_score.raw_value >= 40 ? 'bg-warning text-dark' : 'bg-danger'))}">
+                                        Score: <t t-esc="record.performance_score.value"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row text-center mt-3 g-2">
+                                <div class="col-6">
+                                    <div class="p-2 border rounded bg-light">
+                                        <div class="text-muted small">Total Leads</div>
+                                        <div class="fw-bold fs-5 text-dark"><field name="lead_count"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 border rounded bg-light">
+                                        <div class="text-muted small">Won Deals</div>
+                                        <div class="fw-bold fs-5 text-success"><field name="won_count"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <div>
+                                    <span class="text-muted small">Conv: </span>
+                                    <span class="fw-bold text-info"><t t-esc="record.conversion_rate.value"/>%</span>
+                                </div>
+                                <div class="fw-bold text-success">
+                                    <field name="total_revenue" widget="monetary"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_sgt_lead_source_form" model="ir.ui.view">
+        <field name="name">sgt.lead.source.form</field>
+        <field name="model">sgt.lead.source</field>
+        <field name="arch" type="xml">
+            <form string="Lead Source">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-users">
+                            <div class="o_stat_info">
+                                <field name="lead_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Total Leads</span>
+                            </div>
+                        </button>
+                        <button name="action_view_won_deals" type="object" class="oe_stat_button" icon="fa-trophy">
+                            <div class="o_stat_info">
+                                <field name="won_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Won Deals</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" string="Source Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Facebook, TikTok, Website, Event..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="left_group" string="Basic Information">
+                            <field name="code" placeholder="e.g. FB, TT, WEB, EVT"/>
+                            <field name="utm_source_id" readonly="1" groups="base.group_no_one"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group name="right_group" string="Performance &amp; Financial Analytics">
+                            <field name="performance_score" widget="badge"
+                                   decoration-success="performance_score >= 80"
+                                   decoration-info="performance_score >= 60 and performance_score &lt; 80"
+                                   decoration-warning="performance_score >= 40 and performance_score &lt; 60"
+                                   decoration-danger="performance_score &lt; 40"/>
+                            <field name="performance_rating"/>
+                            <field name="conversion_rate" string="Conversion Rate (%)"/>
+                            <field name="total_revenue" widget="monetary"/>
+                            <field name="attributed_cost" widget="monetary"/>
+                            <field name="cac" widget="monetary"/>
+                            <field name="roi" string="ROI (%)"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Marketing Campaigns" name="page_campaigns">
+                            <field name="campaign_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="Campaign"/>
+                                    <field name="event" string="Event"/>
+                                    <field name="budget" widget="monetary"/>
+                                    <field name="campaign_cost" widget="monetary" string="Actual Cost"/>
+                                    <field name="budget_usage" widget="progressbar"/>
+                                    <field name="lead_count" string="Leads"/>
+                                    <field name="won_count" string="Won"/>
+                                    <field name="total_revenue" widget="monetary"/>
+                                    <field name="roi" string="ROI (%)"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Alerts &amp; Warnings" name="page_alerts">
+                            <field name="alert_ids" readonly="1">
+                                <list decoration-danger="severity == 'critical'" decoration-warning="severity == 'warning'">
+                                    <field name="date_detected"/>
+                                    <field name="name"/>
+                                    <field name="alert_type"/>
+                                    <field name="severity" widget="badge"/>
+                                    <field name="is_active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description &amp; Strategy" name="page_description">
+                            <field name="description" placeholder="Add detailed notes or strategy for this lead source..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_sgt_lead_source_search" model="ir.ui.view">
+        <field name="name">sgt.lead.source.search</field>
+        <field name="model">sgt.lead.source</field>
+        <field name="arch" type="xml">
+            <search string="Search Lead Sources">
+                <field name="name" string="Source Name"/>
+                <field name="code" string="Code"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- WINDOW ACTION -->
+    <record id="action_sgt_lead_source" model="ir.actions.act_window">
+        <field name="name">Lead Sources</field>
+        <field name="res_model">sgt.lead.source</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_sgt_lead_source_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Lead Source to track Facebook, TikTok, Website, Event, HubSpot, Referral channels.
+            </p>
+        </field>
+    </record>
+</odoo>

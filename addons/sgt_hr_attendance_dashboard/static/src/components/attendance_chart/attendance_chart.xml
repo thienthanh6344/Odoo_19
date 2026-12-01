@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.AttendanceChart">
+        <div class="sgt-chart-card">
+            <div class="sgt-chart-header">
+                <h3 class="sgt-chart-title">
+                    <i class="fa fa-line-chart text-danger"/> Attendance Trend
+                </h3>
+                <span class="text-muted small">Daily attendance activity</span>
+            </div>
+            <div class="sgt-chart-body">
+                <t t-if="!props.data or !props.data.length">
+                    <div class="text-center text-muted py-5">
+                        <i class="fa fa-bar-chart fa-2x mb-2 d-block text-black-50"/>
+                        <span>No trend data available for this range</span>
+                    </div>
+                </t>
+                <canvas t-ref="canvas"/>
+            </div>
+        </div>
+    </t>
+</templates>

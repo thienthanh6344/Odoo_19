@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_pipeline_stage_history_user,access.sgt.pipeline.stage.history.user,model_sgt_pipeline_stage_history,group_pipeline_aging_user,1,0,0,0
+access_sgt_pipeline_stage_history_mgr,access.sgt.pipeline.stage.history.mgr,model_sgt_pipeline_stage_history,group_pipeline_aging_manager,1,1,1,1
+access_sgt_pipeline_aging_report_user,access.sgt.pipeline.aging.report.user,model_sgt_pipeline_aging_report,group_pipeline_aging_user,1,0,0,0
+access_sgt_pipeline_aging_report_mgr,access.sgt.pipeline.aging.report.mgr,model_sgt_pipeline_aging_report,group_pipeline_aging_manager,1,0,0,0

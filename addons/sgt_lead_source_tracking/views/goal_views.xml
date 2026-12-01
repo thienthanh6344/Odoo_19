@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TREE VIEW: Campaign Goals -->
+    <record id="view_sgt_campaign_goal_tree" model="ir.ui.view">
+        <field name="name">sgt.campaign.goal.tree</field>
+        <field name="model">sgt.campaign.goal</field>
+        <field name="arch" type="xml">
+            <list string="Campaign Goals">
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <field name="period_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="target_leads"/>
+                <field name="actual_leads"/>
+                <field name="lead_achievement" widget="progressbar"/>
+                <field name="target_won"/>
+                <field name="actual_won"/>
+                <field name="won_achievement" widget="progressbar"/>
+                <field name="target_revenue" widget="monetary"/>
+                <field name="actual_revenue" widget="monetary"/>
+                <field name="revenue_achievement" widget="progressbar"/>
+                <field name="target_roi"/>
+                <field name="actual_roi"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW: Campaign Goals -->
+    <record id="view_sgt_campaign_goal_form" model="ir.ui.view">
+        <field name="name">sgt.campaign.goal.form</field>
+        <field name="model">sgt.campaign.goal</field>
+        <field name="arch" type="xml">
+            <form string="Campaign Goal">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Goal Name"/>
+                        <h1><field name="name" placeholder="e.g. Q4 2026 Acquisition Goal"/></h1>
+                    </div>
+                    <group>
+                        <group string="Campaign &amp; Timeline">
+                            <field name="campaign_id"/>
+                            <field name="period_type"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Targets &amp; Actuals">
+                            <group>
+                                <group string="Volume Goals">
+                                    <field name="target_leads"/>
+                                    <field name="actual_leads" readonly="1"/>
+                                    <field name="lead_achievement" widget="progressbar"/>
+                                    <field name="target_won"/>
+                                    <field name="actual_won" readonly="1"/>
+                                    <field name="won_achievement" widget="progressbar"/>
+                                </group>
+                                <group string="Financial Goals">
+                                    <field name="target_revenue" widget="monetary"/>
+                                    <field name="actual_revenue" widget="monetary" readonly="1"/>
+                                    <field name="revenue_achievement" widget="progressbar"/>
+                                    <field name="target_roi"/>
+                                    <field name="actual_roi" readonly="1"/>
+                                    <field name="roi_achievement" widget="progressbar"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW: Campaign Goals -->
+    <record id="view_sgt_campaign_goal_search" model="ir.ui.view">
+        <field name="name">sgt.campaign.goal.search</field>
+        <field name="model">sgt.campaign.goal</field>
+        <field name="arch" type="xml">
+            <search string="Search Goals">
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <group>
+                    <filter string="Campaign" name="group_campaign" context="{'group_by': 'campaign_id'}"/>
+                    <filter string="Period Type" name="group_period" context="{'group_by': 'period_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION: Campaign Goals -->
+    <record id="action_sgt_campaign_goals" model="ir.actions.act_window">
+        <field name="name">Campaign Goals</field>
+        <field name="res_model">sgt.campaign.goal</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sgt_campaign_goal_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set and track Campaign Goals &amp; Achievement percentages.
+            </p>
+        </field>
+    </record>
+</odoo>

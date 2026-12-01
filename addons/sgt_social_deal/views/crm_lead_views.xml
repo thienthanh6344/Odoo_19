@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit CRM Lead Form -->
+    <record id="view_crm_lead_form_inherit_social_deal" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.social.deal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Social CRM" name="social_crm_page">
+                    <group>
+                        <group string="Nền tảng &amp; Hồ sơ cá nhân">
+                            <field name="x_social_platform"/>
+                            <field name="x_social_profile_name" placeholder="Ví dụ: Trần Văn Bình"/>
+                            <field name="x_social_profile_url" widget="url" placeholder="https://facebook.com/..."/>
+                        </group>
+                        <group string="Kênh &amp; Bài viết">
+                            <field name="x_social_page_url" widget="url" placeholder="https://facebook.com/fanpage..."/>
+                            <field name="x_social_post_url" widget="url" placeholder="https://facebook.com/.../posts/..."/>
+                        </group>
+                    </group>
+                    <group string="Nội dung tương tác / Bình luận / Tin nhắn">
+                        <field name="x_social_post_text" nolabel="1" placeholder="Nội dung bình luận, tin nhắn hoặc bài đăng từ khách hàng..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit CRM Opportunity List -->
+    <record id="view_crm_lead_tree_inherit_social_deal" model="ir.ui.view">
+        <field name="name">crm.lead.list.inherit.social.deal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="x_social_platform" widget="badge" decoration-info="x_social_platform == 'facebook'" decoration-primary="x_social_platform == 'tiktok'" optional="show"/>
+                <field name="x_social_profile_name" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit CRM Opportunity Search Filter -->
+    <record id="view_crm_lead_search_inherit_social_deal" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.social.deal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='assigned_to_me']" position="before">
+                <filter string="Facebook" name="filter_facebook" domain="[('x_social_platform', '=', 'facebook')]"/>
+                <filter string="TikTok" name="filter_tiktok" domain="[('x_social_platform', '=', 'tiktok')]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Nền tảng Mạng xã hội" name="groupby_social_platform" context="{'group_by': 'x_social_platform'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

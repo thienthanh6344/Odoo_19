@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Commission List View -->
+    <record id="view_sgt_sales_commission_list" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.list</field>
+        <field name="model">sgt.sales.commission</field>
+        <field name="arch" type="xml">
+            <list string="Sales Commissions" decoration-info="state == 'draft'" decoration-warning="state == 'approved'" decoration-success="state == 'paid'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="salesperson_id"/>
+                <field name="date"/>
+                <field name="basis"/>
+                <field name="source_reference"/>
+                <field name="revenue_amount" widget="monetary" sum="Total Revenue" options="{'currency_field': 'currency_id'}"/>
+                <field name="commission_rate" string="Rate (%)"/>
+                <field name="commission_value" widget="monetary" sum="Total Commission" options="{'currency_field': 'currency_id'}"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'approved'" decoration-success="state == 'paid'" decoration-muted="state == 'cancelled'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Commission Form View -->
+    <record id="view_sgt_sales_commission_form" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.form</field>
+        <field name="model">sgt.sales.commission</field>
+        <field name="arch" type="xml">
+            <form string="Sales Commission">
+                <header>
+                    <button name="action_approve"
+                            string="Approve"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="sgt_sales_commission.group_commission_manager"/>
+                    <button name="action_paid"
+                            string="Mark as Paid"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'approved'"
+                            groups="sgt_sales_commission.group_commission_accounting,sgt_sales_commission.group_commission_manager"/>
+                    <button name="action_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state not in ('approved', 'cancelled')"
+                            groups="sgt_sales_commission.group_commission_manager"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state in ('paid', 'cancelled')"
+                            groups="sgt_sales_commission.group_commission_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Commission Reference"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Beneficiary &amp; Trigger Source">
+                            <field name="salesperson_id" readonly="state != 'draft'"/>
+                            <field name="team_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="basis" readonly="state != 'draft'"/>
+                            <field name="source_reference" readonly="state != 'draft'"/>
+                            <field name="deal_id" invisible="not deal_id" readonly="state != 'draft'"/>
+                            <field name="invoice_id" invisible="not invoice_id" readonly="state != 'draft'"/>
+                            <field name="product_id" invisible="not product_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Financial &amp; Calculation Details">
+                            <field name="commission_rule_id" readonly="state != 'draft'"/>
+                            <field name="revenue_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="state != 'draft'"/>
+                            <field name="commission_rate" readonly="state != 'draft'"/>
+                            <field name="commission_value" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Audit &amp; Security">
+                            <group>
+                                <group string="Approval Details">
+                                    <field name="approved_by"/>
+                                    <field name="approved_date"/>
+                                    <field name="paid_date"/>
+                                </group>
+                                <group string="System Keys">
+                                    <field name="duplicate_key" groups="base.group_no_one"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Commission Search View -->
+    <record id="view_sgt_sales_commission_search" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.search</field>
+        <field name="model">sgt.sales.commission</field>
+        <field name="arch" type="xml">
+            <search string="Search Sales Commissions">
+                <field name="name"/>
+                <field name="salesperson_id"/>
+                <field name="source_reference"/>
+                <field name="deal_id"/>
+                <field name="invoice_id"/>
+                <field name="team_id"/>
+                <field name="product_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Paid" name="filter_paid" domain="[('state', '=', 'paid')]"/>
+                <separator/>
+                <filter string="Deal Won Basis" name="filter_deal_won" domain="[('basis', '=', 'deal_won')]"/>
+                <filter string="Paid Invoice Basis" name="filter_paid_invoice" domain="[('basis', '=', 'paid_invoice')]"/>
+                <separator/>
+                <filter string="Current Month" name="filter_current_month"
+                        domain="[('date', '&gt;=', (context_today()).strftime('%Y-%m-01')), ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter string="Salesperson" name="group_salesperson" context="{'group_by': 'salesperson_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Basis" name="group_basis" context="{'group_by': 'basis'}"/>
+                    <filter string="Sales Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Date (Month)" name="group_date_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Commission Pivot View -->
+    <record id="view_sgt_sales_commission_pivot" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.pivot</field>
+        <field name="model">sgt.sales.commission</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Commission Analysis" sample="1">
+                <field name="salesperson_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="revenue_amount" type="measure"/>
+                <field name="commission_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Commission Graph View -->
+    <record id="view_sgt_sales_commission_graph" model="ir.ui.view">
+        <field name="name">sgt.sales.commission.graph</field>
+        <field name="model">sgt.sales.commission</field>
+        <field name="arch" type="xml">
+            <graph string="Sales Commission Breakdown" type="bar" sample="1">
+                <field name="salesperson_id"/>
+                <field name="commission_value" type="measure"/>
+                <field name="revenue_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_sgt_sales_commission" model="ir.actions.act_window">
+        <field name="name">Commissions</field>
+        <field name="res_model">sgt.sales.commission</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_sgt_sales_commission_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No commission records yet!
+            </p>
+            <p>
+                Commissions are automatically created when CRM Deals are Won or Customer Invoices are Paid.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_sgt_sales_commission_report" model="ir.actions.act_window">
+        <field name="name">Commission Analysis</field>
+        <field name="res_model">sgt.sales.commission</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_sgt_sales_commission_search"/>
+    </record>
+
+    <!-- Smart Button on CRM Lead -->
+    <record id="view_crm_lead_form_inherit_commission" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.commission</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_commissions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        invisible="commission_count == 0">
+                    <field name="commission_count" widget="statinfo" string="Commissions"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Smart Button on Account Move -->
+    <record id="view_account_move_form_inherit_commission" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.commission</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_commissions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        invisible="commission_count == 0 or move_type != 'out_invoice'">
+                    <field name="commission_count" widget="statinfo" string="Commissions"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

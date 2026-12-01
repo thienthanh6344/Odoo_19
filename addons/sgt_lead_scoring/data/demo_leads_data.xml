@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Lead 1: VinTech Solutions (HOT) -->
+        <record id="demo_lead_vintech" model="crm.lead">
+            <field name="name">VinTech Solutions - Enterprise Cloud CRM</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="x_sgt_interest_level">high</field>
+            <field name="expected_revenue">250000000</field>
+            <field name="probability">80</field>
+            <field name="priority">3</field>
+            <field name="contact_name">Nguyen Van Tuan</field>
+            <field name="email_from">tuan.nguyen@vintech-demo.vn</field>
+            <field name="phone">0903112233</field>
+        </record>
+
+        <!-- Demo Lead 2: Saigon Retail Chain (WARM) -->
+        <record id="demo_lead_saigon_retail" model="crm.lead">
+            <field name="name">Saigon Retail Chain - Omnichannel POS</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="x_sgt_interest_level">medium</field>
+            <field name="expected_revenue">120000000</field>
+            <field name="probability">50</field>
+            <field name="priority">2</field>
+            <field name="contact_name">Tran Thi Mai</field>
+            <field name="email_from">mai.tran@saigonretail-demo.vn</field>
+            <field name="phone">0918223344</field>
+        </record>
+
+        <!-- Demo Lead 3: Marina Bay Smart Logistics (HOT) -->
+        <record id="demo_lead_singapore_logistics" model="crm.lead">
+            <field name="name">Marina Bay Smart Logistics Singapore</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.sg"/>
+            <field name="x_sgt_interest_level">very_high</field>
+            <field name="expected_revenue">550000000</field>
+            <field name="probability">90</field>
+            <field name="priority">3</field>
+            <field name="contact_name">David Tan</field>
+            <field name="email_from">david.tan@marinabay-demo.sg</field>
+            <field name="phone">+65 6789 0123</field>
+        </record>
+
+        <!-- Demo Lead 4: Mekong Agri Exports (COLD) -->
+        <record id="demo_lead_mekong_agri" model="crm.lead">
+            <field name="name">Mekong Organic Cashew Exports</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="x_sgt_interest_level">low</field>
+            <field name="expected_revenue">45000000</field>
+            <field name="probability">20</field>
+            <field name="priority">1</field>
+            <field name="contact_name">Le Van Hai</field>
+            <field name="email_from">hai.le@mekongagri-demo.vn</field>
+            <field name="phone">0938556677</field>
+        </record>
+
+        <!-- Demo Lead 5: Hanoi Robotics & Automation (WARM) -->
+        <record id="demo_lead_hanoi_robotics" model="crm.lead">
+            <field name="name">Hanoi Industrial Robotics &amp; Automation</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="x_sgt_interest_level">high</field>
+            <field name="expected_revenue">300000000</field>
+            <field name="probability">65</field>
+            <field name="priority">2</field>
+            <field name="contact_name">Pham Minh Duc</field>
+            <field name="email_from">duc.pham@hanoirobotics-demo.vn</field>
+            <field name="phone">0977889900</field>
+        </record>
+
+        <!-- Demo Lead 6: California Tech Ventures (HOT) -->
+        <record id="demo_lead_california_tech" model="crm.lead">
+            <field name="name">California Tech Ventures - Asia Expansion</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.us"/>
+            <field name="x_sgt_interest_level">very_high</field>
+            <field name="expected_revenue">850000000</field>
+            <field name="probability">85</field>
+            <field name="priority">3</field>
+            <field name="contact_name">Sarah Jenkins</field>
+            <field name="email_from">sjenkins@caltechventures-demo.com</field>
+            <field name="phone">+1 415 555 0199</field>
+        </record>
+
+        <!-- Demo Lead 7: Danang Resort (COLD) -->
+        <record id="demo_lead_danang_resort" model="crm.lead">
+            <field name="name">Danang Beachfront Resort Hospitality</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="x_sgt_interest_level">medium</field>
+            <field name="expected_revenue">75000000</field>
+            <field name="probability">30</field>
+            <field name="priority">1</field>
+            <field name="contact_name">Hoang Kim Yen</field>
+            <field name="email_from">yen.hoang@danangresort-demo.vn</field>
+            <field name="phone">0905443322</field>
+        </record>
+
+        <!-- Demo Lead 8: Empty Prospect (COLD 0 points) -->
+        <record id="demo_lead_empty_unqualified" model="crm.lead">
+            <field name="name">Unqualified General Prospect</field>
+            <field name="type">lead</field>
+            <field name="priority">0</field>
+            <field name="contact_name">Anonymous Inquirer</field>
+        </record>
+
+        <!-- Demo Lead 9: Website Contact Only (COLD) -->
+        <record id="demo_lead_website_raw" model="crm.lead">
+            <field name="name">Quick Website Form Submission</field>
+            <field name="type">lead</field>
+            <field name="priority">1</field>
+            <field name="contact_name">Vu Thi Lan</field>
+            <field name="email_from">lan.vu@gmail.com</field>
+        </record>
+
+        <!-- Demo Lead 10: VietPay Fintech (HOT) -->
+        <record id="demo_lead_vietpay" model="crm.lead">
+            <field name="name">VietPay Fintech - Core Payment Gateway</field>
+            <field name="type">opportunity</field>
+            <field name="country_id" ref="base.vn"/>
+            <field name="x_sgt_interest_level">very_high</field>
+            <field name="expected_revenue">420000000</field>
+            <field name="probability">75</field>
+            <field name="priority">3</field>
+            <field name="contact_name">Bui Thanh Son</field>
+            <field name="email_from">son.bui@vietpay-demo.vn</field>
+            <field name="phone">0912334455</field>
+        </record>
+    </data>
+</odoo>

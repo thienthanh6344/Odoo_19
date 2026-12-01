@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template Master Container -->
+    <template id="report_quotation_advanced">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="sgt_sales_quotation_pdf.report_quotation_document"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Template Document chi tiết -->
+    <template id="report_quotation_document">
+        <t t-call="sgt_sales_quotation_pdf.quotation_styles"/>
+        <div t-attf-class="sgt-quote-container theme-#{doc.quotation_template_style or 'standard'}">
+
+            <!-- 1. HEADER: BRANDING & QUOTATION METADATA -->
+            <table class="quote-header-table">
+                <tr>
+                    <td class="quote-header-left">
+                        <t t-set="logo_b64" t-value="doc.get_saigontrade_logo_base64()"/>
+                        <img t-if="logo_b64" t-att-src="'data:image/png;base64,' + logo_b64" class="company-logo" alt="SaigonTrade Logo"/>
+                        <div class="company-name">CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ THƯƠNG MẠI SÀI GÒN</div>
+                        <div class="company-details">
+                            <div><strong>Mã số thuế:</strong> 0316889988 | <strong>Hotline:</strong> 1900 6868 - (028) 3822 6789</div>
+                            <div><strong>Địa chỉ:</strong> Tòa nhà Saigon Trade Center, 37 Tôn Đức Thắng, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</div>
+                            <div><strong>Email:</strong> contact@saigontrade.vn | <strong>Website:</strong> https://saigontrade.vn</div>
+                        </div>
+                    </td>
+                    <td class="quote-header-right">
+                        <div class="quote-badge-box">
+                            <div class="quote-number"><t t-esc="doc.name or 'BÁO GIÁ'"/></div>
+                            <div class="quote-meta-row"><strong>Ngày phát hành:</strong> <t t-esc="doc.format_vietnamese_date(doc.date_order)"/></div>
+                            <div class="quote-meta-row"><strong>Thời hạn hiệu lực:</strong> <t t-esc="doc.format_vietnamese_date(doc.validity_date) if doc.validity_date else '30 ngày'"/></div>
+                            <div class="quote-meta-row"><strong>Chuyên viên phụ trách:</strong> <t t-esc="doc.user_id.name or 'Phòng Kinh Doanh'"/> (<t t-esc="doc.user_id.email or 'sales@saigontrade.vn'"/>)</div>
+                            <div class="quote-meta-row" t-if="doc.quotation_template_style == 'vip'">
+                                <strong style="color: #b45309;">HẠNG MỤC: ĐỐI TÁC CHIẾN LƯỢC VIP</strong>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 2. TITLE BAR -->
+            <div class="quote-title-section">
+                <div class="quote-main-title"><t t-esc="doc.quotation_title or 'BÁO GIÁ DỊCH VỤ VÀ GIẢI PHÁP KINH DOANH'"/></div>
+                <div class="title-bar-line"></div>
+                <div class="quote-subtitle"><t t-esc="doc.quotation_subtitle or 'Cung cấp giải pháp phần mềm, chuyển đổi số và tối ưu vận hành SaigonTrade'"/></div>
+            </div>
+
+            <!-- 3. CUSTOMER INFORMATION CARD -->
+            <div class="customer-card">
+                <div class="customer-card-title">THÔNG TIN KHÁCH HÀNG &amp; ĐƠN VỊ TIẾP NHẬN</div>
+                <table class="customer-table">
+                    <tr>
+                        <td class="customer-label">Đơn vị / Khách hàng:</td>
+                        <td class="customer-value" colspan="3"><strong style="font-size: 11px;"><t t-esc="doc.partner_id.name"/></strong></td>
+                    </tr>
+                    <tr>
+                        <td class="customer-label">Người liên hệ / Chức vụ:</td>
+                        <td class="customer-value"><t t-esc="doc.partner_id.function or doc.partner_id.name"/></td>
+                        <td class="customer-label">Mã số thuế:</td>
+                        <td class="customer-value"><t t-esc="doc.partner_id.vat or 'Chưa cập nhật'"/></td>
+                    </tr>
+                    <tr>
+                        <td class="customer-label">Số điện thoại:</td>
+                        <td class="customer-value"><t t-esc="doc.partner_id.phone or doc.partner_id.mobile or 'Chưa cập nhật'"/></td>
+                        <td class="customer-label">Email:</td>
+                        <td class="customer-value"><t t-esc="doc.partner_id.email or 'Chưa cập nhật'"/></td>
+                    </tr>
+                    <tr>
+                        <td class="customer-label">Địa chỉ trụ sở:</td>
+                        <td class="customer-value" colspan="3"><t t-esc="doc.partner_id.contact_address or doc.partner_id.street or 'TP. Hồ Chí Minh'"/></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 4. ORDER LINES TABLE -->
+            <table class="quote-lines-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">STT</th>
+                        <th style="width: 45%;">TÊN HÀNG HÓA / DỊCH VỤ &amp; MÔ TẢ CHI TIẾT</th>
+                        <th style="width: 8%;">ĐVT</th>
+                        <th style="width: 8%;">SỐ LƯỢNG</th>
+                        <th style="width: 14%;">ĐƠN GIÁ (VNĐ)</th>
+                        <th style="width: 6%;">THUẾ</th>
+                        <th style="width: 14%;">THÀNH TIỀN (VNĐ)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="line_idx" t-value="1"/>
+                    <t t-foreach="doc.order_line" t-as="line">
+                        <!-- Trường hợp Section -->
+                        <tr t-if="line.display_type == 'line_section'" style="background: #e2e8f0; font-weight: bold;">
+                            <td colspan="7" style="padding: 5px 8px; text-transform: uppercase;">
+                                <t t-esc="line.name"/>
+                            </td>
+                        </tr>
+                        <!-- Trường hợp Note -->
+                        <tr t-elif="line.display_type == 'line_note'" style="font-style: italic; color: #4b5563;">
+                            <td colspan="7" style="padding: 4px 8px;">
+                                <t t-esc="line.name"/>
+                            </td>
+                        </tr>
+                        <!-- Dòng sản phẩm tiêu chuẩn -->
+                        <tr t-else="">
+                            <td class="text-center font-bold"><t t-esc="line_idx"/></td>
+                            <td class="text-left">
+                                <strong style="color: #111827;"><t t-esc="line.product_id.name or line.name"/></strong>
+                                <div t-if="line.name and line.product_id and line.name != line.product_id.name" style="font-size: 8.5px; color: #4b5563; margin-top: 2px;">
+                                    <t t-esc="line.name"/>
+                                </div>
+                            </td>
+                            <td class="text-center"><t t-esc="line.product_uom_id.name or 'Gói'"/></td>
+                            <td class="text-center font-bold">
+                                <t t-esc="int(line.product_uom_qty) if line.product_uom_qty.is_integer() else line.product_uom_qty"/>
+                            </td>
+                            <td class="text-right"><t t-esc="doc.format_vnd(line.price_unit)"/></td>
+                            <td class="text-center" style="font-size: 8.5px;">
+                                <t t-esc="', '.join([t.name for t in line.tax_ids]) if line.tax_ids else '0%'"/>
+                            </td>
+                            <td class="text-right font-bold" style="color: #111827;">
+                                <t t-esc="doc.format_vnd(line.price_subtotal)"/>
+                            </td>
+                            <t t-set="line_idx" t-value="line_idx + 1"/>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <!-- 5. TOTALS & VIETNAMESE WORDS SUMMARY -->
+            <table class="totals-container-table page-break-avoid">
+                <tr>
+                    <!-- Bên trái: Số tiền bằng chữ & Ghi chú -->
+                    <td class="totals-words-cell">
+                        <div class="words-highlight-box">
+                            <div class="words-title">SỐ TIỀN BẰNG CHỮ (VIETNAMESE CURRENCY IN WORDS):</div>
+                            <div class="words-content"><t t-esc="doc.amount_vietnamese_words or 'Không đồng chẵn.'"/></div>
+                            <div style="font-size: 8.5px; color: #6b7280; margin-top: 4px;">
+                                * Đơn giá đã bao gồm các chi phí chuyển giao tài liệu hướng dẫn và bàn giao giải pháp.
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Bên phải: Tổng hợp tài chính -->
+                    <td class="totals-amount-cell">
+                        <table class="totals-table">
+                            <tr>
+                                <td class="text-left font-bold" style="color: #4b5563;">Tổng tiền trước thuế (Subtotal):</td>
+                                <td class="text-right font-bold"><t t-esc="doc.format_vnd(doc.amount_untaxed)"/></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left font-bold" style="color: #4b5563;">Thuế giá trị gia tăng (VAT):</td>
+                                <td class="text-right font-bold"><t t-esc="doc.format_vnd(doc.amount_tax)"/></td>
+                            </tr>
+                            <tr class="grand-total-row">
+                                <td class="text-left">TỔNG CỘNG THANH TOÁN:</td>
+                                <td class="text-right"><t t-esc="doc.format_vnd(doc.amount_total)"/></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 6. QR CODE VERIFICATION & ONLINE PORTAL -->
+            <div class="qr-verify-box page-break-avoid">
+                <table class="qr-table">
+                    <tr>
+                        <td class="qr-img-cell">
+                            <img t-if="doc.quotation_qr_code" t-att-src="image_data_uri(doc.quotation_qr_code)" class="qr-img" alt="QR Code"/>
+                        </td>
+                        <td class="qr-desc-cell">
+                            <div class="qr-title">XÁC THỰC BÁO GIÁ ĐIỆN TỬ &amp; TRA CỨU TRỰC TUYẾN (SGT VERIFY)</div>
+                            <div>• Quét mã QR bằng Camera điện thoại hoặc Zalo để tra cứu tính hợp lệ của báo giá và đối chiếu chữ ký số SaigonTrade.</div>
+                            <div>• Cổng tra cứu bảo mật: <a t-att-href="doc.quotation_qr_url" target="_blank" style="color: inherit; text-decoration: underline;"><t t-esc="doc.quotation_qr_url"/></a></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 7. COMMERCIAL TERMS & BANKING INFORMATION -->
+            <div class="terms-box page-break-avoid">
+                <div class="terms-main-title">ĐIỀU KHOẢN VÀ ĐIỀU KIỆN THƯƠNG MẠI (TERMS &amp; CONDITIONS)</div>
+                
+                <div class="terms-section">
+                    <span class="terms-heading">1. Hiệu lực báo giá:</span> 
+                    Báo giá có hiệu lực trong vòng <t t-esc="doc.quotation_validity_days or 30"/> ngày kể từ ngày phát hành. Sau thời hạn trên, vui lòng liên hệ chuyên viên phụ trách để cập nhật chính sách giá mới nhất.
+                </div>
+
+                <div class="terms-section">
+                    <span class="terms-heading">2. Tiến độ thanh toán:</span>
+                    <div style="padding-left: 10px; white-space: pre-line;"><t t-esc="doc.quotation_payment_terms_desc"/></div>
+                </div>
+
+                <div class="terms-section">
+                    <span class="terms-heading">3. Thông tin chuyển khoản thanh toán:</span>
+                    <div style="padding-left: 10px; white-space: pre-line; font-weight: 500;"><t t-esc="doc.quotation_bank_info"/></div>
+                </div>
+
+                <div class="terms-section">
+                    <span class="terms-heading">4. Triển khai &amp; Bảo hành kỹ thuật:</span>
+                    <div style="padding-left: 10px; white-space: pre-line;"><t t-esc="doc.quotation_warranty_terms"/></div>
+                </div>
+            </div>
+
+            <!-- 8. SIGNATURES BLOCK -->
+            <table class="signature-table page-break-avoid">
+                <tr>
+                    <td class="signature-cell">
+                        <div class="sign-title">ĐẠI DIỆN KHÁCH HÀNG</div>
+                        <div class="sign-sub">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                        <div class="sign-name"><t t-esc="doc.partner_id.name"/></div>
+                    </td>
+                    <td class="signature-cell">
+                        <div class="sign-title">ĐẠI DIỆN SAIGONTRADE</div>
+                        <div class="sign-sub">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                        <div class="sign-name"><t t-esc="doc.user_id.name or 'Ban Giám Đốc SaigonTrade'"/></div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </template>
+</odoo>

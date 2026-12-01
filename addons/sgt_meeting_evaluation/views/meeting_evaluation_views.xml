@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List / Tree View -->
+    <record id="view_meeting_evaluation_list" model="ir.ui.view">
+        <field name="name">meeting.evaluation.list</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="arch" type="xml">
+            <list string="Danh Sách Đánh Giá Cuộc Họp"
+                  decoration-success="rating == 'excellent'"
+                  decoration-info="rating == 'pass'"
+                  decoration-warning="rating == 'warning'"
+                  decoration-danger="rating == 'fail'">
+                <field name="name"/>
+                <field name="meeting_title"/>
+                <field name="meeting_date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="meeting_type"/>
+                <field name="has_uniform" widget="badge" 
+                       decoration-success="has_uniform == 'compliant'" 
+                       decoration-warning="has_uniform == 'partial'" 
+                       decoration-danger="has_uniform == 'non_compliant'"/>
+                <field name="has_badge" widget="badge" 
+                       decoration-success="has_badge == 'compliant'" 
+                       decoration-danger="has_badge == 'non_compliant'"/>
+                <field name="has_logo" widget="badge" 
+                       decoration-success="has_logo == 'compliant'" 
+                       decoration-warning="has_logo == 'partial'" 
+                       decoration-danger="has_logo == 'non_compliant'"/>
+                <field name="has_background" widget="badge" 
+                       decoration-success="has_background == 'compliant'" 
+                       decoration-warning="has_background == 'partial'" 
+                       decoration-danger="has_background == 'non_compliant'"/>
+                <field name="total_score" sum="Điểm trung bình"/>
+                <field name="rating" widget="badge" 
+                       decoration-success="rating == 'excellent'"
+                       decoration-info="rating == 'pass'"
+                       decoration-warning="rating == 'warning'"
+                       decoration-danger="rating == 'fail'"/>
+                <field name="state" widget="badge" 
+                       decoration-muted="state == 'draft'" 
+                       decoration-info="state == 'evaluated'" 
+                       decoration-success="state == 'confirmed'"
+                       decoration-warning="state == 'appealed'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_meeting_evaluation_form" model="ir.ui.view">
+        <field name="name">meeting.evaluation.form</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu Đánh Giá Tác Phong Cuộc Họp">
+                <header>
+                    <button name="action_ai_evaluate" string="🤖 Chấm Điểm AI Vision" type="object" class="btn-primary" 
+                            invisible="state in ('confirmed', 'closed')"/>
+                    <button name="action_extract_video_frames" string="🎬 Lấy Ảnh Từ Link Video" type="object" class="btn-outline-primary" 
+                            invisible="not meeting_url or state in ('confirmed', 'closed')"/>
+                    <button name="action_split_grid_tiles" string="🔍 Tách Lưới Ô Họp (Grid Splitter)" type="object" class="btn-outline-info" 
+                            invisible="state in ('confirmed', 'closed')"/>
+                    <button name="action_confirm" string="Phê Duyệt Kết Quả" type="object" class="btn-success" 
+                            invisible="state != 'evaluated'" groups="sgt_meeting_evaluation.group_meeting_evaluation_manager"/>
+                    <button name="action_appeal" string="Khiếu Nại" type="object" class="btn-warning" 
+                            invisible="state != 'evaluated'"/>
+                    <button name="action_print_pdf" string="In Báo Cáo PDF" type="object" class="btn-secondary"/>
+                    <button name="action_reset_draft" string="Quay Về Nháp" type="object" class="btn-link" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,evaluated,confirmed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_screenshots" type="object" icon="fa-camera">
+                            <field name="screenshot_count" widget="statinfo" string="Ảnh bằng chứng"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_open_scoring_details" type="object" icon="fa-trophy">
+                            <field name="total_score" widget="statinfo" string="Tổng điểm / 100"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <span class="o_form_label">Mã Đánh Giá Cuộc Họp</span>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="meeting_title" placeholder="VD: Buổi gặp gỡ B2B - Khách hàng Hàn Quốc ANTBIO..."/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group string="Thông Tin Cuộc Họp">
+                            <field name="meeting_date"/>
+                            <field name="meeting_type"/>
+                            <field name="meeting_url" widget="url" placeholder="https://youtu.be/... hoặc Google Meet link"/>
+                            <field name="calendar_event_id"/>
+                        </group>
+                        <group string="Nhân Viên &amp; Đối Tác">
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="partner_id"/>
+                            <field name="evaluator_id"/>
+                            <field name="evaluation_date"/>
+                            <field name="evaluation_method"/>
+                        </group>
+                    </group>
+
+                    <!-- Score Card KPI Banner -->
+                    <div class="alert alert-info d-flex justify-content-between align-items-center my-3 p-3 rounded" role="alert">
+                        <div>
+                            <h4 class="mb-1">
+                                <strong>Tổng Điểm: </strong>
+                                <span class="badge bg-primary fs-5"><field name="total_score" readonly="1"/> / 100</span>
+                                <span class="ms-3"><strong>Tỷ lệ tuân thủ: </strong><field name="compliance_rate" readonly="1"/>%</span>
+                            </h4>
+                            <p class="mb-0 text-muted">Xếp loại tác phong: <strong><field name="rating" readonly="1"/></strong></p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger fs-6 p-2 me-1" invisible="has_uniform == 'compliant'">Thiếu Đồng phục SGT</span>
+                            <span class="badge bg-danger fs-6 p-2 me-1" invisible="has_badge == 'compliant'">Thiếu Thẻ đeo</span>
+                            <span class="badge bg-success fs-6 p-2 me-1" invisible="has_logo != 'compliant'">✓ Có Logo</span>
+                            <span class="badge bg-success fs-6 p-2" invisible="has_background != 'compliant'">✓ Background SGT Chuẩn</span>
+                        </div>
+                    </div>
+
+                    <notebook>
+                        <page string="4 Tiêu Chí Chấm Điểm" name="criteria_tab">
+                            <group string="Bảng Điểm 4 Tiêu Chí Tiêu Chuẩn SaigonTrade">
+                                <group string="1. Đồng phục công ty (Uniform)">
+                                    <field name="has_uniform" widget="radio"/>
+                                    <field name="uniform_score"/>
+                                    <field name="uniform_notes" placeholder="Ghi chú về trang phục..."/>
+                                </group>
+                                <group string="2. Thẻ đeo nhân viên (Badge / Lanyard)">
+                                    <field name="has_badge" widget="radio"/>
+                                    <field name="badge_score"/>
+                                    <field name="badge_notes" placeholder="Ghi chú về thẻ đeo..."/>
+                                </group>
+                                <group string="3. Logo công ty (Company Logo)">
+                                    <field name="has_logo" widget="radio"/>
+                                    <field name="logo_score"/>
+                                    <field name="logo_notes" placeholder="Ghi chú về logo..."/>
+                                </group>
+                                <group string="4. Background công ty (Background)">
+                                    <field name="has_background" widget="radio"/>
+                                    <field name="background_score"/>
+                                    <field name="background_notes" placeholder="Ghi chú về background..."/>
+                                </group>
+                            </group>
+                            
+                            <field name="line_ids">
+                                <list editable="bottom" decoration-success="status == 'compliant'" decoration-warning="status == 'partial'" decoration-danger="status == 'non_compliant'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="criterion_type"/>
+                                    <field name="status"/>
+                                    <field name="score"/>
+                                    <field name="max_score"/>
+                                    <field name="compliance_percent" widget="progressbar"/>
+                                    <field name="evidence_text"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Ảnh Bằng Chứng Cuộc Họp" name="screenshots_tab">
+                            <field name="screenshot_ids">
+                                <list string="Danh Sách Ảnh Bằng Chứng" decoration-primary="participant_type == 'employee'" decoration-info="participant_type == 'partner'">
+                                    <field name="timestamp_formatted" string="Thời Điểm"/>
+                                    <field name="image" widget="image" options="{'size': [80, 50]}"/>
+                                    <field name="participant_type" widget="badge" 
+                                           decoration-primary="participant_type == 'employee'"
+                                           decoration-info="participant_type == 'partner'"
+                                           decoration-muted="participant_type == 'presentation'"/>
+                                    <field name="person_name" string="Họ &amp; Tên"/>
+                                    <field name="name" string="Mô Tả Bằng Chứng"/>
+                                    <field name="is_evaluated" widget="boolean_toggle" string="Chấm Điểm"/>
+                                    <field name="detected_uniform" widget="boolean_toggle" string="Đồng Phục"/>
+                                    <field name="detected_badge" widget="boolean_toggle" string="Thẻ Đeo"/>
+                                    <field name="detected_logo" widget="boolean_toggle" string="Logo SGT"/>
+                                    <field name="detected_background" widget="boolean_toggle" string="BG SGT"/>
+                                    <field name="ai_detection_notes" string="Ghi Chú Phân Tích"/>
+                                </list>
+                                <kanban>
+                                    <field name="id"/>
+                                    <field name="name"/>
+                                    <field name="participant_type"/>
+                                    <field name="person_name"/>
+                                    <field name="is_evaluated"/>
+                                    <field name="timestamp_formatted"/>
+                                    <field name="image"/>
+                                    <field name="detected_uniform"/>
+                                    <field name="detected_badge"/>
+                                    <field name="detected_logo"/>
+                                    <field name="detected_background"/>
+                                    <field name="ai_detection_notes"/>
+                                    <templates>
+                                        <t t-name="card" class="flex-column border p-2 m-1 rounded shadow-sm" style="width: 290px;">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <span t-if="record.participant_type.raw_value == 'employee'" class="badge bg-primary">👤 Nhân viên SGT</span>
+                                                <span t-elif="record.participant_type.raw_value == 'partner'" class="badge bg-info text-dark">🤝 Khách hàng</span>
+                                                <span t-else="" class="badge bg-secondary">🖥️ Slide</span>
+                                                <span class="text-muted small"><field name="timestamp_formatted"/></span>
+                                            </div>
+                                            <div class="text-center mb-2">
+                                                <field name="image" widget="image" class="img-fluid rounded" style="max-height: 140px; object-fit: cover;"/>
+                                            </div>
+                                            <div class="fw-bold text-truncate"><field name="person_name"/></div>
+                                            <div class="text-muted small mb-1"><field name="name"/></div>
+                                            <div t-if="record.participant_type.raw_value == 'employee'" class="my-1 small">
+                                                <span t-if="record.detected_uniform.raw_value" class="badge bg-success me-1">Áo đỏ: Có</span>
+                                                <span t-else="" class="badge bg-secondary me-1">Áo đỏ: Chưa</span>
+                                                <span t-if="record.detected_badge.raw_value" class="badge bg-success me-1">Thẻ: Có</span>
+                                                <span t-if="record.detected_logo.raw_value" class="badge bg-info me-1">Logo: Có</span>
+                                                <span t-if="record.detected_background.raw_value" class="badge bg-danger">BG SGT: Có</span>
+                                            </div>
+                                            <div t-else="" class="text-info small mb-1">
+                                                <em>Đối tác tham gia họp (không chấm điểm)</em>
+                                            </div>
+                                            <div class="text-muted small"><field name="ai_detection_notes"/></div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                                <form string="Chi Tiết Ảnh Bằng Chứng">
+                                    <group>
+                                        <group string="Phân Loại Khung Hình">
+                                            <field name="participant_type" widget="radio"/>
+                                            <field name="person_name"/>
+                                            <field name="is_evaluated"/>
+                                            <field name="name"/>
+                                            <field name="timestamp_sec"/>
+                                            <field name="image_filename" invisible="1"/>
+                                            <field name="image" widget="image" filename="image_filename"/>
+                                        </group>
+                                        <group string="Kết Quả Phát Hiện AI (Chỉ áp dụng Nhân viên SGT)">
+                                            <field name="detected_uniform" invisible="participant_type != 'employee'"/>
+                                            <field name="detected_badge" invisible="participant_type != 'employee'"/>
+                                            <field name="detected_logo" invisible="participant_type != 'employee'"/>
+                                            <field name="detected_background" invisible="participant_type != 'employee'"/>
+                                            <field name="ai_detection_notes"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Phân Tích AI &amp; Khuyến Nghị" name="ai_analysis_tab">
+                            <group string="Đánh Giá Của Trí Tuệ Nhân Tạo (AI Vision Intelligence)">
+                                <field name="ai_summary" readonly="1" placeholder="Kết quả tóm tắt phân tích tự động từ video và hình ảnh..."/>
+                            </group>
+                            <group string="Khuyến Nghị &amp; Biện Pháp Khắc Phục">
+                                <field name="recommendations" placeholder="Lời khuyên dành cho nhân viên nhằm chuẩn hóa tác phong tiếp khách..."/>
+                            </group>
+                            <group string="Khiếu Nại / Ý Kiến Của Nhân Viên" invisible="state != 'appealed'">
+                                <field name="appeal_reason" placeholder="Nêu rõ lý do khiếu nại kết quả đánh giá..."/>
+                            </group>
+                        </page>
+
+                        <page string="Ghi Chú Bổ Sung" name="notes_tab">
+                            <field name="notes" placeholder="Ghi chú nội bộ dành cho Ban Giám sát..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_meeting_evaluation_kanban" model="ir.ui.view">
+        <field name="name">meeting.evaluation.kanban</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="rating" class="o_kanban_small_column">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="meeting_title"/>
+                <field name="meeting_date"/>
+                <field name="employee_id"/>
+                <field name="partner_id"/>
+                <field name="total_score"/>
+                <field name="compliance_rate"/>
+                <field name="rating"/>
+                <field name="state"/>
+                <field name="representative_image"/>
+                <templates>
+                    <t t-name="card" class="flex-column border p-2 mb-2 rounded shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-primary"><field name="name"/></span>
+                            <field name="state" widget="badge" 
+                                   decoration-muted="state == 'draft'" 
+                                   decoration-info="state == 'evaluated'" 
+                                   decoration-success="state == 'confirmed'"/>
+                        </div>
+                        <div class="fw-bold mb-1"><field name="meeting_title"/></div>
+                        <div t-if="record.representative_image.raw_value" class="mb-2 text-center">
+                            <field name="representative_image" widget="image" class="img-fluid rounded" style="max-height: 120px; object-fit: cover;"/>
+                        </div>
+                        <div class="small text-muted mb-1">
+                            <i class="fa fa-user me-1" title="Nhân viên"/> <field name="employee_id"/>
+                        </div>
+                        <div class="small text-muted mb-2">
+                            <i class="fa fa-calendar me-1" title="Thời gian"/> <field name="meeting_date"/>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                            <div>
+                                <span class="badge bg-secondary"><field name="total_score"/> / 100đ</span>
+                            </div>
+                            <div>
+                                <field name="rating" widget="badge" 
+                                       decoration-success="rating == 'excellent'"
+                                       decoration-info="rating == 'pass'"
+                                       decoration-warning="rating == 'warning'"
+                                       decoration-danger="rating == 'fail'"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_meeting_evaluation_search" model="ir.ui.view">
+        <field name="name">meeting.evaluation.search</field>
+        <field name="model">meeting.evaluation</field>
+        <field name="arch" type="xml">
+            <search string="Tìm Kiếm Đánh Giá Cuộc Họp">
+                <field name="name" string="Mã đánh giá"/>
+                <field name="meeting_title" string="Tiêu đề cuộc họp"/>
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="partner_id" string="Khách hàng / Đối tác"/>
+                <field name="department_id" string="Phòng ban"/>
+
+                <filter string="Xuất Sắc (>=90đ)" name="rating_excellent" domain="[('rating', '=', 'excellent')]"/>
+                <filter string="Đạt Chuẩn (70-89đ)" name="rating_pass" domain="[('rating', '=', 'pass')]"/>
+                <filter string="Cần Cải Thiện (50-69đ)" name="rating_warning" domain="[('rating', '=', 'warning')]"/>
+                <filter string="Không Đạt (&lt;50đ)" name="rating_fail" domain="[('rating', '=', 'fail')]"/>
+                <separator/>
+                <filter string="Thiếu Đồng Phục" name="missing_uniform" domain="[('has_uniform', '!=', 'compliant')]"/>
+                <filter string="Thiếu Thẻ Đeo" name="missing_badge" domain="[('has_badge', '=', 'non_compliant')]"/>
+                <filter string="Thiếu Background SGT" name="missing_bg" domain="[('has_background', '!=', 'compliant')]"/>
+                <separator/>
+                <filter string="Họp Trực Tuyến" name="online_meetings" domain="[('meeting_type', '=', 'online')]"/>
+                <filter string="Họp Trực Tiếp" name="offline_meetings" domain="[('meeting_type', '=', 'offline')]"/>
+                <separator/>
+                <filter string="Chờ Phê Duyệt" name="pending_confirm" domain="[('state', '=', 'evaluated')]"/>
+                <filter string="Đã Duyệt" name="confirmed_state" domain="[('state', '=', 'confirmed')]"/>
+
+                <group>
+                    <filter string="Nhân Viên" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Phòng Ban" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Xếp Loại" name="group_rating" context="{'group_by': 'rating'}"/>
+                    <filter string="Trạng Thái" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Ngày Họp" name="group_meeting_date" context="{'group_by': 'meeting_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Main Window Action -->
+    <record id="action_meeting_evaluation" model="ir.actions.act_window">
+        <field name="name">Đánh Giá Tác Phong Meeting</field>
+        <field name="res_model">meeting.evaluation</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_meeting_evaluation_search"/>
+        <field name="context">{'search_default_group_rating': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo phiếu đánh giá tác phong cuộc họp mới!
+            </p>
+            <p>
+                Hệ thống tự động chấm điểm 4 tiêu chí chuẩn hóa của SaigonTrade: Đồng phục, Thẻ đeo, Logo và Virtual Background thông qua AI Computer Vision.
+            </p>
+        </field>
+    </record>
+</odoo>

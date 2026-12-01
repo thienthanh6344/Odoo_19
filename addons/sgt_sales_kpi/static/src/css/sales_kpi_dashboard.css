@@ -1,0 +1,28 @@
+/* SGT Sales KPI Dashboard Styles */
+.sgt_sales_kpi_dashboard_container {
+    padding: 1.25rem;
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.sgt_sales_kpi_dashboard_container .card {
+    transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.sgt_sales_kpi_dashboard_container .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.sgt_sales_kpi_dashboard_container .table-hover tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.sgt_sales_kpi_dashboard_container .alerts-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sgt_sales_kpi_dashboard_container .alerts-list::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 3px;
+}

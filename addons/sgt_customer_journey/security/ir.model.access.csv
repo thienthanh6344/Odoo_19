@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgt_customer_journey_user,access.sgt.customer.journey.user,model_sgt_customer_journey,group_customer_journey_user,1,0,0,0
+access_sgt_customer_journey_manager,access.sgt.customer.journey.manager,model_sgt_customer_journey,group_customer_journey_manager,1,1,1,1

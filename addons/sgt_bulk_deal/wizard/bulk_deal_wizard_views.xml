@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sgt_bulk_deal_create_wizard_form" model="ir.ui.view">
+        <field name="name">sgt.bulk.deal.create.wizard.form</field>
+        <field name="model">sgt.bulk.deal.create.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Deals from Contacts">
+                <group>
+                    <field name="partner_ids" widget="many2many_tags" readonly="1"/>
+                </group>
+                <group>
+                    <field name="deal_name"/>
+                    <field name="amount"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="source_id"/>
+                    <field name="event"/>
+                    <field name="event_location"/>
+                    <field name="notes" placeholder="Optional notes for every Deal"/>
+                </group>
+                <footer>
+                    <button name="action_create_deals" type="object" string="Create Deals" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_sgt_gsheet_import_spreadsheet_id" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.spreadsheet_id</field>
+            <field name="value">1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms</field>
+        </record>
+        <record id="param_sgt_gsheet_import_sheet_name" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.sheet_name</field>
+            <field name="value">Import Queue</field>
+        </record>
+        <record id="param_sgt_gsheet_import_mode" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.mode</field>
+            <field name="value">mock</field>
+        </record>
+        <record id="param_sgt_gsheet_import_webhook_url" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.webhook_url</field>
+            <field name="value"></field>
+        </record>
+        <record id="param_sgt_gsheet_import_batch_size" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.batch_size</field>
+            <field name="value">20</field>
+        </record>
+        <record id="param_sgt_gsheet_import_max_retries" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.max_retries</field>
+            <field name="value">3</field>
+        </record>
+        <record id="param_sgt_gsheet_import_auto_create_partner" model="ir.config_parameter">
+            <field name="key">sgt_gsheet_importer.auto_create_partner</field>
+            <field name="value">True</field>
+        </record>
+    </data>
+</odoo>

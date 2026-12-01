@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Competitors -->
+        <record id="competitor_misa" model="crm.competitor">
+            <field name="name">MISA</field>
+            <field name="website">https://misa.vn</field>
+            <field name="market_share_tier">tier_1</field>
+            <field name="strengths">Thương hiệu kế toán phổ biến, giá thành gói SME rất rẻ.</field>
+            <field name="weaknesses">Tính năng tùy biến CRM sâu kém, giao diện nhiều module rời rạc.</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="competitor_viettel" model="crm.competitor">
+            <field name="name">Viettel Solutions</field>
+            <field name="website">https://solutions.viettel.vn</field>
+            <field name="market_share_tier">tier_1</field>
+            <field name="strengths">Uy tín tập đoàn nhà nước lớn, hạ tầng đám mây mạnh mẽ.</field>
+            <field name="weaknesses">Chi phí duy trì cao, quy trình hỗ trợ cứng nhắc.</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="competitor_base" model="crm.competitor">
+            <field name="name">Base.vn</field>
+            <field name="website">https://base.vn</field>
+            <field name="market_share_tier">tier_1</field>
+            <field name="strengths">Giao diện hiện đại, truyền thông thương hiệu mạnh.</field>
+            <field name="weaknesses">Không tích hợp sâu quy trình bán hàng đa kênh và kho vận.</field>
+            <field name="color">3</field>
+        </record>
+
+        <record id="competitor_1office" model="crm.competitor">
+            <field name="name">1Office</field>
+            <field name="website">https://1office.vn</field>
+            <field name="market_share_tier">tier_2</field>
+            <field name="strengths">Gói All-in-one HRM + CRM giá vừa phải.</field>
+            <field name="weaknesses">Tốc độ load đôi lúc chậm, tính năng CRM cơ bản.</field>
+            <field name="color">4</field>
+        </record>
+
+        <!-- Common Lost Reasons if not already created -->
+        <record id="lost_reason_price_budget" model="crm.lost.reason">
+            <field name="name">Giá quá cao / Vượt ngân sách</field>
+        </record>
+
+        <record id="lost_reason_competitor_win" model="crm.lost.reason">
+            <field name="name">Chọn đối thủ cạnh tranh khác</field>
+        </record>
+
+        <record id="lost_reason_features_missing" model="crm.lost.reason">
+            <field name="name">Thiếu tính năng quan trọng</field>
+        </record>
+
+        <record id="lost_reason_project_postponed" model="crm.lost.reason">
+            <field name="name">Khách hàng hoãn / Hủy dự án</field>
+        </record>
+    </data>
+</odoo>

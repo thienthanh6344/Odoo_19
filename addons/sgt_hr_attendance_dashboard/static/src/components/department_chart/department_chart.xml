@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_attendance_dashboard.DepartmentChart">
+        <div class="sgt-chart-card">
+            <div class="sgt-chart-header">
+                <h3 class="sgt-chart-title">
+                    <i class="fa fa-sitemap text-primary"/> Department Attendance Rate
+                </h3>
+                <span class="text-muted small">Click bar to filter by department</span>
+            </div>
+            <div class="sgt-chart-body">
+                <t t-if="!props.data or !props.data.length">
+                    <div class="text-center text-muted py-5">
+                        <i class="fa fa-building-o fa-2x mb-2 d-block text-black-50"/>
+                        <span>No department data available</span>
+                    </div>
+                </t>
+                <canvas t-ref="canvas"/>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_calendar_event_form_meeting_evaluation" model="ir.ui.view">
+        <field name="name">calendar.event.form.meeting.evaluation</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_evaluations" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                    <field name="evaluation_count" widget="statinfo" string="Đánh giá tác phong"/>
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Đánh Giá Tác Phong (SGT Compliance)" name="meeting_evaluation_tab">
+                    <group>
+                        <group string="Kết Quả Gần Nhất">
+                            <field name="latest_score" readonly="1" string="Điểm tác phong"/>
+                            <field name="latest_rating" readonly="1" string="Xếp loại"/>
+                        </group>
+                    </group>
+                    <field name="evaluation_ids">
+                        <list string="Lịch Sử Đánh Giá">
+                            <field name="name"/>
+                            <field name="meeting_date"/>
+                            <field name="employee_id"/>
+                            <field name="total_score"/>
+                            <field name="rating" widget="badge"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

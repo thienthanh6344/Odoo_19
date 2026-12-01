@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_meeting_evaluation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.meeting.evaluation</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="70"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Chấm Điểm Meeting" string="Chấm Điểm Meeting" name="sgt_meeting_evaluation">
+                    <block title="Cấu Hình Trọng Số 4 Tiêu Chí Chuẩn Hóa" id="criteria_weights">
+                        <setting id="weights_setting" help="Quy định tỷ trọng điểm (tổng 100%) cho từng tiêu chí tác phong SaigonTrade">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="meeting_uniform_weight" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_uniform_weight" class="col-lg-2"/>
+                                    <span class="col-lg-1">%</span>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="meeting_badge_weight" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_badge_weight" class="col-lg-2"/>
+                                    <span class="col-lg-1">%</span>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="meeting_logo_weight" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_logo_weight" class="col-lg-2"/>
+                                    <span class="col-lg-1">%</span>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="meeting_background_weight" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_background_weight" class="col-lg-2"/>
+                                    <span class="col-lg-1">%</span>
+                                </div>
+                            </div>
+                        </setting>
+
+                        <setting id="thresholds_setting" help="Ngưỡng điểm phân loại xếp loại tác phong">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="meeting_pass_score" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_pass_score" class="col-lg-2"/>
+                                    <span class="col-lg-1">điểm</span>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="meeting_excellent_score" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_excellent_score" class="col-lg-2"/>
+                                    <span class="col-lg-1">điểm</span>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Cấu Hình Trí Tuệ Nhân Tạo (Gemini Vision AI)" id="gemini_vision_settings">
+                        <setting id="gemini_key_setting" help="Tích hợp Google Gemini Multimodal Vision API để tự động chấm điểm tác phong từ ảnh chụp và video">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="meeting_gemini_api_key" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_gemini_api_key" class="col-lg-6" password="True"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="meeting_gemini_model" class="col-lg-3 o_light_label"/>
+                                    <field name="meeting_gemini_model" class="col-lg-4"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_meeting_evaluation_config_settings" model="ir.actions.act_window">
+        <field name="name">Cài Đặt Chấm Điểm Meeting</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'sgt_meeting_evaluation'}</field>
+    </record>
+</odoo>
